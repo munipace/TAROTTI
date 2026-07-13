@@ -1,0 +1,5067 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#eee8fa" />
+  <title>TAROTTI</title>
+  <style>
+    :root {
+      --lavender-50: #fbf9ff;
+      --lavender-100: #f4f0fc;
+      --lavender-200: #e8e0f7;
+      --lavender-300: #d7c9ee;
+      --lavender-400: #bda9df;
+      --lavender-500: #9b83c8;
+      --lavender-600: #7c65aa;
+      --ink: #514962;
+      --muted: #7b728b;
+      --white-glass: rgba(255, 255, 255, 0.72);
+      --line: rgba(124, 101, 170, 0.18);
+      --shadow: 0 18px 50px rgba(87, 68, 122, 0.16);
+      --card-w: clamp(58px, 8vw, 92px);
+      --card-h: calc(var(--card-w) * 1.7);
+      --field-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: var(--lavender-100);
+      color: var(--ink);
+      font-family:
+        "Hiragino Sans", "Yu Gothic UI", "Yu Gothic",
+        system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    .app {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      padding:
+        env(safe-area-inset-top)
+        env(safe-area-inset-right)
+        env(safe-area-inset-bottom)
+        env(safe-area-inset-left);
+      background:
+        radial-gradient(circle at 20% 12%, rgba(255,255,255,.95), transparent 31%),
+        radial-gradient(circle at 82% 22%, rgba(223, 238, 255, .58), transparent 26%),
+        linear-gradient(145deg, #fbf9ff 0%, #eee8fa 48%, #e7eefb 100%);
+    }
+
+    .topbar {
+      min-height: 62px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(250, 248, 255, .72);
+      backdrop-filter: blur(18px);
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: max-content;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: white;
+      background: linear-gradient(145deg, var(--lavender-400), var(--lavender-600));
+      box-shadow: 0 8px 24px rgba(124, 101, 170, .26);
+      font-size: 20px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: .18em;
+      font-weight: 750;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+
+    .setup-row {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(120px, 190px) minmax(180px, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .field, .soft-select {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      outline: none;
+      color: var(--ink);
+      background: rgba(255, 255, 255, .78);
+      padding: 0 13px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+    }
+
+    .field:focus, .soft-select:focus {
+      border-color: rgba(124,101,170,.46);
+      box-shadow: 0 0 0 4px rgba(155,131,200,.12);
+    }
+
+    .primary, .soft-button, .icon-button {
+      border: 0;
+      cursor: pointer;
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+
+    .primary:active, .soft-button:active, .icon-button:active {
+      transform: scale(.97);
+    }
+
+    .primary {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 14px;
+      color: white;
+      font-weight: 700;
+      background: linear-gradient(145deg, var(--lavender-400), var(--lavender-600));
+      box-shadow: 0 8px 20px rgba(124,101,170,.22);
+    }
+
+    .subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 42px;
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.44);
+      backdrop-filter: blur(12px);
+      z-index: 45;
+    }
+
+    .reading-meta {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spread-title {
+      font-size: 13px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .question-preview {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .table {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,.38), transparent 45%),
+        repeating-radial-gradient(
+          circle at 50% 48%,
+          rgba(255,255,255,.055) 0 2px,
+          rgba(120,95,160,.025) 2px 5px
+        );
+    }
+
+    .table::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      pointer-events: none;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 28px;
+      box-shadow: inset 0 0 70px rgba(255,255,255,.28);
+    }
+
+    .table.wash-mode {
+      cursor: grab;
+    }
+
+    .table.wash-mode:active {
+      cursor: grabbing;
+    }
+
+    .spread-layer, .pile-layer, .card-layer, .order-layer, .effect-layer {
+      position: absolute;
+      inset: 0;
+      transform: scale(var(--field-scale));
+      transform-origin: 50% 50%;
+    }
+
+    .spread-layer,
+    .pile-layer,
+    .card-layer,
+    .order-layer,
+    .effect-layer {
+      pointer-events: none;
+    }
+
+    .spread-slot {
+      position: absolute;
+      width: var(--card-w);
+      height: var(--card-h);
+      transform:
+        translate(-50%, -50%)
+        rotate(var(--slot-rotation, 0deg));
+      border: 1.5px dashed rgba(124,101,170,.33);
+      border-radius: 10px;
+      background: rgba(255,255,255,.18);
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.12);
+      display: grid;
+      place-items: center;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+      pointer-events: none;
+    }
+
+    .spread-slot.ready {
+      border-color: rgba(124,101,170,.75);
+      background: rgba(255,255,255,.42);
+      transform:
+        translate(-50%, -50%)
+        rotate(var(--slot-rotation, 0deg))
+        scale(1.04);
+    }
+
+    .slot-number {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--lavender-600);
+      background: rgba(255,255,255,.7);
+      font-weight: 800;
+      font-size: 12px;
+      box-shadow: 0 5px 16px rgba(87,68,122,.11);
+    }
+
+    .slot-label {
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 50%;
+      width: max-content;
+      max-width: 150px;
+      transform: translateX(-50%);
+      padding: 4px 8px;
+      border-radius: 10px;
+      color: var(--muted);
+      background: rgba(255,255,255,.52);
+      backdrop-filter: blur(8px);
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .tarot-card {
+      position: absolute;
+      pointer-events: auto;
+      left: 0;
+      top: 0;
+      width: var(--card-w);
+      height: var(--card-h);
+      transform:
+        translate3d(var(--x), var(--y), 0)
+        translate(-50%, -50%)
+        rotate(var(--rotation));
+      transform-origin: center;
+      border-radius: 10px;
+      cursor: grab;
+      touch-action: none;
+      will-change: transform;
+      perspective: 800px;
+    }
+
+    .tarot-card.dragging {
+      cursor: grabbing;
+      filter: drop-shadow(0 18px 18px rgba(73,55,105,.28));
+    }
+
+    .tarot-card.selected {
+      filter: drop-shadow(0 0 12px rgba(124,101,170,.48));
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      transform-style: preserve-3d;
+      transition: transform .48s cubic-bezier(.2,.75,.2,1);
+      box-shadow:
+        0 7px 18px rgba(69,53,96,.18),
+        0 1px 0 rgba(255,255,255,.85) inset;
+    }
+
+    .tarot-card.face-up .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 1px solid rgba(83,65,116,.22);
+      border-radius: inherit;
+      backface-visibility: hidden;
+    }
+
+    .card-back {
+      background:
+        linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)),
+        radial-gradient(circle at 50% 50%, transparent 0 18%, rgba(255,255,255,.42) 19% 21%, transparent 22% 33%, rgba(255,255,255,.32) 34% 36%, transparent 37%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.15) 0 3px, transparent 3px 8px),
+        linear-gradient(145deg, #cfc0ec, #9d86c9);
+      display: grid;
+      place-items: center;
+    }
+
+    .card-back::before {
+      content: "☾";
+      width: 58%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 50%;
+      color: white;
+      font-size: clamp(22px, 3vw, 34px);
+      box-shadow:
+        0 0 0 5px rgba(255,255,255,.13),
+        0 0 30px rgba(255,255,255,.26);
+    }
+
+    .card-front {
+      transform: rotateY(180deg);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 7px;
+      color: #5d5270;
+      background:
+        radial-gradient(circle at 50% 32%, rgba(255,255,255,.96), transparent 32%),
+        linear-gradient(160deg, #fffdfd, #f5effd 55%, #e8f2fb);
+    }
+
+    .tarot-card.reversed .card-front {
+      transform: rotateY(180deg) rotate(180deg);
+    }
+
+    .card-index {
+      font-size: 8px;
+      letter-spacing: .05em;
+      font-weight: 800;
+    }
+
+    .card-symbol {
+      display: grid;
+      place-items: center;
+      font-size: clamp(24px, 3.5vw, 40px);
+      text-shadow: 0 5px 14px rgba(124,101,170,.16);
+    }
+
+    .card-name {
+      align-self: end;
+      font-size: clamp(7px, 1vw, 10px);
+      line-height: 1.25;
+      text-align: center;
+      font-weight: 750;
+    }
+
+    .deck-badge {
+      position: absolute;
+      z-index: 9999;
+      min-width: 34px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      color: white;
+      background: rgba(86,68,117,.76);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      font-weight: 800;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(69,53,96,.18);
+    }
+
+    .controls {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-top: 1px solid var(--line);
+      background: rgba(250,248,255,.78);
+      backdrop-filter: blur(20px);
+      z-index: 60;
+    }
+
+    .controls::-webkit-scrollbar {
+      display: none;
+    }
+
+    .soft-button {
+      min-width: max-content;
+      height: 48px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 7px 20px rgba(83,65,116,.08);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .soft-button.active {
+      color: white;
+      border-color: transparent;
+      background: linear-gradient(145deg, var(--lavender-400), var(--lavender-600));
+      box-shadow: 0 8px 22px rgba(124,101,170,.24);
+    }
+
+    .button-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .status-pill {
+      margin-left: auto;
+      min-width: max-content;
+      padding: 7px 11px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.58);
+      font-size: 11px;
+    }
+
+
+    .cut-panel {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      z-index: 120;
+      width: min(360px, calc(100% - 28px));
+      padding: 12px;
+      display: none;
+      gap: 9px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(252,250,255,.92);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      transform: translateX(-50%);
+    }
+
+    .cut-panel.open {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .cut-panel label {
+      font-size: 11px;
+      font-weight: 750;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cut-count {
+      min-width: 58px;
+      font-size: 11px;
+      text-align: center;
+      color: var(--lavender-600);
+      font-weight: 800;
+    }
+
+    .zoom-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.55);
+    }
+
+    .zoom-group .icon-button {
+      width: 38px;
+      height: 38px;
+      background: transparent;
+      border: 0;
+    }
+
+    .zoom-value {
+      min-width: 44px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 750;
+      color: var(--muted);
+    }
+
+
+    .suit-motif {
+      width: 52%;
+      height: 52%;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 5px 8px rgba(124,101,170,.18));
+    }
+
+    .suit-motif * {
+      vector-effect: non-scaling-stroke;
+    }
+
+    .cut-panel {
+      width: min(880px, calc(100% - 24px));
+      grid-template-columns: 1fr auto !important;
+    }
+
+    .cut-help {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .cut-strip {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      min-height: 92px;
+      padding: 10px 8px 12px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.46);
+      scrollbar-width: thin;
+    }
+
+    .cut-card {
+      position: relative;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 58px;
+      padding: 0;
+      border: 1px solid rgba(124,101,170,.24);
+      border-radius: 5px;
+      cursor: pointer;
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,.22) 0 2px, transparent 2px 5px),
+        linear-gradient(145deg, #d4c6ef, #a58dce);
+      box-shadow: 0 4px 8px rgba(73,55,105,.11);
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+
+    .cut-card:hover,
+    .cut-card.selected {
+      transform: translateY(-12px);
+      box-shadow: 0 10px 16px rgba(73,55,105,.22);
+    }
+
+    .cut-card.selected::after {
+      content: "ここまで";
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 5px);
+      transform: translateX(-50%);
+      width: max-content;
+      padding: 3px 6px;
+      border-radius: 7px;
+      color: white;
+      background: var(--lavender-600);
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .library-modal {
+      width: min(980px, 100%);
+      height: min(760px, 92dvh);
+      display: grid;
+      grid-template-rows: auto minmax(0,1fr);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 24px;
+      background: rgba(249,247,255,.96);
+      box-shadow: var(--shadow);
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 12px;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .library-card {
+      min-height: 172px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: linear-gradient(160deg,#fffefd,#f4edfc 58%,#eaf3fb);
+      box-shadow: 0 8px 22px rgba(83,65,116,.09);
+    }
+
+    .library-card .card-symbol {
+      min-height: 86px;
+    }
+
+    .library-card small {
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(58,45,80,.22);
+      backdrop-filter: blur(12px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(920px, 100%);
+      height: min(680px, 92dvh);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 24px;
+      background: rgba(249,247,255,.94);
+      box-shadow: var(--shadow);
+    }
+
+    .editor-main {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      border-right: 1px solid var(--line);
+    }
+
+    .modal-header {
+      min-height: 60px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-title {
+      margin-right: auto;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .icon-button {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      font-size: 18px;
+    }
+
+    .editor-canvas {
+      position: relative;
+      min-height: 0;
+      margin: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      touch-action: none;
+      background:
+        linear-gradient(rgba(124,101,170,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,101,170,.05) 1px, transparent 1px),
+        rgba(255,255,255,.42);
+      background-size: 24px 24px;
+    }
+
+    .editor-slot {
+      position: absolute;
+      width: 66px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      transform:
+        translate(-50%, -50%)
+        rotate(var(--editor-rotation));
+      border: 2px solid var(--lavender-400);
+      border-radius: 9px;
+      background: rgba(255,255,255,.68);
+      box-shadow: 0 9px 24px rgba(83,65,116,.1);
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .editor-slot.active {
+      border-color: var(--lavender-600);
+      box-shadow: 0 0 0 5px rgba(155,131,200,.16);
+    }
+
+    .editor-slot span {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--lavender-500);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .editor-sidebar {
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .editor-sidebar h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .editor-sidebar .field {
+      min-height: 42px;
+    }
+
+    textarea.field {
+      height: 74px;
+      padding-top: 10px;
+      resize: vertical;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr 48px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--lavender-500);
+    }
+
+    .danger {
+      color: #a75d78;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(92px + env(safe-area-inset-bottom));
+      z-index: 500;
+      transform: translate(-50%, 18px);
+      padding: 10px 14px;
+      border-radius: 14px;
+      color: white;
+      background: rgba(75,58,102,.88);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+      font-size: 12px;
+      box-shadow: 0 12px 32px rgba(69,53,96,.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
+      }
+
+      .topbar {
+        min-height: 104px;
+        padding: 8px 10px;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .brand {
+        min-height: 36px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+      }
+
+      .brand h1 {
+        font-size: 16px;
+      }
+
+      .brand small {
+        display: inline;
+        margin-left: 6px;
+      }
+
+      .setup-row {
+        grid-template-columns: 118px minmax(0, 1fr) auto;
+      }
+
+      .primary {
+        width: 42px;
+        padding: 0;
+        font-size: 0;
+      }
+
+      .primary::after {
+        content: "▶";
+        font-size: 14px;
+      }
+
+      .subbar {
+        padding-inline: 10px;
+      }
+
+      .hint {
+        display: none;
+      }
+
+      .controls {
+        min-height: 70px;
+        padding-inline: 8px;
+      }
+
+      .soft-button {
+        height: 46px;
+        padding: 0 12px;
+      }
+
+      .status-pill {
+        display: none;
+      }
+
+      .modal {
+        height: min(760px, 94dvh);
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(340px, 1fr) auto;
+        overflow-y: auto;
+      }
+
+      .editor-main {
+        min-height: 420px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .editor-sidebar {
+        overflow: visible;
+      }
+
+  
+    .cut-panel {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      z-index: 120;
+      width: min(360px, calc(100% - 28px));
+      padding: 12px;
+      display: none;
+      gap: 9px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(252,250,255,.92);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      transform: translateX(-50%);
+    }
+
+    .cut-panel.open {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .cut-panel label {
+      font-size: 11px;
+      font-weight: 750;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cut-count {
+      min-width: 58px;
+      font-size: 11px;
+      text-align: center;
+      color: var(--lavender-600);
+      font-weight: 800;
+    }
+
+    .zoom-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.55);
+    }
+
+    .zoom-group .icon-button {
+      width: 38px;
+      height: 38px;
+      background: transparent;
+      border: 0;
+    }
+
+    .zoom-value {
+      min-width: 44px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 750;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+        align-items: flex-start;
+        overflow-y: auto;
+      }
+    }
+
+    @media (max-width: 430px) {
+      :root {
+        --card-w: 58px;
+      }
+
+      .question-preview {
+        max-width: 190px;
+      }
+
+      .soft-button .button-label {
+        display: none;
+      }
+
+      .soft-button {
+        min-width: 48px;
+        justify-content: center;
+      }
+
+      .button-icon {
+        font-size: 20px;
+      }
+    }
+  
+
+    /* v4: vertical cut stack, meanings, and persistent placement order */
+    .major-numeral {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-height: 54px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(25px, 3.8vw, 42px);
+      font-weight: 650;
+      letter-spacing: .04em;
+      color: var(--lavender-600);
+      text-shadow: 0 5px 14px rgba(124,101,170,.16);
+    }
+
+    .placement-order {
+      position: absolute;
+      left: 50%;
+      top: -14px;
+      z-index: 30;
+      min-width: 27px;
+      height: 27px;
+      display: none;
+      place-items: center;
+      transform: translateX(-50%);
+      border: 2px solid rgba(255,255,255,.94);
+      border-radius: 999px;
+      color: white;
+      background: var(--lavender-600);
+      box-shadow: 0 6px 16px rgba(69,53,96,.28);
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 850;
+      pointer-events: none;
+    }
+
+    .tarot-card.has-placement-order .placement-order {
+      display: grid;
+    }
+
+    .card-meaning-tooltip {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 10000;
+      width: min(270px, calc(100vw - 24px));
+      padding: 11px 12px;
+      display: none;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 14px;
+      color: var(--ink);
+      background: rgba(251,249,255,.96);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 14px 38px rgba(69,53,96,.22);
+      pointer-events: none;
+      line-height: 1.5;
+    }
+
+    .card-meaning-tooltip.show { display: block; }
+    .card-meaning-tooltip strong { display: block; margin-bottom: 3px; font-size: 12px; }
+    .card-meaning-tooltip .orientation {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      color: white;
+      background: var(--lavender-500);
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .card-meaning-tooltip p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+
+    .library-grid {
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      align-items: start;
+    }
+
+    .library-card {
+      min-height: 310px;
+      grid-template-rows: auto 92px auto auto;
+      gap: 7px;
+    }
+
+    .library-card .card-symbol { min-height: 82px; }
+
+    .library-meanings {
+      display: grid;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .library-meaning {
+      padding: 8px 9px;
+      border: 1px solid rgba(124,101,170,.12);
+      border-radius: 11px;
+      background: rgba(255,255,255,.55);
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .library-meaning b {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--lavender-600);
+      font-size: 10px;
+    }
+
+    .cut-panel {
+      width: min(430px, calc(100% - 24px));
+      max-height: min(74dvh, 700px);
+      grid-template-columns: minmax(0, 1fr) auto !important;
+    }
+
+    .cut-help { grid-column: 1 / -1; }
+
+    .cut-strip {
+      grid-column: 1 / -1;
+      position: relative;
+      display: block;
+      height: min(54dvh, 560px);
+      min-height: 260px;
+      padding: 12px 10px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.46);
+      scrollbar-width: thin;
+    }
+
+    .cut-stack {
+      position: relative;
+      width: 100%;
+      min-height: 100%;
+    }
+
+    .cut-card {
+      position: absolute;
+      left: 24px;
+      width: 88px;
+      height: 58px;
+      padding: 0;
+      border: 1px solid rgba(124,101,170,.25);
+      border-radius: 6px;
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 0 18%, rgba(255,255,255,.34) 19% 21%, transparent 22%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.2) 0 2px, transparent 2px 5px),
+        linear-gradient(145deg, #d4c6ef, #a58dce);
+      box-shadow: 0 5px 10px rgba(73,55,105,.12);
+      transition: left .15s ease, box-shadow .15s ease;
+    }
+
+    .cut-card:hover { left: 32px; transform: none; }
+    .cut-card.included { left: 46px; }
+    .cut-card.included:hover,
+    .cut-card.selected { left: 50px; transform: none; }
+
+    .cut-card.selected {
+      border-color: var(--lavender-600);
+      box-shadow: 0 8px 18px rgba(73,55,105,.25), 0 0 0 3px rgba(155,131,200,.16);
+    }
+
+    .cut-card.selected::after {
+      content: "ここまで";
+      position: absolute;
+      left: calc(100% + 10px);
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+      width: max-content;
+      padding: 4px 7px;
+      border-radius: 8px;
+      color: white;
+      background: var(--lavender-600);
+      font-size: 9px;
+      font-weight: 850;
+      box-shadow: 0 5px 12px rgba(73,55,105,.18);
+    }
+
+    @media (max-width: 520px) {
+      .cut-panel { width: calc(100% - 16px); }
+      .cut-strip { height: min(50dvh, 470px); }
+      .library-grid { grid-template-columns: 1fr; }
+      .library-card { min-height: 275px; }
+    }
+
+
+    /* v5: in-field cut interaction and player card styling */
+    :root {
+      --custom-card-front: #fffafd;
+      --custom-card-front-tint: #eee7fa;
+      --custom-card-back: #b7a4dc;
+      --custom-card-back-dark: #8d73bd;
+      --custom-card-accent: #765ca7;
+      --custom-card-pattern: repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 3px, transparent 3px 8px);
+    }
+
+    #cutPanel { display: none !important; }
+
+    .card-front {
+      color: var(--custom-card-accent);
+      background:
+        radial-gradient(circle at 50% 32%, rgba(255,255,255,.92), transparent 33%),
+        linear-gradient(160deg, var(--custom-card-front), var(--custom-card-front-tint));
+    }
+
+    .card-back {
+      background:
+        linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12)),
+        var(--custom-card-pattern),
+        radial-gradient(circle at 50% 50%, transparent 0 18%, rgba(255,255,255,.34) 19% 21%, transparent 22% 34%, rgba(255,255,255,.22) 35% 37%, transparent 38%),
+        linear-gradient(145deg, var(--custom-card-back), var(--custom-card-back-dark));
+    }
+
+    .card-back::before { display: none !important; content: none !important; }
+
+    .back-motif {
+      width: 58%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 50%;
+      color: white;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1;
+      box-shadow:
+        0 0 0 5px rgba(255,255,255,.13),
+        0 0 30px rgba(255,255,255,.24);
+      text-shadow: 0 2px 12px rgba(73,55,105,.22);
+    }
+
+    .back-motif:empty {
+      border-style: dashed;
+      opacity: .45;
+    }
+
+    .major-numeral {
+      width: calc(100% - 4px);
+      min-height: 0;
+      max-width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: clamp(17px, calc(var(--card-w) * .31), 28px);
+      line-height: 1;
+      letter-spacing: -.035em;
+      color: var(--custom-card-accent);
+    }
+
+    .major-numeral.medium {
+      font-size: clamp(15px, calc(var(--card-w) * .26), 23px);
+      transform: scaleX(.93);
+    }
+
+    .major-numeral.long {
+      font-size: clamp(12px, calc(var(--card-w) * .205), 19px);
+      transform: scaleX(.9);
+    }
+
+    .placement-order,
+    .card-meaning-tooltip .orientation {
+      background: var(--custom-card-accent);
+    }
+
+    .cut-boundary-label {
+      position: absolute;
+      left: calc(100% + 9px);
+      top: 50%;
+      z-index: 50;
+      display: none;
+      width: max-content;
+      padding: 5px 8px;
+      transform: translateY(-50%);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 9px;
+      color: white;
+      background: var(--custom-card-accent);
+      box-shadow: 0 7px 18px rgba(69,53,96,.24);
+      font-size: 10px;
+      font-weight: 850;
+      pointer-events: none;
+    }
+
+    .tarot-card.cut-boundary .cut-boundary-label { display: block; }
+    .tarot-card.cut-preview .card-inner {
+      box-shadow:
+        0 10px 22px rgba(69,53,96,.22),
+        0 0 0 2px rgba(255,255,255,.46) inset;
+    }
+
+    .style-modal {
+      width: min(660px, 100%);
+      max-height: min(760px, 92dvh);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 24px;
+      background: rgba(249,247,255,.96);
+      box-shadow: var(--shadow);
+    }
+
+    .style-body {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px;
+      overflow-y: auto;
+      max-height: calc(92dvh - 62px);
+    }
+
+    .style-preview-wrap {
+      min-height: 305px;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,255,255,.82), transparent 48%),
+        rgba(232,224,247,.48);
+    }
+
+    .style-preview-card {
+      width: 118px;
+      aspect-ratio: 2 / 3.4;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(83,65,116,.22);
+      border-radius: 13px;
+      background:
+        linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12)),
+        var(--custom-card-pattern),
+        radial-gradient(circle at 50% 50%, transparent 0 18%, rgba(255,255,255,.34) 19% 21%, transparent 22% 34%, rgba(255,255,255,.22) 35% 37%, transparent 38%),
+        linear-gradient(145deg, var(--custom-card-back), var(--custom-card-back-dark));
+      box-shadow: 0 16px 34px rgba(69,53,96,.2);
+    }
+
+    .style-preview-card .back-motif { width: 62%; font-size: 40px; }
+    .style-preview-wrap small { color: var(--muted); font-size: 10px; }
+
+    .style-controls {
+      display: grid;
+      gap: 13px;
+      align-content: start;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: 1fr 54px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .color-row label,
+    .style-controls > label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    input[type="color"] {
+      width: 54px;
+      height: 40px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,.7);
+      cursor: pointer;
+    }
+
+    .library-card {
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255,255,255,.92), transparent 35%),
+        linear-gradient(155deg, var(--custom-card-front), var(--custom-card-front-tint));
+    }
+
+    @media (max-width: 620px) {
+      .style-body { grid-template-columns: 1fr; }
+      .style-preview-wrap { min-height: 230px; }
+      .style-preview-card { width: 92px; }
+    }
+
+  
+
+    /* v6: scalable baseline, coordinated theme, pile workspaces and clearer controls */
+    :root {
+      --field-scale: .8;
+      --theme-rgb: 118, 92, 167;
+      --theme-panel: rgba(255,255,255,.74);
+      --theme-panel-strong: rgba(255,255,255,.91);
+      --theme-soft: #eee8fa;
+      --theme-soft-2: #e7eefb;
+      --theme-mid: #b7a4dc;
+      --theme-dark: #765ca7;
+      --theme-shadow: rgba(72, 54, 102, .17);
+    }
+
+    .app {
+      background:
+        radial-gradient(circle at 20% 12%, rgba(255,255,255,.95), transparent 31%),
+        radial-gradient(circle at 82% 22%, color-mix(in srgb, var(--theme-soft-2) 72%, transparent), transparent 27%),
+        linear-gradient(145deg, var(--lavender-50) 0%, var(--theme-soft) 50%, var(--theme-soft-2) 100%);
+    }
+
+    .topbar, .controls {
+      background: var(--theme-panel);
+      border-color: var(--line);
+    }
+
+    .subbar { background: color-mix(in srgb, var(--theme-panel) 72%, transparent); }
+    .brand-mark, .primary, .soft-button.active {
+      background: linear-gradient(145deg, var(--theme-mid), var(--theme-dark));
+      box-shadow: 0 8px 22px var(--theme-shadow);
+    }
+
+    .soft-button, .icon-button, .field, .soft-select, .zoom-group, .status-pill,
+    .modal, .style-modal, .library-modal {
+      border-color: var(--line);
+      box-shadow: 0 7px 20px color-mix(in srgb, var(--theme-shadow) 48%, transparent);
+    }
+
+    .card-inner, .style-preview-card {
+      box-shadow: 0 8px 20px var(--theme-shadow), 0 1px 0 rgba(255,255,255,.85) inset;
+    }
+
+    .table {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,.43), transparent 45%),
+        repeating-radial-gradient(circle at 50% 48%, rgba(255,255,255,.06) 0 2px, rgba(var(--theme-rgb),.026) 2px 5px);
+    }
+
+    .controls {
+      gap: 7px;
+      padding-block: 8px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .control-cluster {
+      position: relative;
+      min-width: max-content;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 16px 6px 5px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.38);
+    }
+
+    .cluster-label {
+      position: absolute;
+      left: 11px;
+      top: 3px;
+      color: var(--muted);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      pointer-events: none;
+    }
+
+    .control-cluster .soft-button {
+      height: 42px;
+      padding-inline: 11px;
+      box-shadow: none;
+    }
+
+    .control-cluster .zoom-group { padding: 1px; box-shadow: none; }
+    .control-cluster .zoom-group .icon-button { width: 34px; height: 34px; }
+
+    .tarot-card {
+      transform:
+        translate3d(var(--x), var(--y), 0)
+        translate(-50%, -50%)
+        rotate(var(--rotation))
+        translateY(var(--fan-lift, 0px))
+        scale(var(--card-scale, 1));
+    }
+
+    .tarot-card.fan-hover {
+      --fan-lift: -17px;
+      --card-scale: 1.045;
+      filter: drop-shadow(0 15px 15px var(--theme-shadow));
+    }
+
+    .tarot-card.fan-hover .card-inner {
+      box-shadow: 0 13px 25px var(--theme-shadow), 0 0 0 2px rgba(255,255,255,.52) inset;
+    }
+
+    .pile-layer { z-index: 1; }
+    .card-layer { z-index: 4; }
+    .order-layer { z-index: 10000; }
+
+    .pile-zone {
+      position: absolute;
+      width: calc(var(--card-w) + 22px);
+      height: calc(var(--card-h) + 22px);
+      transform: translate(-50%, -50%);
+      border: 1.5px dashed rgba(var(--theme-rgb), .38);
+      border-radius: 15px;
+      background: rgba(255,255,255,.15);
+      box-shadow: 0 0 0 5px rgba(var(--theme-rgb), .035) inset;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+      pointer-events: none;
+    }
+
+    .pile-zone.snap-ready {
+      border-color: var(--theme-dark);
+      background: rgba(var(--theme-rgb), .13);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .pile-zone-label {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 6px);
+      width: max-content;
+      transform: translateX(-50%);
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--theme-dark);
+      background: var(--theme-panel-strong);
+      border: 1px solid var(--line);
+      font-size: 9px;
+      font-weight: 850;
+      box-shadow: 0 5px 14px color-mix(in srgb, var(--theme-shadow) 45%, transparent);
+    }
+
+    .field-order-badge {
+      position: absolute;
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 2px solid rgba(255,255,255,.94);
+      border-radius: 50%;
+      color: white;
+      background: var(--theme-dark);
+      box-shadow: 0 7px 18px var(--theme-shadow);
+      font-size: 12px;
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    .placement-order { display: none !important; }
+
+    .pile-count-badge {
+      position: absolute;
+      right: -8px;
+      top: -8px;
+      min-width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      padding: 0 6px;
+      border: 2px solid rgba(255,255,255,.92);
+      border-radius: 999px;
+      color: white;
+      background: var(--theme-dark);
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    @media (max-width: 720px) {
+      .control-cluster { padding-top: 14px; }
+      .cluster-label { top: 2px; }
+      .controls { min-height: 76px; }
+    }
+
+    @media (max-width: 430px) {
+      .control-cluster { padding-inline: 3px; }
+      .control-cluster .soft-button { min-width: 43px; padding-inline: 8px; }
+      .zoom-value { min-width: 39px; }
+    }
+
+
+    .field:focus, .soft-select:focus {
+      border-color: rgba(var(--theme-rgb), .46);
+      box-shadow: 0 0 0 4px rgba(var(--theme-rgb), .12);
+    }
+
+    .spread-slot {
+      border-color: rgba(var(--theme-rgb), .34);
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.12);
+    }
+
+    .spread-slot.ready {
+      border-color: rgba(var(--theme-rgb), .78);
+      background: rgba(var(--theme-rgb), .08);
+    }
+
+    .slot-number, .slot-label { color: var(--theme-dark); }
+    .editor-slot { border-color: var(--theme-mid); box-shadow: 0 9px 24px var(--theme-shadow); }
+    .editor-slot.active { border-color: var(--theme-dark); box-shadow: 0 0 0 5px rgba(var(--theme-rgb), .15); }
+    .editor-slot span { background: var(--theme-dark); }
+
+    .toast, .card-meaning-tooltip, .cut-boundary-label {
+      background: color-mix(in srgb, var(--theme-dark) 92%, black 8%);
+      box-shadow: 0 12px 32px var(--theme-shadow);
+    }
+
+    .card-meaning-tooltip .orientation, .placement-order { background: var(--theme-dark); }
+    .library-card, .style-preview-wrap, .editor-canvas {
+      border-color: var(--line);
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--theme-shadow) 42%, transparent);
+    }
+
+    .tarot-card.selected { filter: drop-shadow(0 0 12px rgba(var(--theme-rgb), .48)); }
+
+
+    /* v7: contrast-safe adaptive theme and UI audit fixes */
+    :root {
+      --theme-surface: #fbfaff;
+      --theme-surface-strong: #ffffff;
+      --theme-surface-soft: #f7f4fb;
+      --theme-action-soft: #eee8fa;
+      --theme-on-action: #ffffff;
+      --theme-shadow-soft: rgba(36, 40, 51, .075);
+      --theme-shadow-strong: rgba(36, 40, 51, .19);
+      --card-shadow: rgba(43, 46, 54, .16);
+      --placeholder: #77717f;
+      --line-solid: #d8d3df;
+      --custom-card-back-ink: #ffffff;
+      --custom-card-border: #847f8a;
+      --card-pattern-ink: rgba(255,255,255,.18);
+    }
+
+    html, body {
+      background: var(--theme-soft);
+      color: var(--ink);
+    }
+
+    .app {
+      background:
+        radial-gradient(circle at 18% 8%, color-mix(in srgb, var(--theme-surface-strong) 96%, transparent), transparent 31%),
+        radial-gradient(circle at 83% 19%, color-mix(in srgb, var(--theme-soft-2) 80%, transparent), transparent 29%),
+        linear-gradient(145deg, var(--theme-surface-strong) 0%, var(--theme-soft) 52%, var(--theme-soft-2) 100%);
+    }
+
+    .topbar,
+    .controls,
+    .subbar {
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .topbar,
+    .controls {
+      background: var(--theme-panel);
+      box-shadow: 0 1px 0 rgba(255,255,255,.44) inset;
+    }
+
+    .subbar {
+      background: color-mix(in srgb, var(--theme-panel) 80%, transparent);
+    }
+
+    .table-wrap {
+      background: color-mix(in srgb, var(--theme-surface) 62%, transparent);
+    }
+
+    .table {
+      background:
+        radial-gradient(circle at 50% 43%, color-mix(in srgb, var(--theme-surface-strong) 73%, transparent), transparent 48%),
+        repeating-radial-gradient(circle at 50% 48%, rgba(255,255,255,.055) 0 2px, rgba(var(--theme-rgb),.022) 2px 5px),
+        color-mix(in srgb, var(--theme-surface) 74%, transparent);
+    }
+
+    .table::before {
+      border-color: color-mix(in srgb, var(--line-solid) 68%, transparent);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.35),
+        inset 0 0 56px color-mix(in srgb, var(--theme-shadow-soft) 70%, transparent);
+    }
+
+    .brand h1,
+    .spread-title,
+    .modal-title,
+    .card-meaning-tooltip strong,
+    .library-card .card-name {
+      color: var(--ink);
+    }
+
+    .brand small,
+    .question-preview,
+    .hint,
+    .cluster-label,
+    .style-preview-wrap small,
+    .style-controls > label,
+    .editor-sidebar label,
+    .library-meaning,
+    .card-meaning-tooltip p {
+      color: var(--muted);
+    }
+
+    .field,
+    .soft-select,
+    .soft-button,
+    .icon-button,
+    .zoom-group,
+    .status-pill,
+    input[type="color"] {
+      color: var(--ink);
+      background: var(--theme-panel-strong);
+      border: 1px solid var(--line);
+      box-shadow: 0 3px 12px var(--theme-shadow-soft), 0 1px 0 rgba(255,255,255,.42) inset;
+    }
+
+    .field::placeholder,
+    textarea::placeholder {
+      color: var(--placeholder);
+      opacity: 1;
+    }
+
+    .field:hover,
+    .soft-select:hover,
+    .soft-button:hover,
+    .icon-button:hover,
+    input[type="color"]:hover {
+      border-color: color-mix(in srgb, var(--theme-dark) 42%, var(--line-solid));
+      background: color-mix(in srgb, var(--theme-panel-strong) 94%, var(--theme-action-soft));
+    }
+
+    .field:focus,
+    .soft-select:focus,
+    .soft-button:focus-visible,
+    .icon-button:focus-visible,
+    input[type="color"]:focus-visible {
+      outline: none;
+      border-color: var(--theme-dark);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-action-soft) 78%, transparent);
+    }
+
+    .primary,
+    .brand-mark,
+    .soft-button.active {
+      color: var(--theme-on-action);
+      background: linear-gradient(145deg, var(--theme-mid), var(--theme-dark));
+      border: 1px solid color-mix(in srgb, var(--theme-dark) 72%, transparent);
+      box-shadow: 0 7px 18px var(--theme-shadow-soft);
+      text-shadow: none;
+    }
+
+    .primary:hover,
+    .soft-button.active:hover {
+      filter: brightness(.97) saturate(1.04);
+      box-shadow: 0 9px 22px var(--theme-shadow-strong);
+    }
+
+    .brand-mark {
+      box-shadow: 0 6px 16px var(--theme-shadow-soft);
+    }
+
+    .controls {
+      gap: 8px;
+      padding-inline: 10px;
+    }
+
+    .control-cluster {
+      border-color: var(--line);
+      background: color-mix(in srgb, var(--theme-surface-soft) 86%, transparent);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.36);
+    }
+
+    .control-cluster .soft-button {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .control-cluster .soft-button:hover {
+      background: var(--theme-panel-strong);
+      border-color: var(--line);
+    }
+
+    .control-cluster .soft-button.active {
+      color: var(--theme-on-action);
+      background: var(--theme-dark);
+      border-color: transparent;
+    }
+
+    .status-pill {
+      position: sticky;
+      right: 8px;
+      margin-left: 2px;
+      z-index: 3;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      color: var(--ink);
+      background: var(--theme-panel-strong);
+      font-weight: 750;
+      box-shadow: 0 4px 14px var(--theme-shadow-soft);
+    }
+
+    .status-pill::before {
+      content: "状態";
+      padding: 2px 5px;
+      border-radius: 999px;
+      color: var(--theme-on-action);
+      background: var(--theme-dark);
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: .05em;
+    }
+
+    .modal-backdrop {
+      background: rgba(25, 27, 34, .26);
+      backdrop-filter: blur(9px) saturate(.86);
+    }
+
+    .modal,
+    .style-modal,
+    .library-modal {
+      color: var(--ink);
+      background: var(--theme-surface-strong);
+      border: 1px solid color-mix(in srgb, var(--line-solid) 86%, transparent);
+      box-shadow: 0 26px 74px rgba(24, 27, 34, .18);
+    }
+
+    .modal-header {
+      border-color: var(--line);
+      background: color-mix(in srgb, var(--theme-surface-strong) 92%, var(--theme-action-soft));
+    }
+
+    .modal-header > span {
+      color: var(--muted) !important;
+      line-height: 1.35;
+    }
+
+    .style-body {
+      background: var(--theme-surface-strong);
+    }
+
+    .style-preview-wrap,
+    .editor-canvas,
+    .library-card {
+      background-color: var(--theme-surface-soft);
+      border-color: var(--line);
+      box-shadow: 0 8px 24px var(--theme-shadow-soft);
+    }
+
+    .style-preview-wrap {
+      background:
+        radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--theme-surface-strong) 92%, transparent), transparent 48%),
+        var(--theme-surface-soft);
+    }
+
+    .style-preview-card,
+    .card-inner {
+      box-shadow: 0 8px 22px var(--card-shadow), 0 1px 0 rgba(255,255,255,.52) inset;
+    }
+
+    .color-row {
+      min-height: 58px;
+      padding: 8px 10px 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--theme-surface-soft);
+    }
+
+    .color-row label {
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    input[type="color"] {
+      width: 56px;
+      height: 42px;
+      padding: 4px;
+    }
+
+    .contrast-note {
+      position: relative;
+      padding: 9px 11px 9px 31px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--theme-action-soft) 62%, var(--theme-surface-strong));
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .contrast-note::before {
+      content: "✓";
+      position: absolute;
+      left: 10px;
+      top: 9px;
+      width: 15px;
+      height: 15px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--theme-on-action);
+      background: var(--theme-dark);
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .contrast-note[data-corrected="true"]::before {
+      content: "A";
+    }
+
+    .card-face {
+      border-color: color-mix(in srgb, var(--custom-card-border) 55%, transparent);
+    }
+
+    .card-front,
+    .major-numeral,
+    .library-card .card-symbol,
+    .library-card .card-index {
+      color: var(--custom-card-accent);
+    }
+
+    .card-symbol {
+      text-shadow: 0 4px 12px color-mix(in srgb, var(--card-shadow) 70%, transparent);
+    }
+
+    .back-motif {
+      color: var(--custom-card-back-ink);
+      border-color: color-mix(in srgb, var(--custom-card-back-ink) 72%, transparent);
+      box-shadow:
+        0 0 0 5px color-mix(in srgb, var(--custom-card-back-ink) 12%, transparent),
+        0 0 24px color-mix(in srgb, var(--custom-card-back-ink) 18%, transparent);
+      text-shadow: 0 2px 8px var(--card-shadow);
+    }
+
+    .tarot-card.dragging {
+      filter: drop-shadow(0 15px 17px var(--theme-shadow-strong));
+    }
+
+    .tarot-card.selected,
+    .tarot-card.fan-hover {
+      filter: drop-shadow(0 10px 15px var(--theme-shadow-strong));
+    }
+
+    .tarot-card.fan-hover .card-inner {
+      box-shadow:
+        0 13px 25px var(--card-shadow),
+        0 0 0 2px color-mix(in srgb, var(--theme-dark) 46%, white) inset;
+    }
+
+    .spread-slot,
+    .pile-zone {
+      border-color: color-mix(in srgb, var(--theme-dark) 45%, transparent);
+      background: color-mix(in srgb, var(--theme-action-soft) 28%, transparent);
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.10);
+    }
+
+    .spread-slot.ready,
+    .pile-zone.snap-ready {
+      border-color: var(--theme-dark);
+      background: color-mix(in srgb, var(--theme-action-soft) 70%, transparent);
+    }
+
+    .slot-number,
+    .field-order-badge,
+    .pile-count-badge,
+    .card-meaning-tooltip .orientation,
+    .cut-boundary-label {
+      color: var(--theme-on-action);
+      background: var(--theme-dark);
+      box-shadow: 0 5px 14px var(--theme-shadow-soft);
+    }
+
+    .slot-label,
+    .pile-zone-label {
+      color: var(--ink);
+      background: var(--theme-panel-strong);
+      border-color: var(--line);
+      box-shadow: 0 4px 12px var(--theme-shadow-soft);
+    }
+
+    .card-meaning-tooltip {
+      color: var(--ink);
+      background: var(--theme-panel-strong);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 40px rgba(24,27,34,.17);
+    }
+
+    .toast {
+      color: var(--theme-on-action);
+      background: var(--theme-dark);
+      box-shadow: 0 12px 30px var(--theme-shadow-strong);
+    }
+
+    .library-meaning {
+      color: var(--muted);
+      background: var(--theme-surface-strong);
+      border-color: var(--line);
+    }
+
+    .library-meaning b {
+      color: var(--ink);
+    }
+
+    .danger {
+      color: #9b3f5e;
+    }
+
+    @media (max-width: 720px) {
+      .modal-header > span {
+        max-width: 44vw;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      .status-pill {
+        display: none;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .topbar {
+        background: var(--theme-panel-strong);
+      }
+
+      .control-cluster {
+        background: var(--theme-surface-soft);
+      }
+    }
+
+
+    /* v7.1: pile depth and remaining hard-coded color cleanup */
+    :root {
+      --card-front-glow: rgba(255,255,255,.74);
+      --card-back-sheen: rgba(255,255,255,.12);
+      --card-back-ring: rgba(255,255,255,.24);
+    }
+
+    .card-front {
+      background:
+        radial-gradient(circle at 50% 32%, var(--card-front-glow), transparent 33%),
+        linear-gradient(160deg, var(--custom-card-front), var(--custom-card-front-tint));
+    }
+
+    .library-card {
+      background:
+        radial-gradient(circle at 50% 22%, var(--card-front-glow), transparent 35%),
+        linear-gradient(155deg, var(--custom-card-front), var(--custom-card-front-tint));
+    }
+
+    .card-back,
+    .style-preview-card {
+      background:
+        linear-gradient(var(--card-back-sheen), var(--card-back-sheen)),
+        var(--custom-card-pattern),
+        radial-gradient(circle at 50% 50%, transparent 0 18%, var(--card-back-ring) 19% 21%, transparent 22% 34%, color-mix(in srgb, var(--card-back-ring) 68%, transparent) 35% 37%, transparent 38%),
+        linear-gradient(145deg, var(--custom-card-back), var(--custom-card-back-dark));
+    }
+
+    .deck-badge {
+      color: var(--theme-on-action);
+      background: var(--theme-dark);
+      border: 1px solid color-mix(in srgb, var(--theme-on-action) 36%, transparent);
+      box-shadow: 0 5px 14px var(--theme-shadow-soft);
+    }
+
+    .tarot-card.in-pile:not(.pile-top) .card-inner {
+      box-shadow: 0 1px 1px color-mix(in srgb, var(--card-shadow) 32%, transparent);
+    }
+
+    .tarot-card.in-pile.pile-top .card-inner {
+      box-shadow:
+        0 9px 22px var(--card-shadow),
+        0 1px 0 rgba(255,255,255,.48) inset;
+    }
+
+    .tarot-card.in-pile:not(.pile-top) .card-face {
+      border-color: color-mix(in srgb, var(--custom-card-border) 38%, transparent);
+    }
+
+
+    /* v7.2: modal layering and small-screen clarity */
+    .modal-backdrop {
+      z-index: 20000;
+    }
+
+    .modal-title {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 620px) {
+      .style-modal .modal-header > span,
+      .library-modal .modal-header > span {
+        display: none;
+      }
+
+      .modal-title {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .setup-row {
+        grid-template-columns: 124px minmax(0, 1fr) 42px;
+      }
+
+      .setup-row .soft-select {
+        padding-inline: 9px 24px;
+        font-size: 12.5px;
+      }
+    }
+
+  
+
+    /* v8: pastel-cute visual restoration and reliable card-back patterns */
+    :root {
+      --custom-card-pattern-image: repeating-linear-gradient(45deg, var(--card-pattern-ink) 0 2px, transparent 2px 7px);
+      --custom-card-pattern-size: auto;
+      --custom-card-pattern-repeat: repeat;
+      --custom-card-pattern-position: 0 0;
+    }
+
+    .app {
+      background:
+        radial-gradient(circle at 8% 6%, rgba(255,255,255,.98) 0 4%, transparent 24%),
+        radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--theme-action-soft) 62%, transparent) 0 8%, transparent 29%),
+        radial-gradient(circle at 14% 88%, color-mix(in srgb, var(--theme-soft-2) 74%, transparent) 0 9%, transparent 31%),
+        linear-gradient(145deg, var(--theme-surface-strong) 0%, var(--theme-soft) 53%, var(--theme-soft-2) 100%);
+    }
+
+    .topbar {
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.72) inset,
+        0 5px 22px var(--theme-shadow-soft);
+    }
+
+    .brand-mark {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px 15px 15px 7px;
+      box-shadow:
+        0 7px 17px var(--theme-shadow-soft),
+        0 0 0 3px rgba(255,255,255,.36) inset;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 26px;
+      height: 9px;
+      left: -4px;
+      top: 3px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.34);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+
+    .table {
+      background:
+        radial-gradient(circle at 50% 43%, color-mix(in srgb, var(--theme-surface-strong) 82%, transparent), transparent 48%),
+        radial-gradient(circle, color-mix(in srgb, var(--theme-dark) 12%, transparent) 0 1px, transparent 1.35px) 0 0 / 24px 24px,
+        linear-gradient(135deg, transparent 0 49.6%, color-mix(in srgb, var(--theme-dark) 3%, transparent) 49.7% 50.3%, transparent 50.4%) 0 0 / 38px 38px,
+        color-mix(in srgb, var(--theme-surface) 78%, transparent);
+    }
+
+    .table::before {
+      inset: 20px;
+      border-radius: 31px;
+      border-color: color-mix(in srgb, var(--theme-dark) 17%, white);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.54),
+        inset 0 0 58px color-mix(in srgb, var(--theme-action-soft) 24%, transparent);
+    }
+
+    .control-cluster {
+      border-radius: 20px;
+      background:
+        linear-gradient(145deg,
+          color-mix(in srgb, var(--theme-surface-strong) 92%, var(--theme-action-soft)),
+          color-mix(in srgb, var(--theme-surface-soft) 91%, white));
+      border-color: color-mix(in srgb, var(--theme-dark) 15%, var(--line));
+      box-shadow:
+        0 5px 16px var(--theme-shadow-soft),
+        0 1px 0 rgba(255,255,255,.85) inset;
+    }
+
+    .cluster-label {
+      color: color-mix(in srgb, var(--theme-dark) 72%, var(--ink));
+      letter-spacing: .08em;
+    }
+
+    .control-cluster .soft-button {
+      border-radius: 14px;
+    }
+
+    .control-cluster .soft-button .button-icon {
+      width: 27px;
+      height: 27px;
+      flex: 0 0 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--theme-dark);
+      background: color-mix(in srgb, var(--theme-action-soft) 76%, white);
+      box-shadow: 0 1px 0 rgba(255,255,255,.74) inset;
+    }
+
+    .control-cluster .soft-button:hover .button-icon {
+      transform: translateY(-1px) rotate(-2deg);
+    }
+
+    .control-cluster .soft-button.active .button-icon,
+    .primary .button-icon {
+      color: var(--theme-on-action);
+      background: rgba(255,255,255,.18);
+    }
+
+    .soft-button,
+    .primary,
+    .field,
+    .soft-select,
+    .zoom-group,
+    .status-pill {
+      border-radius: 15px;
+    }
+
+    .primary {
+      background:
+        linear-gradient(145deg,
+          color-mix(in srgb, var(--theme-mid) 88%, white),
+          var(--theme-dark));
+      box-shadow:
+        0 7px 17px var(--theme-shadow-soft),
+        0 1px 0 rgba(255,255,255,.36) inset;
+    }
+
+    .modal-backdrop {
+      background: rgba(var(--theme-rgb), .17);
+      backdrop-filter: blur(10px) saturate(.92);
+    }
+
+    .modal,
+    .style-modal,
+    .library-modal {
+      border-radius: 27px;
+      border-color: color-mix(in srgb, var(--theme-dark) 16%, white);
+      box-shadow:
+        0 24px 68px var(--theme-shadow-strong),
+        0 1px 0 rgba(255,255,255,.80) inset;
+    }
+
+    .modal-header {
+      background:
+        linear-gradient(100deg,
+          color-mix(in srgb, var(--theme-action-soft) 62%, white),
+          color-mix(in srgb, var(--theme-soft-2) 58%, white));
+    }
+
+    .style-body {
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .style-preview-wrap {
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,.92), transparent 42%),
+        radial-gradient(circle, color-mix(in srgb, var(--theme-dark) 10%, transparent) 0 1px, transparent 1.3px) 0 0 / 17px 17px,
+        linear-gradient(155deg,
+          color-mix(in srgb, var(--theme-action-soft) 72%, white),
+          color-mix(in srgb, var(--theme-soft-2) 58%, white));
+      box-shadow:
+        0 9px 24px var(--theme-shadow-soft),
+        0 1px 0 rgba(255,255,255,.82) inset;
+    }
+
+    .color-row {
+      min-height: 60px;
+      border-radius: 16px;
+      background:
+        linear-gradient(145deg,
+          color-mix(in srgb, var(--theme-surface-strong) 94%, var(--theme-action-soft)),
+          var(--theme-surface-soft));
+      box-shadow: 0 4px 12px var(--theme-shadow-soft);
+    }
+
+    input[type="color"] {
+      border-radius: 13px;
+      background: white;
+      box-shadow: 0 3px 9px var(--theme-shadow-soft);
+    }
+
+    .contrast-note {
+      border-radius: 14px;
+      background:
+        linear-gradient(145deg,
+          color-mix(in srgb, var(--theme-action-soft) 68%, white),
+          color-mix(in srgb, var(--theme-soft-2) 45%, white));
+    }
+
+    .tarot-card,
+    .card-face,
+    .card-inner {
+      border-radius: 12px;
+    }
+
+    .card-front {
+      background:
+        radial-gradient(circle at 50% 25%, var(--card-front-glow), transparent 24%),
+        linear-gradient(160deg, var(--custom-card-front), var(--custom-card-front-tint));
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.30) inset,
+        0 0 0 5px color-mix(in srgb, var(--custom-card-accent) 3%, transparent) inset;
+    }
+
+    .card-back,
+    .style-preview-card {
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        linear-gradient(var(--card-back-sheen), var(--card-back-sheen)),
+        radial-gradient(circle at 50% 50%, transparent 0 18%, var(--card-back-ring) 19% 21%, transparent 22% 34%, color-mix(in srgb, var(--card-back-ring) 68%, transparent) 35% 37%, transparent 38%),
+        linear-gradient(145deg, var(--custom-card-back), var(--custom-card-back-dark));
+    }
+
+    .card-back {
+      position: absolute;
+      inset: 0;
+    }
+
+    .style-preview-card {
+      position: relative;
+    }
+
+    .card-back::after,
+    .style-preview-card::after {
+      content: "" !important;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: block !important;
+      border-radius: inherit;
+      background-image: var(--custom-card-pattern-image);
+      background-size: var(--custom-card-pattern-size);
+      background-repeat: var(--custom-card-pattern-repeat);
+      background-position: var(--custom-card-pattern-position);
+      opacity: .92;
+      pointer-events: none;
+    }
+
+    .back-motif {
+      position: relative;
+      z-index: 3;
+      width: 57%;
+      background: color-mix(in srgb, var(--custom-card-back) 76%, transparent);
+      box-shadow:
+        0 0 0 5px color-mix(in srgb, var(--custom-card-back-ink) 10%, transparent),
+        0 7px 20px var(--card-shadow),
+        0 1px 0 rgba(255,255,255,.36) inset;
+    }
+
+    .style-preview-card {
+      border-radius: 16px;
+      box-shadow:
+        0 15px 32px var(--card-shadow),
+        0 1px 0 rgba(255,255,255,.58) inset;
+    }
+
+    .card-inner {
+      box-shadow:
+        0 7px 18px var(--card-shadow),
+        0 1px 0 rgba(255,255,255,.60) inset;
+    }
+
+    .tarot-card.in-pile.pile-top .card-inner {
+      box-shadow:
+        0 8px 19px var(--card-shadow),
+        0 1px 0 rgba(255,255,255,.56) inset;
+    }
+
+    .slot-number,
+    .field-order-badge,
+    .pile-count-badge {
+      border: 2px solid rgba(255,255,255,.78);
+    }
+
+    .slot-label,
+    .pile-zone-label {
+      border-radius: 11px;
+    }
+
+    .card-meaning-tooltip {
+      border-radius: 18px;
+      background:
+        linear-gradient(145deg,
+          color-mix(in srgb, var(--theme-surface-strong) 94%, var(--theme-action-soft)),
+          var(--theme-surface-strong));
+    }
+
+    @media (max-width: 720px) {
+      .control-cluster .soft-button .button-icon {
+        width: 29px;
+        height: 29px;
+        flex-basis: 29px;
+      }
+
+      .style-body {
+        padding: 14px;
+      }
+    }
+
+  
+
+    /* v9: optional readability correction */
+    .readability-toggle {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: color-mix(in srgb, var(--theme-panel-strong) 92%, var(--theme-action-soft));
+      box-shadow: 0 4px 14px var(--theme-shadow-soft);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .readability-toggle-copy {
+      min-width: 0;
+    }
+
+    .readability-toggle-title {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .readability-toggle-description {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .switch-control {
+      position: relative;
+      width: 50px;
+      height: 29px;
+      flex: 0 0 auto;
+    }
+
+    .switch-control input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--theme-surface-soft) 86%, var(--theme-panel-strong));
+      box-shadow: inset 0 2px 5px var(--theme-shadow-soft);
+      transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--theme-surface-strong);
+      box-shadow: 0 3px 8px var(--theme-shadow-strong);
+      transition: transform .2s cubic-bezier(.2,.8,.2,1), background .2s ease;
+    }
+
+    .switch-control input:checked + .switch-track {
+      border-color: color-mix(in srgb, var(--theme-dark) 62%, transparent);
+      background: var(--theme-dark);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,.08), 0 0 0 3px color-mix(in srgb, var(--theme-action-soft) 60%, transparent);
+    }
+
+    .switch-control input:checked + .switch-track::after {
+      transform: translateX(21px);
+      background: var(--theme-on-action);
+    }
+
+    .switch-control input:focus-visible + .switch-track {
+      outline: 3px solid color-mix(in srgb, var(--theme-dark) 38%, transparent);
+      outline-offset: 3px;
+    }
+
+    .contrast-note[data-mode="raw"]::before {
+      content: "◌";
+    }
+
+    .contrast-note[data-mode="raw"] {
+      border-style: dashed;
+    }
+
+  
+
+    /* v10: card face and reading field use independent colors */
+    :root {
+      --custom-field: #f2eef9;
+      --custom-field-ink: rgba(118, 92, 167, .075);
+      --custom-field-glow: rgba(255,255,255,.52);
+    }
+
+    .table {
+      background:
+        radial-gradient(circle at 50% 43%, var(--custom-field-glow), transparent 49%),
+        radial-gradient(circle, var(--custom-field-ink) 0 1px, transparent 1.35px) 0 0 / 24px 24px,
+        linear-gradient(135deg, transparent 0 49.6%, color-mix(in srgb, var(--custom-field-ink) 44%, transparent) 49.7% 50.3%, transparent 50.4%) 0 0 / 38px 38px,
+        var(--custom-field);
+    }
+
+    .style-preview-wrap {
+      background:
+        radial-gradient(circle at 50% 45%, var(--custom-field-glow), transparent 45%),
+        radial-gradient(circle, var(--custom-field-ink) 0 1px, transparent 1.3px) 0 0 / 17px 17px,
+        var(--custom-field);
+    }
+
+    .style-preview-wrap small {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--theme-panel-strong);
+      box-shadow: 0 3px 10px var(--theme-shadow-soft);
+    }
+
+  
+
+    /* v11: independent text/decoration colors and clean cut-stack depth */
+    :root {
+      --custom-card-text: #765ca7;
+      --custom-card-decoration: #9b83c8;
+      --custom-card-decoration-raw: #9b83c8;
+    }
+
+    .card-front,
+    .card-front .card-index,
+    .card-front .card-name {
+      color: var(--custom-card-text);
+    }
+
+    .card-front .card-symbol,
+    .major-numeral,
+    .library-card .card-symbol {
+      color: var(--custom-card-decoration);
+    }
+
+    .library-card > small,
+    .library-card .card-name {
+      color: var(--custom-card-text);
+    }
+
+    .card-front {
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.30) inset,
+        0 0 0 5px color-mix(in srgb, var(--custom-card-decoration) 3%, transparent) inset;
+    }
+
+    /*
+      A cut stack contains many partially exposed cards. Giving every card the
+      normal floating-card shadow creates the long dark/purple trail seen in
+      previous versions. During cut layout, inner cards receive only a hairline
+      depth cue; the current boundary alone receives a visible focus shadow.
+    */
+    .tarot-card.cut-layout-card .card-inner,
+    .tarot-card.cut-layout-card.cut-preview .card-inner {
+      box-shadow:
+        0 1px 1px color-mix(in srgb, var(--card-shadow) 28%, transparent),
+        0 1px 0 rgba(255,255,255,.28) inset !important;
+    }
+
+    .tarot-card.cut-layout-card.cut-stack-top .card-inner {
+      box-shadow:
+        0 6px 14px color-mix(in srgb, var(--card-shadow) 72%, transparent),
+        0 1px 0 rgba(255,255,255,.48) inset !important;
+    }
+
+    .tarot-card.cut-layout-card.cut-boundary .card-inner {
+      box-shadow:
+        0 7px 17px color-mix(in srgb, var(--card-shadow) 78%, transparent),
+        0 0 0 2px color-mix(in srgb, var(--custom-card-decoration) 42%, white) inset !important;
+    }
+
+    .tarot-card.cut-layout-card:not(.cut-boundary) {
+      filter: none !important;
+    }
+
+  
+
+    /* v12: streamlined reading header and motif-colored logo */
+    .setup-row {
+      grid-template-columns: minmax(190px, 280px) auto;
+      justify-content: end;
+    }
+
+    .brand-mark {
+      color: var(--custom-card-decoration);
+      text-shadow:
+        0 1px 0 rgba(255,255,255,.34),
+        0 2px 7px color-mix(in srgb, var(--custom-card-decoration) 24%, transparent);
+    }
+
+    @media (max-width: 720px) {
+      .setup-row {
+        grid-template-columns: minmax(0, 1fr) 42px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .setup-row {
+        grid-template-columns: minmax(0, 1fr) 42px;
+      }
+
+      .question-preview {
+        max-width: min(56vw, 220px);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">☾</div>
+        <div>
+          <h1>TAROTTI</h1>
+          <small>touch the cards, find your answer</small>
+        </div>
+      </div>
+
+      <div class="setup-row">
+        <select id="spreadSelect" class="soft-select" aria-label="スプレッド">
+          <option value="one">ワンオラクル</option>
+          <option value="three">スリーカード</option>
+          <option value="situation">スリーカード（状況・行動・結果）</option>
+          <option value="celtic">ケルト十字</option>
+          <option value="horoscope">ホロスコープ</option>
+          <option value="hexagram">ヘキサグラム</option>
+          <option value="pyramid">ピラミッド</option>
+          <option value="greek">ギリシャ十字</option>
+          <option value="free">フリー配置</option>
+        </select>
+        <button id="startButton" class="primary">占いを始める</button>
+      </div>
+    </header>
+
+    <section class="subbar">
+      <div class="reading-meta">
+        <span id="spreadTitle" class="spread-title">ワンオラクル</span>
+        <span id="questionPreview" class="question-preview">カードに触れて、ゆっくり混ぜてください。</span>
+      </div>
+      <span class="hint">ダブルタップ／ダブルクリックでカードをめくる</span>
+    </section>
+
+    <section class="table-wrap">
+      <div id="table" class="table" aria-label="タロットテーブル">
+        <div id="spreadLayer" class="spread-layer"></div>
+        <div id="pileLayer" class="pile-layer"></div>
+        <div id="cardLayer" class="card-layer"></div>
+        <div id="orderLayer" class="order-layer"></div>
+        <div id="effectLayer" class="effect-layer"></div>
+        <div id="deckBadge" class="deck-badge">78</div>
+        <div id="cutPanel" class="cut-panel">
+          <div class="cut-help">縦に重なった山札を上からたどり、上の束に含める最後のカードを選んでください。</div>
+          <div id="cutStrip" class="cut-strip" aria-label="カット位置を選ぶ縦の山札"></div>
+          <span id="cutCount" class="cut-count">ここまでを上の束にする</span>
+          <button id="applyCutButton" class="primary">選んだ位置で分ける</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="controls" aria-label="カード操作">
+      <div class="control-cluster">
+        <span class="cluster-label">シャッフル</span>
+        <button id="scatterButton" class="soft-button">
+          <span class="button-icon">✦</span><span class="button-label">散らす</span>
+        </button>
+        <button id="washButton" class="soft-button">
+          <span class="button-icon">↻</span><span class="button-label">円で混ぜる</span>
+        </button>
+        <button id="layerButton" class="soft-button">
+          <span class="button-icon">≋</span><span class="button-label">レイヤー混ぜ</span>
+        </button>
+      </div>
+
+      <div class="control-cluster">
+        <span class="cluster-label">山札</span>
+        <button id="gatherButton" class="soft-button">
+          <span class="button-icon">▣</span><span class="button-label">ひとまとめ</span>
+        </button>
+        <button id="fanButton" class="soft-button">
+          <span class="button-icon">⌒</span><span class="button-label">扇形に広げる</span>
+        </button>
+        <button id="cutButton" class="soft-button">
+          <span class="button-icon">✂</span><span class="button-label">カット</span>
+        </button>
+        <button id="moveDeckButton" class="soft-button">
+          <span class="button-icon">✥</span><span class="button-label">山札移動</span>
+        </button>
+      </div>
+
+      <div class="control-cluster">
+        <span class="cluster-label">表示</span>
+        <div class="zoom-group" aria-label="フィールド拡大縮小">
+          <button id="zoomOutButton" class="icon-button" aria-label="縮小">−</button>
+          <span id="zoomValue" class="zoom-value">100%</span>
+          <button id="zoomInButton" class="icon-button" aria-label="拡大">＋</button>
+        </div>
+        <button id="cardListButton" class="soft-button">
+          <span class="button-icon">▦</span><span class="button-label">カード一覧</span>
+        </button>
+      </div>
+
+      <div class="control-cluster">
+        <span class="cluster-label">設定</span>
+        <button id="styleButton" class="soft-button">
+          <span class="button-icon">✿</span><span class="button-label">デザイン</span>
+        </button>
+        <button id="editorButton" class="soft-button">
+          <span class="button-icon">＋</span><span class="button-label">配置図</span>
+        </button>
+        <button id="resetButton" class="soft-button">
+          <span class="button-icon">↺</span><span class="button-label">リセット</span>
+        </button>
+      </div>
+      <span id="statusPill" class="status-pill">山札モード</span>
+    </nav>
+  </main>
+
+  <div id="libraryBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="カード一覧">
+    <section class="library-modal">
+      <header class="modal-header">
+        <strong class="modal-title">カード一覧</strong>
+        <span style="color:var(--muted);font-size:11px">大アルカナ22枚・小アルカナ56枚</span>
+        <button id="closeLibraryButton" class="icon-button" aria-label="閉じる">×</button>
+      </header>
+      <div id="libraryGrid" class="library-grid"></div>
+    </section>
+  </div>
+
+
+  <div id="styleBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="カードデザイン設定">
+    <section class="style-modal">
+      <header class="modal-header">
+        <strong class="modal-title">カードデザイン</strong>
+        <span style="color:var(--muted);font-size:11px">カード文字・模様・フィールド・UIの配色が連動し、ブラウザに保存されます</span>
+        <button id="closeStyleButton" class="icon-button" aria-label="閉じる">×</button>
+      </header>
+      <div class="style-body">
+        <div class="style-preview-wrap">
+          <div id="stylePreviewCard" class="style-preview-card">
+            <span id="stylePreviewMotif" class="back-motif">☾</span>
+          </div>
+          <small>フィールド上のカード裏面プレビュー</small>
+        </div>
+        <div class="style-controls">
+          <div class="color-row">
+            <label for="frontColorInput">カード表面の色</label>
+            <input id="frontColorInput" type="color" value="#fffafd" />
+          </div>
+          <div class="color-row">
+            <label for="fieldColorInput">フィールドの色</label>
+            <input id="fieldColorInput" type="color" value="#f2eef9" />
+          </div>
+          <div class="color-row">
+            <label for="backColorInput">カード裏面の色</label>
+            <input id="backColorInput" type="color" value="#b7a4dc" />
+          </div>
+          <div class="color-row">
+            <label for="accentColorInput">カード文字の色</label>
+            <input id="accentColorInput" type="color" value="#765ca7" />
+          </div>
+          <div class="color-row">
+            <label for="decorationColorInput">模様・モチーフの色</label>
+            <input id="decorationColorInput" type="color" value="#9b83c8" />
+          </div>
+          <label class="readability-toggle" for="readabilityToggle">
+            <span class="readability-toggle-copy">
+              <span class="readability-toggle-title">見やすさ自動調整</span>
+              <span class="readability-toggle-description">オフにすると、読みづらい配色でも選択した色を優先して表示します。</span>
+            </span>
+            <span class="switch-control">
+              <input id="readabilityToggle" type="checkbox" checked />
+              <span class="switch-track" aria-hidden="true"></span>
+            </span>
+          </label>
+          <div id="contrastStatus" class="contrast-note" aria-live="polite">
+            文字・ボタン・影は、選んだ色調を保ちながら読みやすい濃さへ自動調整されます。
+          </div>
+          <label for="backMotifSelect">裏面のモチーフ</label>
+          <select id="backMotifSelect" class="soft-select">
+            <option value="moon">月</option>
+            <option value="star">星</option>
+            <option value="sun">太陽</option>
+            <option value="crystal">水晶</option>
+            <option value="flower">花</option>
+            <option value="none">モチーフなし</option>
+          </select>
+          <label for="backPatternSelect">裏面の柄</label>
+          <select id="backPatternSelect" class="soft-select">
+            <option value="diagonal">斜めの織柄</option>
+            <option value="grid">格子柄</option>
+            <option value="dots">ドット柄</option>
+            <option value="rays">放射柄</option>
+            <option value="plain">無地</option>
+          </select>
+          <button id="resetStyleButton" class="soft-button" style="justify-content:center">
+            <span class="button-icon">↺</span><span>初期デザインに戻す</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="editorBackdrop" class="modal-backdrop" role="dialog" aria-modal="true"
+       aria-label="スプレッド配置図エディター">
+    <section class="modal">
+      <div class="editor-main">
+        <header class="modal-header">
+          <strong class="modal-title">スプレッド配置図エディター</strong>
+          <button id="addSlotButton" class="soft-button">
+            <span class="button-icon">＋</span><span>カード枠</span>
+          </button>
+          <button id="closeEditorButton" class="icon-button" aria-label="閉じる">×</button>
+        </header>
+        <div id="editorCanvas" class="editor-canvas"></div>
+      </div>
+
+      <aside class="editor-sidebar">
+        <h3>テンプレート設定</h3>
+        <div class="form-group">
+          <label for="customName">名前</label>
+          <input id="customName" class="field" type="text" value="マイスプレッド" maxlength="30" />
+        </div>
+
+        <div id="slotInspector">
+          <div class="form-group">
+            <label for="slotLabelInput">選択枠の名前</label>
+            <input id="slotLabelInput" class="field" type="text" placeholder="例：現在" maxlength="30" />
+          </div>
+          <div class="form-group">
+            <label for="slotMeaningInput">位置の意味</label>
+            <textarea id="slotMeaningInput" class="field"
+                      placeholder="この位置が表す内容"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="slotRotationInput">回転角度</label>
+            <div class="range-row">
+              <input id="slotRotationInput" type="range" min="-180" max="180" step="1" value="0" />
+              <input id="slotRotationNumber" class="field" type="number" min="-180" max="180" value="0" />
+            </div>
+          </div>
+          <button id="deleteSlotButton" class="soft-button danger">
+            <span class="button-icon">×</span><span>選択枠を削除</span>
+          </button>
+        </div>
+
+        <div style="height:14px"></div>
+        <button id="saveSpreadButton" class="primary" style="width:100%">
+          テンプレートを保存
+        </button>
+      </aside>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="cardTooltip" class="card-meaning-tooltip" role="tooltip"></div>
+
+  <script>
+    "use strict";
+
+    const MAJOR_ARCANA = [
+      ["0", "愚者", "自由な始まり、冒険、可能性、純粋さ", "無計画、軽率、現実逃避、危険を見落とす"],
+      ["I", "魔術師", "創造力、意志、才能を形にする、行動開始", "力の空回り、未熟、操作、準備不足"],
+      ["II", "女教皇", "直感、静けさ、秘密、内なる知恵", "直感を無視する、閉鎖的、表面的な判断"],
+      ["III", "女帝", "豊かさ、愛情、創造、成長", "過保護、停滞、依存、自己犠牲"],
+      ["IV", "皇帝", "秩序、安定、責任、統率", "支配的、頑固、権威の乱用、柔軟性不足"],
+      ["V", "教皇", "伝統、学び、助言、信頼できる規範", "形式への反発、独自路線、偏った価値観"],
+      ["VI", "恋人", "愛、調和、選択、価値観の一致", "不調和、迷い、誘惑、関係のすれ違い"],
+      ["VII", "戦車", "前進、勝利、意志、自制", "暴走、焦り、方向喪失、力不足"],
+      ["VIII", "力", "勇気、忍耐、慈愛、内面的な強さ", "自信喪失、感情に負ける、無理な抑圧"],
+      ["IX", "隠者", "内省、探究、慎重、真理を探す", "孤立、考えすぎ、閉じこもる、助言を拒む"],
+      ["X", "運命の輪", "転機、好機、循環、流れが変わる", "停滞、タイミングのずれ、同じ問題の反復"],
+      ["XI", "正義", "公正、均衡、責任、客観的判断", "不公平、偏見、責任回避、不誠実"],
+      ["XII", "吊るされた男", "視点転換、受容、待つ、意味ある犠牲", "徒労、停滞、執着、報われない我慢"],
+      ["XIII", "死神", "終わりと再生、変化、手放し", "変化への抵抗、過去への執着、停滞"],
+      ["XIV", "節制", "調和、節度、統合、穏やかな回復", "不均衡、極端、焦り、噛み合わない"],
+      ["XV", "悪魔", "欲望、執着、依存、見えない束縛", "解放、依存から離れる、問題を自覚する"],
+      ["XVI", "塔", "突然の崩壊、真実の露呈、価値観の刷新", "危機回避、変化を先延ばしにする、内面的混乱"],
+      ["XVII", "星", "希望、癒やし、導き、素直な願い", "失望、自信喪失、希望を見失う"],
+      ["XVIII", "月", "不安、曖昧さ、夢、無意識", "混乱が晴れる、真相、恐れを見抜く"],
+      ["XIX", "太陽", "成功、喜び、明快さ、生命力", "一時的な曇り、過信、喜びを受け取れない"],
+      ["XX", "審判", "目覚め、復活、決断、過去からの解放", "決断を避ける、後悔、自己否定、停滞"],
+      ["XXI", "世界", "完成、達成、統合、次の段階", "未完成、足踏み、詰めの甘さ、区切れない"]
+    ];
+
+    const SUITS = [
+      { id: "wands", name: "ワンド", symbol: "wand" },
+      { id: "cups", name: "カップ", symbol: "cup" },
+      { id: "swords", name: "ソード", symbol: "sword" },
+      { id: "pentacles", name: "ペンタクル", symbol: "pentacle" }
+    ];
+
+    const RANKS = [
+      ["A", "エース"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"],
+      ["6", "6"], ["7", "7"], ["8", "8"], ["9", "9"], ["10", "10"],
+      ["P", "ペイジ"], ["N", "ナイト"], ["Q", "クイーン"], ["K", "キング"]
+    ];
+
+    const MINOR_MEANINGS = {
+      wands: [
+        ["ひらめき、新しい情熱、創造の始まり", "意欲低下、遅れ、始める力が出ない"],
+        ["計画、将来を見渡す、選択肢", "決断できない、未知への恐れ、計画不足"],
+        ["発展、見通し、活動範囲が広がる", "遅延、障害、期待した進展がない"],
+        ["祝福、安定、安心できる居場所", "不安定、内輪の不和、落ち着かない"],
+        ["競争、意見の衝突、切磋琢磨", "争いを避ける、和解、内面の葛藤"],
+        ["勝利、評価、成功を認められる", "慢心、評価不足、自信を失う"],
+        ["立場を守る、勇気、粘り強さ", "圧倒される、防御疲れ、諦めかける"],
+        ["急展開、連絡、物事が一気に進む", "遅延、混乱、連絡の行き違い"],
+        ["持久力、警戒、最後まで耐える", "消耗、疑い深さ、防御しすぎる"],
+        ["責任、重荷、やることを抱える", "負担を手放す、限界、背負いすぎ"],
+        ["好奇心、知らせ、新しい挑戦", "未熟、方向性不足、口先だけになる"],
+        ["行動力、冒険、情熱的に進む", "衝動、焦り、無謀、熱しやすく冷めやすい"],
+        ["自信、魅力、自立、温かなリーダーシップ", "嫉妬、自信不足、感情的な支配"],
+        ["統率、長期的な展望、強い意志", "独断、強引、衝動的な指導"]
+      ],
+      cups: [
+        ["愛情の始まり、心が満ちる、共感", "感情を閉じる、愛情不足、心の停滞"],
+        ["相思相愛、協力、心の通い合い", "不均衡、別離、気持ちのすれ違い"],
+        ["友情、祝福、楽しい交流", "過剰、噂話、表面的な付き合い"],
+        ["内省、倦怠、差し出された機会に気づかない", "関心が戻る、新しい可能性を受け入れる"],
+        ["喪失、悲しみ、失ったものを見る", "回復、受容、残された希望に気づく"],
+        ["懐かしさ、純粋さ、過去からの贈り物", "過去に縛られる、思い出を美化しすぎる"],
+        ["多くの選択肢、想像、夢", "混乱が晴れる、現実的に選ぶ"],
+        ["離れる、より深い意味を探す、旅立ち", "変化を恐れる、逃避、戻るべきか迷う"],
+        ["願望成就、満足、喜び", "満たされない、過剰、欲望に偏る"],
+        ["家庭の幸福、調和、心のつながり", "家族や関係の不和、理想とのずれ"],
+        ["感受性、優しい知らせ、創造的な直感", "感情的な未熟さ、現実逃避、気分に流される"],
+        ["ロマンス、理想、心に従って進む", "非現実的、気まぐれ、期待を持たせる"],
+        ["共感、直感、包容力、心を受け止める", "依存、感情の不安定、自分を後回しにする"],
+        ["感情の成熟、思いやり、落ち着いた判断", "感情を抑圧する、操作的、気分を隠す"]
+      ],
+      swords: [
+        ["真実、明晰さ、突破口、決断", "混乱、誤解、力の誤用、判断が鈍る"],
+        ["膠着、難しい選択、均衡を保つ", "迷いが深まる、情報過多、決断を迫られる"],
+        ["傷心、悲しみ、痛みを認める", "癒やし、許し、痛みから回復する"],
+        ["休息、回復、静かに考える", "休めない、燃え尽き、焦りが続く"],
+        ["対立、勝敗への執着、後味の悪い勝利", "和解、反省、争いから離れる"],
+        ["移行、困難から離れる、回復への旅", "足止め、変化への抵抗、問題を持ち越す"],
+        ["戦略、秘密、単独行動", "露見、自己欺瞞、正直になる必要"],
+        ["制限、恐れ、動けないと思い込む", "解放、新しい視点、制約を外す"],
+        ["不安、悪夢、考えすぎ", "不安の軽減、助けを求める、希望が戻る"],
+        ["痛みを伴う終結、限界、一区切り", "回復、再出発、痛みを長引かせる"],
+        ["知的好奇心、観察、情報を集める", "噂、警戒しすぎる、言葉が攻撃的になる"],
+        ["迅速な行動、決断力、一直線に進む", "無謀、攻撃的、考える前に動く"],
+        ["自立、明晰な判断、率直さ", "冷淡、苦い感情、批判が鋭すぎる"],
+        ["知性、論理、権威、公正な判断", "権力の乱用、操作、融通が利かない"]
+      ],
+      pentacles: [
+        ["現実的な機会、繁栄の種、安定の始まり", "機会損失、不安定、計画が形にならない"],
+        ["両立、柔軟な対応、やりくり", "抱えすぎ、不均衡、優先順位が乱れる"],
+        ["協力、技能、評価される仕事", "連携不足、質の低下、学ぶ姿勢が足りない"],
+        ["安全を守る、所有、蓄える", "執着、強欲、または手放して循環させる"],
+        ["困窮、孤立、助けが見えない", "回復、支援に気づく、状況が改善する"],
+        ["分かち合い、援助、与えることと受け取ること", "条件付きの援助、不公平、依存関係"],
+        ["忍耐、育てる、成果を待つ", "焦り、見返り不足、投資先を見直す"],
+        ["勤勉、技能習得、丁寧な積み重ね", "完璧主義、単調さ、努力不足"],
+        ["自立、豊かさ、努力の成果を楽しむ", "依存、浪費、見せかけの豊かさ"],
+        ["長期的安定、家族、継承、財産", "家族の不和、基盤の揺らぎ、損失"],
+        ["学び、現実的な知らせ、可能性を育てる", "先延ばし、進展不足、基礎を軽視する"],
+        ["勤勉、信頼、着実に進める", "停滞、頑固、惰性、変化を拒む"],
+        ["養う力、実務能力、安心できる環境", "自己犠牲、物質への偏り、自分のケア不足"],
+        ["安定、成功、現実的な指導力", "強欲、硬直、利益を優先しすぎる"]
+      ]
+    };
+
+    const BUILTIN_SPREADS = {
+      one: {
+        name: "ワンオラクル",
+        slots: [{ x: .5, y: .42, rotation: 0, label: "今必要なメッセージ", meaning: "現在のあなたに必要な示唆" }]
+      },
+      three: {
+        name: "スリーカード（過去・現在・未来）",
+        slots: [
+          { x: .31, y: .42, rotation: 0, label: "過去", meaning: "これまでの流れ" },
+          { x: .50, y: .42, rotation: 0, label: "現在", meaning: "いま起きていること" },
+          { x: .69, y: .42, rotation: 0, label: "未来", meaning: "このまま進んだ先" }
+        ]
+      },
+      situation: {
+        name: "スリーカード（状況・行動・結果）",
+        slots: [
+          { x: .31, y: .42, rotation: -4, label: "状況", meaning: "現在の状況" },
+          { x: .50, y: .36, rotation: 0, label: "行動", meaning: "取るとよい行動" },
+          { x: .69, y: .42, rotation: 4, label: "結果", meaning: "予想される結果" }
+        ]
+      },
+      celtic: {
+        name: "ケルト十字",
+        slots: [
+          { x:.43,y:.43,rotation:0,label:"現在",meaning:"現在の中心テーマ" },
+          { x:.43,y:.43,rotation:90,label:"障害",meaning:"課題や妨げ" },
+          { x:.43,y:.18,rotation:0,label:"顕在意識",meaning:"意識していること" },
+          { x:.43,y:.68,rotation:0,label:"潜在意識",meaning:"深層にあるもの" },
+          { x:.25,y:.43,rotation:0,label:"過去",meaning:"過去の影響" },
+          { x:.61,y:.43,rotation:0,label:"近い未来",meaning:"これから起きる流れ" },
+          { x:.79,y:.72,rotation:0,label:"自分",meaning:"自分自身の状態" },
+          { x:.79,y:.53,rotation:0,label:"周囲",meaning:"環境や他者" },
+          { x:.79,y:.34,rotation:0,label:"願望と恐れ",meaning:"期待と不安" },
+          { x:.79,y:.15,rotation:0,label:"最終結果",meaning:"全体の到達点" }
+        ]
+      },
+      horoscope: {
+        name: "ホロスコープ",
+        slots: Array.from({length:12}, (_,i) => {
+          const a = (-90 + i*30) * Math.PI/180;
+          return {
+            x:.5 + Math.cos(a)*.31,
+            y:.47 + Math.sin(a)*.34,
+            rotation:i*30,
+            label:`第${i+1}室`,
+            meaning:`ホロスコープ第${i+1}室`
+          };
+        }).concat([{x:.5,y:.47,rotation:0,label:"中心",meaning:"全体テーマ"}])
+      },
+      hexagram: {
+        name: "ヘキサグラム",
+        slots: [
+          {x:.5,y:.14,rotation:0,label:"精神",meaning:"精神的な影響"},
+          {x:.30,y:.30,rotation:-8,label:"過去",meaning:"過去の流れ"},
+          {x:.70,y:.30,rotation:8,label:"未来",meaning:"未来の流れ"},
+          {x:.30,y:.61,rotation:8,label:"環境",meaning:"外部環境"},
+          {x:.70,y:.61,rotation:-8,label:"行動",meaning:"取るべき行動"},
+          {x:.5,y:.77,rotation:0,label:"結果",meaning:"到達する結果"},
+          {x:.5,y:.45,rotation:0,label:"核心",meaning:"問題の核心"}
+        ]
+      },
+      pyramid: {
+        name: "ピラミッド",
+        slots: [
+          {x:.5,y:.18,rotation:0,label:"1",meaning:"頂点・結論"},
+          {x:.42,y:.38,rotation:0,label:"2",meaning:"上段左"},
+          {x:.58,y:.38,rotation:0,label:"3",meaning:"上段右"},
+          {x:.34,y:.60,rotation:0,label:"4",meaning:"下段左"},
+          {x:.50,y:.60,rotation:0,label:"5",meaning:"下段中央"},
+          {x:.66,y:.60,rotation:0,label:"6",meaning:"下段右"}
+        ]
+      },
+      greek: {
+        name: "ギリシャ十字",
+        slots: [
+          {x:.5,y:.43,rotation:0,label:"現在",meaning:"現在の状況"},
+          {x:.5,y:.18,rotation:0,label:"可能性",meaning:"上に広がる可能性"},
+          {x:.5,y:.68,rotation:0,label:"基盤",meaning:"足元の基盤"},
+          {x:.30,y:.43,rotation:0,label:"過去",meaning:"過去からの影響"},
+          {x:.70,y:.43,rotation:0,label:"未来",meaning:"未来への流れ"}
+        ]
+      },
+      free: {
+        name: "フリー配置",
+        slots: []
+      }
+    };
+
+    const dom = {
+      table: document.getElementById("table"),
+      cardLayer: document.getElementById("cardLayer"),
+      spreadLayer: document.getElementById("spreadLayer"),
+      pileLayer: document.getElementById("pileLayer"),
+      orderLayer: document.getElementById("orderLayer"),
+      deckBadge: document.getElementById("deckBadge"),
+      spreadSelect: document.getElementById("spreadSelect"),
+      spreadTitle: document.getElementById("spreadTitle"),
+      questionPreview: document.getElementById("questionPreview"),
+      startButton: document.getElementById("startButton"),
+      scatterButton: document.getElementById("scatterButton"),
+      washButton: document.getElementById("washButton"),
+      layerButton: document.getElementById("layerButton"),
+      gatherButton: document.getElementById("gatherButton"),
+      fanButton: document.getElementById("fanButton"),
+      cutButton: document.getElementById("cutButton"),
+      cardListButton: document.getElementById("cardListButton"),
+      styleButton: document.getElementById("styleButton"),
+      styleBackdrop: document.getElementById("styleBackdrop"),
+      closeStyleButton: document.getElementById("closeStyleButton"),
+      frontColorInput: document.getElementById("frontColorInput"),
+      fieldColorInput: document.getElementById("fieldColorInput"),
+      backColorInput: document.getElementById("backColorInput"),
+      accentColorInput: document.getElementById("accentColorInput"),
+      decorationColorInput: document.getElementById("decorationColorInput"),
+      readabilityToggle: document.getElementById("readabilityToggle"),
+      backMotifSelect: document.getElementById("backMotifSelect"),
+      backPatternSelect: document.getElementById("backPatternSelect"),
+      resetStyleButton: document.getElementById("resetStyleButton"),
+      stylePreviewMotif: document.getElementById("stylePreviewMotif"),
+      contrastStatus: document.getElementById("contrastStatus"),
+      libraryBackdrop: document.getElementById("libraryBackdrop"),
+      libraryGrid: document.getElementById("libraryGrid"),
+      closeLibraryButton: document.getElementById("closeLibraryButton"),
+      moveDeckButton: document.getElementById("moveDeckButton"),
+      zoomOutButton: document.getElementById("zoomOutButton"),
+      zoomInButton: document.getElementById("zoomInButton"),
+      zoomValue: document.getElementById("zoomValue"),
+      cutPanel: document.getElementById("cutPanel"),
+      cutStrip: document.getElementById("cutStrip"),
+      cutCount: document.getElementById("cutCount"),
+      applyCutButton: document.getElementById("applyCutButton"),
+      editorButton: document.getElementById("editorButton"),
+      resetButton: document.getElementById("resetButton"),
+      statusPill: document.getElementById("statusPill"),
+      toast: document.getElementById("toast"),
+      cardTooltip: document.getElementById("cardTooltip"),
+      editorBackdrop: document.getElementById("editorBackdrop"),
+      editorCanvas: document.getElementById("editorCanvas"),
+      addSlotButton: document.getElementById("addSlotButton"),
+      closeEditorButton: document.getElementById("closeEditorButton"),
+      customName: document.getElementById("customName"),
+      slotLabelInput: document.getElementById("slotLabelInput"),
+      slotMeaningInput: document.getElementById("slotMeaningInput"),
+      slotRotationInput: document.getElementById("slotRotationInput"),
+      slotRotationNumber: document.getElementById("slotRotationNumber"),
+      deleteSlotButton: document.getElementById("deleteSlotButton"),
+      saveSpreadButton: document.getElementById("saveSpreadButton")
+    };
+
+    const state = {
+      cards: [],
+      mode: "stack",
+      activeSpread: structuredClone(BUILTIN_SPREADS.one),
+      spreadKey: "one",
+      draggedCard: null,
+      dragOffsetX: 0,
+      dragOffsetY: 0,
+      pointerStartX: 0,
+      pointerStartY: 0,
+      moved: false,
+      washPointer: null,
+      washPrevX: 0,
+      washPrevY: 0,
+      selectedEditorSlot: null,
+      editorSlots: [],
+      fieldScale: .8,
+      deckDrag: null,
+      splitPiles: null,
+      pileCounter: 0,
+      activePileId: null,
+      dragOriginPileId: null,
+      snapTargetPileId: null,
+      cutIndex: 38,
+      cutLayout: null,
+      cardStyle: null,
+      animationFrame: null
+    };
+
+    function cryptoRandom() {
+      const value = new Uint32Array(1);
+      crypto.getRandomValues(value);
+      return value[0] / 4294967296;
+    }
+
+    function randomBetween(min, max) {
+      return min + (max - min) * cryptoRandom();
+    }
+
+    function randomInt(min, max) {
+      return Math.floor(randomBetween(min, max + 1));
+    }
+
+    function shuffleArray(array) {
+      const result = [...array];
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = randomInt(0, i);
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
+    }
+
+    function createDeckData() {
+      const deck = MAJOR_ARCANA.map((item, index) => ({
+        id: `major-${index}`,
+        index: item[0],
+        name: item[1],
+        symbol: item[0],
+        group: "大アルカナ",
+        upright: item[2],
+        reversedMeaning: item[3]
+      }));
+
+      SUITS.forEach((suit) => {
+        RANKS.forEach((rank, index) => {
+          const meanings = MINOR_MEANINGS[suit.id][index];
+          deck.push({
+            id: `${suit.id}-${index + 1}`,
+            index: rank[0],
+            name: `${suit.name} ${rank[1]}`,
+            symbol: suit.symbol,
+            group: suit.name,
+            upright: meanings[0],
+            reversedMeaning: meanings[1]
+          });
+        });
+      });
+
+      return shuffleArray(deck).map((card, index) => ({
+        ...card,
+        x: 0,
+        y: 0,
+        rotation: 0,
+        z: index + 1,
+        faceUp: false,
+        reversed: cryptoRandom() < .5,
+        assignedSlot: null,
+        pileId: null,
+        vx: 0,
+        vy: 0,
+        vr: 0,
+        element: null
+      }));
+    }
+
+    function tableRect() {
+      return dom.table.getBoundingClientRect();
+    }
+
+    function screenToField(clientX, clientY) {
+      const rect = tableRect();
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      return {
+        x: cx + ((clientX - rect.left) - cx) / state.fieldScale,
+        y: cy + ((clientY - rect.top) - cy) / state.fieldScale
+      };
+    }
+
+    function visibleFieldBounds() {
+      const rect = tableRect();
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const halfW = rect.width / (2 * state.fieldScale);
+      const halfH = rect.height / (2 * state.fieldScale);
+      const cardW = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--card-w")) || 70;
+      const cardH = cardW * 1.7;
+      return {
+        left: cx - halfW + cardW / 2,
+        right: cx + halfW - cardW / 2,
+        top: cy - halfH + cardH / 2,
+        bottom: cy + halfH - cardH / 2
+      };
+    }
+
+    function clampCardToField(card) {
+      const bounds = visibleFieldBounds();
+      card.x = Math.max(bounds.left, Math.min(bounds.right, card.x));
+      card.y = Math.max(bounds.top, Math.min(bounds.bottom, card.y));
+    }
+
+    const DISPLAY_SCALE_BASE = .8;
+
+    function setFieldScale(nextScale) {
+      state.fieldScale = Math.max(.48, Math.min(1.32, Math.round(nextScale * 100) / 100));
+      document.documentElement.style.setProperty("--field-scale", state.fieldScale);
+      dom.zoomValue.textContent = `${Math.round((state.fieldScale / DISPLAY_SCALE_BASE) * 100)}%`;
+      state.cards.forEach(card => {
+        clampCardToField(card);
+        renderCardTransform(card);
+      });
+      renderPileZones();
+      updatePlacementMarkers();
+      updateDeckBadge();
+    }
+
+    function createPileId() {
+      state.pileCounter += 1;
+      return `pile-${Date.now()}-${state.pileCounter}`;
+    }
+
+    function getPileGroups() {
+      const groups = new Map();
+      state.cards.forEach(card => {
+        if (!card.pileId) return;
+        if (!groups.has(card.pileId)) groups.set(card.pileId, []);
+        groups.get(card.pileId).push(card);
+      });
+      return groups;
+    }
+
+    function pileCenter(pileId) {
+      const cards = getPileGroups().get(pileId) || [];
+      if (!cards.length) return null;
+      return {
+        x: cards.reduce((sum, card) => sum + card.x, 0) / cards.length,
+        y: cards.reduce((sum, card) => sum + card.y, 0) / cards.length,
+        count: cards.length
+      };
+    }
+
+    function cleanupPile(pileId) {
+      if (!pileId) return;
+      const cards = state.cards.filter(card => card.pileId === pileId);
+      if (cards.length === 1) cards[0].pileId = null;
+      if (!cards.length || cards.length === 1) {
+        if (state.activePileId === pileId) state.activePileId = null;
+      }
+    }
+
+    function compactPile(pileId, center = null, raise = true) {
+      const cards = state.cards.filter(card => card.pileId === pileId).sort((a, b) => a.z - b.z);
+      if (!cards.length) return;
+      const target = center || pileCenter(pileId) || getStackPoint();
+      const startZ = raise ? topZ() + 1 : Math.min(...cards.map(card => card.z));
+      cards.forEach((card, index) => {
+        card.z = startZ + index;
+        card.assignedSlot = null;
+        setCardPosition(
+          card,
+          target.x + ((index % 4) - 1.5) * .32,
+          target.y + ((index % 5) - 2) * .25,
+          randomBetween(-.7, .7)
+        );
+      });
+      renderPileZones();
+    }
+
+    function findNearestPile(card, excludedPileId = null, threshold = 82) {
+      let nearest = null;
+      getPileGroups().forEach((cards, pileId) => {
+        if (pileId === excludedPileId || !cards.length) return;
+        const center = pileCenter(pileId);
+        const distance = Math.hypot(card.x - center.x, card.y - center.y);
+        if (distance <= threshold && (!nearest || distance < nearest.distance)) {
+          nearest = { pileId, center, distance };
+        }
+      });
+      return nearest;
+    }
+
+    function findNearestLooseCard(card, threshold = 55) {
+      let nearest = null;
+      state.cards.forEach(other => {
+        if (other === card || other.pileId || other.assignedSlot !== null) return;
+        const distance = Math.hypot(card.x - other.x, card.y - other.y);
+        if (distance <= threshold && (!nearest || distance < nearest.distance)) {
+          nearest = { card: other, distance };
+        }
+      });
+      return nearest;
+    }
+
+    function snapCardToPile(card, pileId) {
+      const center = pileCenter(pileId);
+      if (!center) return false;
+      card.pileId = pileId;
+      card.assignedSlot = null;
+      card.z = topZ() + 1;
+      setCardPosition(card, center.x, center.y, 0);
+      compactPile(pileId, center, true);
+      state.activePileId = pileId;
+      return true;
+    }
+
+    function mergePiles(sourcePileId, targetPileId) {
+      if (!sourcePileId || !targetPileId || sourcePileId === targetPileId) return;
+      const targetCenter = pileCenter(targetPileId);
+      state.cards.forEach(card => {
+        if (card.pileId === sourcePileId) card.pileId = targetPileId;
+      });
+      compactPile(targetPileId, targetCenter, true);
+      state.activePileId = targetPileId;
+      showToast("山札グループをひとつに重ねました");
+    }
+
+    function renderPileZones(highlightPileId = null) {
+      if (!dom.pileLayer) return;
+      dom.pileLayer.innerHTML = "";
+      state.cards.forEach(card => card.element?.classList.remove("in-pile", "pile-top"));
+      let number = 1;
+      getPileGroups().forEach((cards, pileId) => {
+        if (cards.length < 2) return;
+        const orderedCards = [...cards].sort((a, b) => a.z - b.z);
+        orderedCards.forEach(card => card.element?.classList.add("in-pile"));
+        orderedCards.at(-1)?.element?.classList.add("pile-top");
+        const center = pileCenter(pileId);
+        const zone = document.createElement("div");
+        zone.className = "pile-zone";
+        zone.classList.toggle("snap-ready", pileId === highlightPileId);
+        zone.style.left = `${center.x}px`;
+        zone.style.top = `${center.y}px`;
+        zone.innerHTML = `<span class="pile-zone-label">山札 ${number}・${cards.length}枚</span>`;
+        dom.pileLayer.appendChild(zone);
+        number += 1;
+      });
+    }
+
+    function updatePlacementMarkers() {
+      if (!dom.orderLayer) return;
+      dom.orderLayer.innerHTML = "";
+      const cardWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--card-w")) || 70;
+      const cardHeight = cardWidth * 1.7;
+      state.activeSpread.slots.forEach((slot, index) => {
+        if (!state.cards.some(card => card.assignedSlot === index)) return;
+        const point = slotPixelPosition(slot);
+        const badge = document.createElement("span");
+        badge.className = "field-order-badge";
+        badge.textContent = String(index + 1);
+        badge.style.left = `${point.x + cardWidth * .43}px`;
+        badge.style.top = `${point.y - cardHeight * .43}px`;
+        dom.orderLayer.appendChild(badge);
+      });
+    }
+
+    function getStackPoint() {
+      const rect = tableRect();
+      return {
+        x: Math.min(rect.width - 54, Math.max(48, rect.width * .14)),
+        y: Math.min(rect.height - 78, Math.max(80, rect.height * .72))
+      };
+    }
+
+    function setCardPosition(card, x, y, rotation = card.rotation) {
+      card.x = x;
+      card.y = y;
+      card.rotation = rotation;
+      clampCardToField(card);
+      renderCardTransform(card);
+    }
+
+    function renderCardTransform(card) {
+      if (!card.element) return;
+      card.element.style.setProperty("--x", `${card.x}px`);
+      card.element.style.setProperty("--y", `${card.y}px`);
+      card.element.style.setProperty("--rotation", `${card.rotation}deg`);
+      card.element.style.zIndex = String(card.z);
+      card.element.classList.toggle("face-up", card.faceUp);
+      card.element.classList.toggle("reversed", card.reversed);
+      card.element.classList.toggle("has-placement-order", card.assignedSlot !== null);
+      card.element.dataset.pileId = card.pileId || "";
+      const order = card.element.querySelector(".placement-order");
+      if (order) order.textContent = card.assignedSlot !== null ? String(card.assignedSlot + 1) : "";
+    }
+
+
+    function motifMarkup(card) {
+      if (card.group === "大アルカナ") {
+        const sizeClass = card.index.length >= 4 ? "long" : card.index.length >= 3 ? "medium" : "";
+        return `<span class="major-numeral ${sizeClass}">${escapeHtml(card.index)}</span>`;
+      }
+      const common = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+      if (card.symbol === "cup") return `<svg class="suit-motif" viewBox="0 0 64 64" aria-hidden="true"><path ${common} d="M17 10h30v12c0 10-6 18-15 20-9-2-15-10-15-20V10Z"/><path ${common} d="M32 42v10M23 56h18"/><path ${common} d="M17 16H9c0 10 4 16 12 17M47 16h8c0 10-4 16-12 17"/></svg>`;
+      if (card.symbol === "sword") return `<svg class="suit-motif" viewBox="0 0 64 64" aria-hidden="true"><path ${common} d="M32 5l7 32-7 9-7-9 7-32Z"/><path ${common} d="M18 43h28M27 47l-3 11M37 47l3 11"/></svg>`;
+      if (card.symbol === "wand") return `<svg class="suit-motif" viewBox="0 0 64 64" aria-hidden="true"><path ${common} d="M18 54L45 9"/><path ${common} d="M31 32c-9 0-13-5-14-12 8 0 13 4 14 12ZM36 25c1-8 6-12 14-13-1 8-5 12-14 13ZM25 43c-8 0-12-4-13-10 7 0 11 3 13 10Z"/></svg>`;
+      return `<svg class="suit-motif" viewBox="0 0 64 64" aria-hidden="true"><circle ${common} cx="32" cy="32" r="25"/><path ${common} d="M32 10l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1 6-14Z"/></svg>`;
+    }
+
+    function buildCards() {
+      dom.cardLayer.innerHTML = "";
+      state.cards.forEach((card) => {
+        const el = document.createElement("article");
+        el.className = "tarot-card";
+        el.dataset.cardId = card.id;
+        el.innerHTML = `
+          <div class="card-inner">
+            <div class="card-face card-back"><span class="back-motif">${escapeHtml(backMotifForStyle())}</span></div>
+            <div class="card-face card-front">
+              <div class="card-index">${escapeHtml(card.index)}</div>
+              <div class="card-symbol">${motifMarkup(card)}</div>
+              <div class="card-name">${escapeHtml(card.name)}</div>
+            </div>
+          </div>
+          <span class="placement-order" aria-label="配置順"></span>
+          <span class="cut-boundary-label">ここまで</span>
+        `;
+        card.element = el;
+        dom.cardLayer.appendChild(el);
+
+        el.addEventListener("pointerdown", (event) => onCardPointerDown(event, card));
+        el.addEventListener("dblclick", (event) => {
+          event.preventDefault();
+          flipCard(card);
+          if (!card.faceUp) hideCardTooltip();
+        });
+        el.addEventListener("mouseenter", event => {
+          if (state.mode === "cut") {
+            previewCutTo(card);
+            return;
+          }
+          if (state.mode === "fan") el.classList.add("fan-hover");
+          showCardTooltip(event, card);
+        });
+        el.addEventListener("mousemove", event => {
+          if (state.mode !== "cut") showCardTooltip(event, card);
+        });
+        el.addEventListener("mouseleave", () => {
+          el.classList.remove("fan-hover");
+          if (state.mode !== "cut") hideCardTooltip();
+        });
+      });
+    }
+
+    function normalizeZ() {
+      const ordered = [...state.cards].sort((a, b) => a.z - b.z);
+      ordered.forEach((card, index) => {
+        card.z = index + 1;
+        renderCardTransform(card);
+      });
+    }
+
+    function topZ() {
+      return Math.max(...state.cards.map(card => card.z), 0);
+    }
+
+    function randomizeCardLayer(card) {
+      card.z = randomInt(1, Math.max(1, state.cards.length));
+      card.rotation += randomBetween(-8, 8);
+      card.x += randomBetween(-5, 5);
+      card.y += randomBetween(-5, 5);
+      normalizeZ();
+      renderCardTransform(card);
+    }
+
+    function flipCard(card) {
+      card.faceUp = !card.faceUp;
+      renderCardTransform(card);
+    }
+
+    function showCardTooltip(event, card) {
+      if (!card.faceUp) {
+        hideCardTooltip();
+        return;
+      }
+      const orientation = card.reversed ? "逆位置" : "正位置";
+      const meaning = card.reversed ? card.reversedMeaning : card.upright;
+      dom.cardTooltip.innerHTML = `
+        <strong>${escapeHtml(card.name)}</strong>
+        <span class="orientation">${orientation}</span>
+        <p>${escapeHtml(meaning)}</p>
+      `;
+      dom.cardTooltip.classList.add("show");
+      positionCardTooltip(event.clientX, event.clientY);
+    }
+
+    function positionCardTooltip(clientX, clientY) {
+      const pad = 12;
+      const gap = 16;
+      const width = dom.cardTooltip.offsetWidth || 260;
+      const height = dom.cardTooltip.offsetHeight || 90;
+      let left = clientX + gap;
+      let top = clientY + gap;
+      if (left + width > window.innerWidth - pad) left = clientX - width - gap;
+      if (top + height > window.innerHeight - pad) top = clientY - height - gap;
+      dom.cardTooltip.style.left = `${Math.max(pad, left)}px`;
+      dom.cardTooltip.style.top = `${Math.max(pad, top)}px`;
+    }
+
+    function hideCardTooltip() {
+      dom.cardTooltip.classList.remove("show");
+    }
+
+    function onCardPointerDown(event, card) {
+      event.preventDefault();
+      event.stopPropagation();
+      hideCardTooltip();
+      card.element.classList.remove("fan-hover");
+      if (card.pileId) state.activePileId = card.pileId;
+
+      if (state.mode === "cut") {
+        applyManualCut(card);
+        return;
+      }
+
+      if (state.mode === "layer") {
+        randomizeCardLayer(card);
+        showToast("カードの重なり順を入れ替えました");
+        return;
+      }
+
+      if (state.mode === "deckmove") {
+        const point = screenToField(event.clientX, event.clientY);
+        const movable = card.pileId
+          ? state.cards.filter(item => item.pileId === card.pileId)
+          : [card];
+        state.deckDrag = {
+          pointerId: event.pointerId,
+          groupId: card.pileId,
+          startX: point.x,
+          startY: point.y,
+          original: movable.map(item => ({ card: item, x: item.x, y: item.y }))
+        };
+        card.element.setPointerCapture(event.pointerId);
+
+        const moveDeck = (moveEvent) => {
+          if (!state.deckDrag) return;
+          const current = screenToField(moveEvent.clientX, moveEvent.clientY);
+          const dx = current.x - state.deckDrag.startX;
+          const dy = current.y - state.deckDrag.startY;
+          state.deckDrag.original.forEach(item => {
+            item.card.x = item.x + dx;
+            item.card.y = item.y + dy;
+            clampCardToField(item.card);
+            renderCardTransform(item.card);
+          });
+          const probe = state.deckDrag.original[0]?.card;
+          const nearest = probe ? findNearestPile(probe, state.deckDrag.groupId, 95) : null;
+          state.snapTargetPileId = nearest?.pileId || null;
+          renderPileZones(state.snapTargetPileId);
+          updateDeckBadge();
+        };
+
+        const stopDeck = () => {
+          card.element.removeEventListener("pointermove", moveDeck);
+          if (state.deckDrag?.groupId && state.snapTargetPileId) {
+            mergePiles(state.deckDrag.groupId, state.snapTargetPileId);
+          } else if (!state.deckDrag?.groupId && state.snapTargetPileId) {
+            snapCardToPile(card, state.snapTargetPileId);
+          }
+          state.deckDrag = null;
+          state.snapTargetPileId = null;
+          renderPileZones();
+        };
+
+        card.element.addEventListener("pointermove", moveDeck);
+        card.element.addEventListener("pointerup", stopDeck, { once: true });
+        card.element.addEventListener("pointercancel", stopDeck, { once: true });
+        return;
+      }
+
+      const point = screenToField(event.clientX, event.clientY);
+      state.draggedCard = card;
+      state.dragOriginPileId = card.pileId;
+      state.dragOffsetX = point.x - card.x;
+      state.dragOffsetY = point.y - card.y;
+      state.pointerStartX = event.clientX;
+      state.pointerStartY = event.clientY;
+      state.moved = false;
+
+      card.z = topZ() + 1;
+      card.element.classList.add("dragging");
+      card.element.setPointerCapture(event.pointerId);
+
+      card.element.addEventListener("pointermove", onCardPointerMove);
+      card.element.addEventListener("pointerup", onCardPointerUp, { once: true });
+      card.element.addEventListener("pointercancel", onCardPointerUp, { once: true });
+    }
+
+    function onCardPointerMove(event) {
+      const card = state.draggedCard;
+      if (!card) return;
+
+      const point = screenToField(event.clientX, event.clientY);
+      const x = point.x - state.dragOffsetX;
+      const y = point.y - state.dragOffsetY;
+      const dx = event.clientX - state.pointerStartX;
+      const dy = event.clientY - state.pointerStartY;
+      const distance = Math.hypot(dx, dy);
+
+      if (distance > 5) state.moved = true;
+      if (distance > 14 && card.pileId) {
+        const oldPileId = card.pileId;
+        card.pileId = null;
+        cleanupPile(oldPileId);
+      }
+
+      card.assignedSlot = null;
+      setCardPosition(card, x, y);
+      updateReadySlot(card);
+      updatePlacementMarkers();
+
+      const nearest = findNearestPile(card, card.pileId, 82);
+      state.snapTargetPileId = nearest?.pileId || null;
+      renderPileZones(state.snapTargetPileId);
+    }
+
+    function onCardPointerUp(event) {
+      const card = state.draggedCard;
+      if (!card) return;
+
+      card.element.classList.remove("dragging");
+      card.element.removeEventListener("pointermove", onCardPointerMove);
+
+      const slotIndex = findNearestAvailableSlot(card);
+      if (slotIndex !== null) {
+        card.pileId = null;
+        assignCardToSlot(card, slotIndex);
+      } else if (state.moved) {
+        const nearestPile = findNearestPile(card, null, 82);
+        if (nearestPile) {
+          snapCardToPile(card, nearestPile.pileId);
+          showToast("カードを山札グループに重ねました");
+        } else {
+          const loose = findNearestLooseCard(card);
+          if (loose) {
+            const newPileId = createPileId();
+            loose.card.pileId = newPileId;
+            card.pileId = newPileId;
+            compactPile(newPileId, {
+              x: (card.x + loose.card.x) / 2,
+              y: (card.y + loose.card.y) / 2
+            }, true);
+            state.activePileId = newPileId;
+            showToast("新しい山札グループを作りました");
+          }
+        }
+      } else {
+        card.z = topZ() + 1;
+        renderCardTransform(card);
+      }
+
+      if (!state.moved && card.faceUp && event.pointerType !== "mouse") {
+        showCardTooltip(event, card);
+      }
+
+      cleanupPile(state.dragOriginPileId);
+      clearReadySlots();
+      state.draggedCard = null;
+      state.dragOriginPileId = null;
+      state.snapTargetPileId = null;
+      normalizeZ();
+      renderPileZones();
+      updatePlacementMarkers();
+      updateDeckBadge();
+    }
+
+    function slotPixelPosition(slot) {
+      const rect = tableRect();
+      return { x: slot.x * rect.width, y: slot.y * rect.height };
+    }
+
+    function findNearestAvailableSlot(card) {
+      let nearest = null;
+      let nearestDistance = Infinity;
+      const threshold = Math.max(70, parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--card-w")) || 70);
+
+      state.activeSpread.slots.forEach((slot, index) => {
+        const occupied = state.cards.some(c => c !== card && c.assignedSlot === index);
+        if (occupied) return;
+
+        const point = slotPixelPosition(slot);
+        const distance = Math.hypot(card.x - point.x, card.y - point.y);
+        if (distance < threshold && distance < nearestDistance) {
+          nearest = index;
+          nearestDistance = distance;
+        }
+      });
+
+      return nearest;
+    }
+
+    function updateReadySlot(card) {
+      const index = findNearestAvailableSlot(card);
+      [...dom.spreadLayer.children].forEach((el, slotIndex) => {
+        el.classList.toggle("ready", slotIndex === index);
+      });
+    }
+
+    function clearReadySlots() {
+      [...dom.spreadLayer.children].forEach(el => el.classList.remove("ready"));
+    }
+
+    function assignCardToSlot(card, slotIndex) {
+      const slot = state.activeSpread.slots[slotIndex];
+      if (!slot) return;
+
+      const point = slotPixelPosition(slot);
+      card.assignedSlot = slotIndex;
+      card.pileId = null;
+      card.z = topZ() + 1;
+      setCardPosition(card, point.x, point.y, slot.rotation || 0);
+      updatePlacementMarkers();
+      renderPileZones();
+      showToast(`${slot.label || `${slotIndex + 1}枚目`} に配置しました`);
+    }
+
+    function renderSpread() {
+      dom.spreadLayer.innerHTML = "";
+      state.activeSpread.slots.forEach((slot, index) => {
+        const el = document.createElement("div");
+        el.className = "spread-slot";
+        el.style.left = `${slot.x * 100}%`;
+        el.style.top = `${slot.y * 100}%`;
+        el.style.setProperty("--slot-rotation", `${slot.rotation || 0}deg`);
+        el.innerHTML = `
+          <span class="slot-number">${index + 1}</span>
+          <span class="slot-label">${escapeHtml(slot.label || `${index + 1}枚目`)}</span>
+        `;
+        dom.spreadLayer.appendChild(el);
+      });
+    }
+
+    function stackDeck(animate = true) {
+      setMode("stack");
+      const point = getStackPoint();
+      const ordered = shuffleArray(state.cards);
+      const pileId = createPileId();
+      state.activePileId = pileId;
+
+      ordered.forEach((card, index) => {
+        card.assignedSlot = null;
+        card.pileId = pileId;
+        card.faceUp = false;
+        card.reversed = cryptoRandom() < .5;
+        card.z = index + 1;
+
+        const x = point.x + ((index % 4) - 1.5) * .35;
+        const y = point.y + ((index % 5) - 2) * .28;
+        const rotation = randomBetween(-1.2, 1.2);
+
+        if (animate) {
+          card.element.style.transition = "transform .46s cubic-bezier(.2,.8,.2,1)";
+          requestAnimationFrame(() => setCardPosition(card, x, y, rotation));
+          setTimeout(() => card.element.style.transition = "", 520);
+        } else {
+          setCardPosition(card, x, y, rotation);
+        }
+      });
+
+      renderPileZones();
+      updatePlacementMarkers();
+      updateDeckBadge();
+    }
+
+    function scatterDeck() {
+      setMode("scatter");
+      const rect = tableRect();
+      const marginX = Math.min(70, rect.width * .12);
+      const marginY = Math.min(95, rect.height * .18);
+
+      state.cards.forEach((card, index) => {
+        card.assignedSlot = null;
+        card.pileId = null;
+        card.z = index + 1;
+        card.element.style.transition = "transform .42s cubic-bezier(.2,.8,.2,1)";
+        const x = randomBetween(marginX, Math.max(marginX + 1, rect.width - marginX));
+        const y = randomBetween(marginY, Math.max(marginY + 1, rect.height - marginY));
+        setCardPosition(card, x, y, randomBetween(-180, 180));
+        setTimeout(() => card.element.style.transition = "", 460);
+      });
+
+      renderPileZones();
+      updatePlacementMarkers();
+      updateDeckBadge();
+      showToast("カードを散らしました。円を描くように混ぜられます");
+    }
+
+    function fanDeck() {
+      setMode("fan");
+      const rect = tableRect();
+      const centerX = rect.width * .52;
+      const centerY = rect.height * .84;
+      const radius = Math.min(rect.width * .52, rect.height * .62);
+      const start = -154;
+      const end = -26;
+      const ordered = [...state.cards].sort((a, b) => a.z - b.z);
+
+      ordered.forEach((card, index) => {
+        card.assignedSlot = null;
+        card.pileId = null;
+        card.z = index + 1;
+        const t = ordered.length === 1 ? .5 : index / (ordered.length - 1);
+        const angle = start + (end - start) * t;
+        const rad = angle * Math.PI / 180;
+        const x = centerX + Math.cos(rad) * radius;
+        const y = centerY + Math.sin(rad) * radius;
+        card.element.style.transition = "transform .48s cubic-bezier(.2,.8,.2,1)";
+        setCardPosition(card, x, y, angle + 90);
+        setTimeout(() => card.element.style.transition = "", 520);
+      });
+
+      renderPileZones();
+      updatePlacementMarkers();
+      updateDeckBadge();
+      showToast("カードを扇形に広げました");
+    }
+
+    function openCutPanel() {
+      hideCardTooltip();
+      if (state.mode === "cut") {
+        cancelCutOperation();
+        return;
+      }
+      arrangeCutDeck();
+    }
+
+    function arrangeCutDeck() {
+      const groups = [...getPileGroups().entries()].filter(([, cards]) => cards.length > 1);
+      let targetPileId = state.activePileId;
+      let targetCards = targetPileId ? state.cards.filter(card => card.pileId === targetPileId) : [];
+      if (targetCards.length < 2 && groups.length) {
+        groups.sort((a, b) => b[1].length - a[1].length);
+        [targetPileId, targetCards] = groups[0];
+      }
+      if (targetCards.length < 2) {
+        targetCards = state.cards.filter(card => card.assignedSlot === null);
+        targetPileId = null;
+      }
+      if (targetCards.length < 2) {
+        showToast("カットできる山札がありません");
+        return;
+      }
+
+      setMode("cut");
+      const ordered = [...targetCards].sort((a, b) => b.z - a.z);
+      const rect = tableRect();
+      const bounds = visibleFieldBounds();
+      const cardWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--card-w")) || 70;
+      const baseX = Math.max(bounds.left + 10, Math.min(bounds.right - cardWidth * .55, rect.width * .47));
+      const baseY = bounds.top;
+      const available = Math.max(30, bounds.bottom - bounds.top);
+      const step = Math.max(2.8, Math.min(8, available / Math.max(1, ordered.length - 1)));
+      const shift = Math.min(36, cardWidth * .44);
+
+      state.cutIndex = -1;
+      const original = ordered.map(card => ({
+        card,
+        x: card.x,
+        y: card.y,
+        rotation: card.rotation,
+        z: card.z,
+        pileId: card.pileId,
+        assignedSlot: card.assignedSlot,
+        faceUp: card.faceUp
+      }));
+      state.cutLayout = { ordered, baseX, baseY, step, shift, targetPileId, original };
+      const cutBaseZ = topZ() + ordered.length;
+
+      ordered.forEach((card, index) => {
+        card.assignedSlot = null;
+        card.pileId = null;
+        card.faceUp = false;
+        card.z = cutBaseZ - index;
+        card.element.classList.remove(
+          "in-pile",
+          "pile-top",
+          "cut-preview",
+          "cut-boundary",
+          "cut-stack-top"
+        );
+        card.element.classList.add("cut-layout-card");
+        card.element.classList.toggle("cut-stack-top", index === 0);
+        card.element.style.transition = "transform .28s cubic-bezier(.2,.8,.2,1)";
+        setCardPosition(card, baseX, baseY + index * step, 0);
+      });
+
+      setTimeout(() => ordered.forEach(card => card.element.style.transition = "transform .14s ease"), 320);
+      renderPileZones();
+      updatePlacementMarkers();
+      dom.deckBadge.style.display = "none";
+      dom.statusPill.textContent = "上からホバーしたカードまで右へずれます。クリック／タップで分割";
+      showToast(`選択中の山札 ${ordered.length}枚をカットします`);
+    }
+
+    function previewCutTo(card) {
+      const layout = state.cutLayout;
+      if (!layout) return;
+      const index = layout.ordered.indexOf(card);
+      if (index < 0 || index === state.cutIndex) return;
+      state.cutIndex = index;
+
+      layout.ordered.forEach((item, itemIndex) => {
+        const included = itemIndex <= index;
+        item.element.classList.toggle("cut-preview", included);
+        item.element.classList.toggle("cut-boundary", itemIndex === index);
+        item.x = layout.baseX + (included ? layout.shift : 0);
+        item.y = layout.baseY + itemIndex * layout.step;
+        renderCardTransform(item);
+      });
+      dom.statusPill.textContent = `上から${index + 1}枚目までを上の束にする`;
+    }
+
+    function clearCutPreview() {
+      const layout = state.cutLayout;
+      if (!layout) return;
+      state.cutIndex = -1;
+      layout.ordered.forEach((item, itemIndex) => {
+        item.element.classList.remove("cut-preview", "cut-boundary");
+        item.element.classList.add("cut-layout-card");
+        item.element.classList.toggle("cut-stack-top", itemIndex === 0);
+        item.x = layout.baseX;
+        item.y = layout.baseY + itemIndex * layout.step;
+        renderCardTransform(item);
+      });
+      dom.statusPill.textContent = "上からホバーしたカードまで右へずれます。クリック／タップで分割";
+    }
+
+    function cancelCutOperation() {
+      const layout = state.cutLayout;
+      if (!layout) return;
+      layout.original.forEach(item => {
+        const card = item.card;
+        card.pileId = item.pileId;
+        card.assignedSlot = item.assignedSlot;
+        card.faceUp = item.faceUp;
+        card.z = item.z;
+        card.element.classList.remove("cut-preview", "cut-boundary", "cut-layout-card", "cut-stack-top");
+        card.element.style.transition = "transform .3s ease";
+        setCardPosition(card, item.x, item.y, item.rotation);
+      });
+      state.cutLayout = null;
+      state.cutIndex = -1;
+      setMode(getPileGroups().size > 1 ? "piles" : "stack");
+      setTimeout(() => state.cards.forEach(card => card.element.style.transition = ""), 340);
+      renderPileZones();
+      updatePlacementMarkers();
+      updateDeckBadge();
+      showToast("カット操作を取り消しました");
+    }
+
+    function applyManualCut(cardOrIndex) {
+      const layout = state.cutLayout;
+      if (!layout) return;
+      const chosenIndex = typeof cardOrIndex === "number"
+        ? cardOrIndex
+        : layout.ordered.indexOf(cardOrIndex);
+      const splitAt = Math.max(1, Math.min(layout.ordered.length - 1, chosenIndex + 1));
+      const topPile = layout.ordered.slice(0, splitAt);
+      const bottomPile = layout.ordered.slice(splitAt);
+      const rect = tableRect();
+      const bounds = visibleFieldBounds();
+      const centerY = Math.max(bounds.top, Math.min(bounds.bottom, rect.height * .56));
+      const leftX = Math.max(bounds.left, Math.min(bounds.right, rect.width * .35));
+      const rightX = Math.max(bounds.left, Math.min(bounds.right, rect.width * .65));
+      const bottomPileId = createPileId();
+      const topPileId = createPileId();
+
+      state.cards.forEach(card => card.element.classList.remove("cut-preview", "cut-boundary", "cut-layout-card", "cut-stack-top"));
+      const splitBaseZ = topZ() + 1;
+
+      bottomPile.forEach((card, index) => {
+        card.pileId = bottomPileId;
+        card.z = splitBaseZ + index;
+        card.element.style.transition = "transform .38s cubic-bezier(.2,.8,.2,1)";
+        setCardPosition(card, leftX + (index % 3) * .3, centerY + (index % 4) * .25, randomBetween(-1, 1));
+      });
+      topPile.forEach((card, index) => {
+        card.pileId = topPileId;
+        card.z = splitBaseZ + bottomPile.length + index;
+        card.element.style.transition = "transform .38s cubic-bezier(.2,.8,.2,1)";
+        setCardPosition(card, rightX + (index % 3) * .3, centerY + (index % 4) * .25, randomBetween(-1, 1));
+      });
+
+      state.activePileId = topPileId;
+      state.splitPiles = { topPile, bottomPile };
+      state.cutLayout = null;
+      setMode("piles");
+      dom.statusPill.textContent = `下側は左 ${bottomPile.length}枚／上側は右 ${topPile.length}枚`;
+      setTimeout(() => state.cards.forEach(card => card.element.style.transition = ""), 430);
+      renderPileZones();
+      updatePlacementMarkers();
+      updateDeckBadge();
+      showToast("上側を右、下側を左に分けました");
+    }
+
+    function setMode(mode) {
+      if (mode !== "cut") {
+        state.cards.forEach(card => card.element?.classList.remove("cut-preview", "cut-boundary", "cut-layout-card", "cut-stack-top"));
+        state.cutLayout = null;
+      }
+      state.mode = mode;
+      if (mode !== "fan") state.cards.forEach(card => card.element?.classList.remove("fan-hover"));
+      dom.table.classList.toggle("wash-mode", mode === "wash");
+      dom.washButton.classList.toggle("active", mode === "wash");
+      dom.layerButton.classList.toggle("active", mode === "layer");
+      dom.moveDeckButton.classList.toggle("active", mode === "deckmove");
+      dom.cutButton.classList.toggle("active", mode === "cut");
+
+      const labels = {
+        stack: "山札モード",
+        scatter: "カードを散らした状態",
+        wash: "円で混ぜるモード",
+        layer: "タップで重なり順を変更",
+        fan: "扇形表示",
+        deckmove: "山札をまとめて移動",
+        cut: "カット位置を選択",
+        "cut-split": "山札を上下に分割",
+        piles: "複数の山札グループ"
+      };
+      dom.statusPill.textContent = labels[mode] || "";
+    }
+
+    function toggleWashMode() {
+      if (state.mode !== "scatter" && state.mode !== "wash") {
+        scatterDeck();
+      }
+      setMode(state.mode === "wash" ? "scatter" : "wash");
+      showToast(state.mode === "wash"
+        ? "空いている場所を押しながら円を描いてください"
+        : "円で混ぜるモードを終了しました");
+    }
+
+    function toggleLayerMode() {
+      setMode(state.mode === "layer" ? "scatter" : "layer");
+      showToast(state.mode === "layer"
+        ? "カードをタップすると前後の重なりが変わります"
+        : "レイヤー混ぜを終了しました");
+    }
+
+    function toggleDeckMoveMode() {
+      if (state.mode === "cut") clearCutPreview();
+      setMode(state.mode === "deckmove" ? "piles" : "deckmove");
+      renderPileZones();
+      showToast(state.mode === "deckmove"
+        ? "カードをつかむと、その山札グループ全体を移動します"
+        : "通常のカード移動に戻りました");
+    }
+
+    function onTablePointerDown(event) {
+      if (!event.target.closest(".tarot-card")) hideCardTooltip();
+      if (state.mode !== "wash" || event.target !== dom.table && !event.target.classList.contains("spread-layer")) return;
+
+      const point = screenToField(event.clientX, event.clientY);
+      state.washPointer = event.pointerId;
+      state.washPrevX = point.x;
+      state.washPrevY = point.y;
+      dom.table.setPointerCapture(event.pointerId);
+    }
+
+    function onTablePointerMove(event) {
+      if (state.mode !== "wash" || state.washPointer !== event.pointerId) return;
+
+      const rect = tableRect();
+      const point = screenToField(event.clientX, event.clientY);
+      const x = point.x;
+      const y = point.y;
+      const moveX = x - state.washPrevX;
+      const moveY = y - state.washPrevY;
+      const moveLength = Math.hypot(moveX, moveY);
+
+      if (moveLength < .5) return;
+
+      state.cards.forEach((card) => {
+        if (card.assignedSlot !== null) return;
+
+        const dx = card.x - x;
+        const dy = card.y - y;
+        const distance = Math.max(14, Math.hypot(dx, dy));
+        const radius = Math.min(180, rect.width * .34);
+
+        if (distance < radius) {
+          const influence = 1 - distance / radius;
+          const tangentX = -dy / distance;
+          const tangentY = dx / distance;
+          const direction = Math.sign(moveX * (-dy) + moveY * dx) || 1;
+          const force = influence * Math.min(13, 2.4 + moveLength * .72);
+
+          card.x += moveX * influence * .42 + tangentX * force * direction;
+          card.y += moveY * influence * .42 + tangentY * force * direction;
+          card.rotation += direction * force * .9 + randomBetween(-1.5, 1.5);
+          card.z = randomInt(1, state.cards.length);
+
+          clampCardToField(card);
+          renderCardTransform(card);
+        }
+      });
+
+      normalizeZ();
+      state.washPrevX = x;
+      state.washPrevY = y;
+    }
+
+    function onTablePointerUp(event) {
+      if (state.washPointer === event.pointerId) {
+        state.washPointer = null;
+      }
+    }
+
+    function updateDeckBadge() {
+      const rect = tableRect();
+      const point = getStackPoint();
+      const visible = state.mode === "stack";
+      dom.deckBadge.style.display = visible ? "grid" : "none";
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const visualX = cx + (point.x - cx) * state.fieldScale;
+      const visualY = cy + (point.y - cy) * state.fieldScale;
+      dom.deckBadge.style.left = `${visualX + 20}px`;
+      dom.deckBadge.style.top = `${visualY - 66}px`;
+      dom.deckBadge.textContent = String(state.cards.filter(c => c.assignedSlot === null).length);
+    }
+
+    function resetReading() {
+      state.cards = createDeckData();
+      buildCards();
+      renderSpread();
+      stackDeck(false);
+      renderPileZones();
+      updatePlacementMarkers();
+      showToast("新しい山札を用意しました");
+    }
+
+    function startReading() {
+      const key = dom.spreadSelect.value;
+      state.spreadKey = key;
+      state.activeSpread = getSpreadByKey(key);
+      dom.spreadTitle.textContent = state.activeSpread.name;
+      dom.questionPreview.textContent = "カードに触れて、ゆっくり混ぜてください。";
+      resetReading();
+    }
+
+    function getSpreadByKey(key) {
+      if (BUILTIN_SPREADS[key]) return structuredClone(BUILTIN_SPREADS[key]);
+      const custom = loadCustomSpreads().find(item => item.id === key);
+      return custom ? structuredClone(custom) : structuredClone(BUILTIN_SPREADS.one);
+    }
+
+    function showToast(message) {
+      dom.toast.textContent = message;
+      dom.toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => dom.toast.classList.remove("show"), 1900);
+    }
+
+
+    function openCardLibrary() {
+      renderCardLibrary();
+      dom.libraryBackdrop.classList.add("open");
+    }
+
+    function closeCardLibrary() {
+      dom.libraryBackdrop.classList.remove("open");
+    }
+
+    function renderCardLibrary() {
+      dom.libraryGrid.innerHTML = "";
+      const library = createDeckData().sort((a, b) => {
+        const aMajor = a.id.startsWith("major-");
+        const bMajor = b.id.startsWith("major-");
+        if (aMajor && bMajor) return Number(a.id.split("-")[1]) - Number(b.id.split("-")[1]);
+        if (aMajor) return -1;
+        if (bMajor) return 1;
+        const aSuit = SUITS.findIndex(suit => a.id.startsWith(`${suit.id}-`));
+        const bSuit = SUITS.findIndex(suit => b.id.startsWith(`${suit.id}-`));
+        if (aSuit !== bSuit) return aSuit - bSuit;
+        return Number(a.id.split("-")[1]) - Number(b.id.split("-")[1]);
+      });
+
+      library.forEach(card => {
+        const el = document.createElement("article");
+        el.className = "library-card";
+        el.innerHTML = `
+          <small>${escapeHtml(card.group)}・${escapeHtml(card.index)}</small>
+          <div class="card-symbol">${motifMarkup(card)}</div>
+          <div class="card-name">${escapeHtml(card.name)}</div>
+          <div class="library-meanings">
+            <div class="library-meaning"><b>正位置</b>${escapeHtml(card.upright)}</div>
+            <div class="library-meaning"><b>逆位置</b>${escapeHtml(card.reversedMeaning)}</div>
+          </div>
+        `;
+        dom.libraryGrid.appendChild(el);
+      });
+    }
+
+
+    const DEFAULT_CARD_STYLE = {
+      front: "#fffafd",
+      field: "#f2eef9",
+      back: "#b7a4dc",
+      accent: "#765ca7",
+      decoration: "#9b83c8",
+      readability: true,
+      motif: "moon",
+      pattern: "diagonal"
+    };
+
+    const BACK_MOTIFS = {
+      moon: "☾",
+      star: "✦",
+      sun: "☀",
+      crystal: "◇",
+      flower: "✿",
+      none: ""
+    };
+
+    const BACK_PATTERNS = {
+      diagonal: {
+        image: "repeating-linear-gradient(45deg, var(--card-pattern-ink) 0 2px, transparent 2px 7px)",
+        size: "auto",
+        repeat: "repeat",
+        position: "0 0"
+      },
+      grid: {
+        image: "linear-gradient(to right, var(--card-pattern-ink) 1px, transparent 1px), linear-gradient(to bottom, var(--card-pattern-ink) 1px, transparent 1px)",
+        size: "12px 12px",
+        repeat: "repeat",
+        position: "0 0"
+      },
+      dots: {
+        image: "radial-gradient(circle at center, var(--card-pattern-ink) 0 1.35px, transparent 1.55px)",
+        size: "10px 10px",
+        repeat: "repeat",
+        position: "0 0"
+      },
+      rays: {
+        image: "repeating-conic-gradient(from -4deg at 50% 50%, var(--card-pattern-ink) 0deg 7deg, transparent 7deg 17deg)",
+        size: "100% 100%",
+        repeat: "no-repeat",
+        position: "center"
+      },
+      plain: {
+        image: "none",
+        size: "auto",
+        repeat: "no-repeat",
+        position: "center"
+      }
+    };
+
+    function backMotifForStyle() {
+      return BACK_MOTIFS[state.cardStyle?.motif || DEFAULT_CARD_STYLE.motif] ?? "☾";
+    }
+
+    function normalizeHex(hex) {
+      const clean = String(hex || "#000000").replace("#", "").trim();
+      const normalized = clean.length === 3
+        ? clean.split("").map(char => char + char).join("")
+        : clean.padEnd(6, "0").slice(0, 6);
+      return `#${normalized.toLowerCase()}`;
+    }
+
+    function hexToRgb(hex) {
+      const normalized = normalizeHex(hex).slice(1);
+      const value = Number.parseInt(normalized, 16);
+      return { r: (value >> 16) & 255, g: (value >> 8) & 255, b: value & 255 };
+    }
+
+    function rgbToHex({ r, g, b }) {
+      return `#${[r, g, b]
+        .map(channel => Math.max(0, Math.min(255, Math.round(channel))).toString(16).padStart(2, "0"))
+        .join("")}`;
+    }
+
+    function mixColors(first, second, amount) {
+      const a = hexToRgb(first);
+      const b = hexToRgb(second);
+      const t = Math.max(0, Math.min(1, Number(amount) || 0));
+      return rgbToHex({
+        r: a.r + (b.r - a.r) * t,
+        g: a.g + (b.g - a.g) * t,
+        b: a.b + (b.b - a.b) * t
+      });
+    }
+
+    function mixHex(hex, target, amount) {
+      return mixColors(hex, target === "white" ? "#ffffff" : "#000000", amount);
+    }
+
+    function relativeLuminance(hex) {
+      const { r, g, b } = hexToRgb(hex);
+      const channels = [r, g, b].map(value => {
+        const channel = value / 255;
+        return channel <= .03928 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+      });
+      return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+    }
+
+    function contrastRatio(first, second) {
+      const a = relativeLuminance(first);
+      const b = relativeLuminance(second);
+      const lighter = Math.max(a, b);
+      const darker = Math.min(a, b);
+      return (lighter + .05) / (darker + .05);
+    }
+
+    function bestTextColor(background, preferredDark = "#20232b", preferredLight = "#ffffff") {
+      return contrastRatio(preferredDark, background) >= contrastRatio(preferredLight, background)
+        ? preferredDark
+        : preferredLight;
+    }
+
+    function ensureContrast(foreground, background, target = 4.5) {
+      const original = normalizeHex(foreground);
+      if (contrastRatio(original, background) >= target) return original;
+
+      const darkTarget = "#20232b";
+      const lightTarget = "#ffffff";
+      const destination = contrastRatio(darkTarget, background) >= contrastRatio(lightTarget, background)
+        ? darkTarget
+        : lightTarget;
+
+      let low = 0;
+      let high = 1;
+      let result = destination;
+      for (let i = 0; i < 18; i += 1) {
+        const mid = (low + high) / 2;
+        const candidate = mixColors(original, destination, mid);
+        if (contrastRatio(candidate, background) >= target) {
+          result = candidate;
+          high = mid;
+        } else {
+          low = mid;
+        }
+      }
+      return result;
+    }
+
+    function rgbaFromHex(hex, alpha) {
+      const rgb = hexToRgb(hex);
+      return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`;
+    }
+
+    function loadCardStyle() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("tarotti-card-style") || "null");
+        const merged = { ...DEFAULT_CARD_STYLE, ...(saved || {}) };
+        if (saved && !saved.decoration) {
+          merged.decoration = saved.accent || DEFAULT_CARD_STYLE.decoration;
+        }
+        return merged;
+      } catch {
+        return { ...DEFAULT_CARD_STYLE };
+      }
+    }
+
+    function saveCardStyle(style) {
+      localStorage.setItem("tarotti-card-style", JSON.stringify(style));
+    }
+
+    function colorfulness(hex) {
+      const { r, g, b } = hexToRgb(hex);
+      return (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
+    }
+
+    function selectThemeSeed(front, back, accent) {
+      const candidates = [accent, back, front].map((color, index) => ({
+        color,
+        index,
+        chroma: colorfulness(color),
+        luminance: relativeLuminance(color)
+      }));
+
+      const usableAccent = candidates[0].chroma >= .12 && candidates[0].luminance > .035 && candidates[0].luminance < .91;
+      if (usableAccent) return accent;
+
+      const backCandidate = candidates[1];
+      const frontCandidate = candidates[2];
+      if (backCandidate.chroma >= .065 && backCandidate.luminance > .035 && backCandidate.luminance < .94) {
+        return back;
+      }
+      if (frontCandidate.chroma >= .065 && frontCandidate.luminance > .035 && frontCandidate.luminance < .94) {
+        return front;
+      }
+      const colorful = candidates
+        .slice(1)
+        .filter(item => item.luminance > .035 && item.luminance < .94)
+        .sort((a, b) => b.chroma - a.chroma);
+      return colorful[0]?.color || back;
+    }
+
+    function moveColorToContrast(seed, background, target, darkDestination = '#4f3f61') {
+      const normalized = normalizeHex(seed);
+      if (contrastRatio(normalized, background) >= target) return normalized;
+
+      const destination = relativeLuminance(background) > .42 ? darkDestination : '#ffffff';
+      let low = 0;
+      let high = 1;
+      let result = destination;
+      for (let i = 0; i < 18; i += 1) {
+        const mid = (low + high) / 2;
+        const candidate = mixColors(normalized, destination, mid);
+        if (contrastRatio(candidate, background) >= target) {
+          result = candidate;
+          high = mid;
+        } else {
+          low = mid;
+        }
+      }
+      return result;
+    }
+
+    function applyCardStyle(style, persist = false) {
+      state.cardStyle = { ...DEFAULT_CARD_STYLE, ...style };
+      const root = document.documentElement;
+      const front = normalizeHex(state.cardStyle.front);
+      const field = normalizeHex(state.cardStyle.field);
+      const back = normalizeHex(state.cardStyle.back);
+      const textRaw = normalizeHex(state.cardStyle.accent);
+      const decorationRaw = normalizeHex(state.cardStyle.decoration || state.cardStyle.accent);
+      const readability = state.cardStyle.readability !== false;
+      const pattern = BACK_PATTERNS[state.cardStyle.pattern] || BACK_PATTERNS.diagonal;
+
+      const darkInterface = relativeLuminance(field) < .16 && relativeLuminance(back) < .22;
+      const themeSeed = readability ? selectThemeSeed(field, back, decorationRaw) : back;
+
+      let surfaceStrong;
+      let surface;
+      let surfaceSoft;
+      let pageSoft;
+      let pageSoft2;
+      let action;
+      let actionMid;
+      let actionSoft;
+      let onAction;
+      let ink;
+      let muted;
+      let placeholder;
+      let lineColor;
+      let shadowHue;
+      let cardShadowHue;
+      let cardText;
+      let frontDecoration;
+      let backDecoration;
+      let cardBorder;
+      let patternInk;
+
+      if (readability) {
+        /* Readability mode keeps the palette pastel while correcting contrast. */
+        surfaceStrong = darkInterface
+          ? mixColors('#24212d', field, .20)
+          : mixColors('#ffffff', field, .12);
+        surface = darkInterface
+          ? mixColors('#211e29', field, .16)
+          : mixColors('#fbf9ff', field, .18);
+        surfaceSoft = darkInterface
+          ? mixColors(field, back, .10)
+          : mixColors(field, '#ffffff', .30);
+        pageSoft = darkInterface
+          ? mixColors('#191720', field, .26)
+          : mixColors(field, '#ffffff', .16);
+        pageSoft2 = darkInterface
+          ? mixColors(field, back, .10)
+          : mixColors(field, back, .055);
+
+        action = moveColorToContrast(themeSeed, surfaceStrong, 3.35, '#5a426d');
+        actionMid = darkInterface
+          ? mixColors(action, surfaceStrong, .16)
+          : mixColors(action, '#ffffff', .36);
+        actionSoft = darkInterface
+          ? mixColors(action, surfaceStrong, .73)
+          : mixColors(action, '#ffffff', .82);
+        onAction = bestTextColor(action, '#352d3e', '#ffffff');
+
+        const inkSeed = darkInterface ? '#f8f4ff' : mixColors(action, '#302938', .70);
+        ink = moveColorToContrast(inkSeed, surfaceStrong, 7, '#302938');
+        const mutedSeed = mixColors(ink, surfaceStrong, darkInterface ? .34 : .44);
+        muted = moveColorToContrast(mutedSeed, surfaceStrong, 4.5, '#5b5364');
+        placeholder = moveColorToContrast(mixColors(muted, surfaceStrong, .14), surfaceStrong, 3.3, '#67606d');
+
+        lineColor = darkInterface
+          ? mixColors(action, surfaceStrong, .52)
+          : mixColors(action, '#d8cee3', .26);
+        shadowHue = mixColors(action, darkInterface ? '#08070a' : '#6a5d75', .70);
+        cardShadowHue = mixColors(back, darkInterface ? '#050407' : '#66596f', .72);
+
+        cardText = contrastRatio(textRaw, front) >= 4.5
+          ? textRaw
+          : moveColorToContrast(textRaw, front, 4.8, '#493a58');
+        frontDecoration = contrastRatio(decorationRaw, front) >= 3.2
+          ? decorationRaw
+          : moveColorToContrast(decorationRaw, front, 3.35, '#5a426d');
+        backDecoration = contrastRatio(decorationRaw, back) >= 3.1
+          ? decorationRaw
+          : moveColorToContrast(decorationRaw, back, 3.25, '#5a405c');
+        cardBorder = moveColorToContrast(
+          mixColors(decorationRaw, back, .35),
+          front,
+          1.65,
+          '#6a5c72'
+        );
+        patternInk = relativeLuminance(back) > .52
+          ? rgbaFromHex(backDecoration, .20)
+          : rgbaFromHex(mixColors(backDecoration, '#ffffff', .18), .27);
+      } else {
+        /* Raw color mode: the user's three selected colors take priority. */
+        surfaceStrong = field;
+        surface = field;
+        surfaceSoft = field;
+        pageSoft = field;
+        pageSoft2 = field;
+
+        action = back;
+        actionMid = back;
+        actionSoft = mixColors(back, field, .68);
+        onAction = textRaw;
+
+        ink = textRaw;
+        muted = textRaw;
+        placeholder = textRaw;
+        lineColor = decorationRaw;
+        shadowHue = decorationRaw;
+        cardShadowHue = back;
+
+        cardText = textRaw;
+        frontDecoration = decorationRaw;
+        backDecoration = decorationRaw;
+        cardBorder = decorationRaw;
+        patternInk = rgbaFromHex(decorationRaw, .24);
+      }
+
+      const actionRgb = hexToRgb(action);
+      const fieldInk = readability
+        ? (relativeLuminance(field) > .46
+          ? rgbaFromHex(moveColorToContrast(themeSeed, field, 1.45, '#756382'), .075)
+          : 'rgba(255,255,255,.065)')
+        : rgbaFromHex(decorationRaw, .055);
+      const fieldGlow = readability
+        ? (relativeLuminance(field) > .42 ? 'rgba(255,255,255,.52)' : 'rgba(255,255,255,.08)')
+        : 'transparent';
+      const frontGlow = relativeLuminance(front) > .48
+        ? 'rgba(255,255,255,.38)'
+        : 'rgba(255,255,255,.075)';
+      const backSheen = relativeLuminance(back) > .58
+        ? 'rgba(255,255,255,.055)'
+        : 'rgba(255,255,255,.10)';
+      const backRing = readability
+        ? (relativeLuminance(back) > .58 ? rgbaFromHex(backDecoration, .14) : 'rgba(255,255,255,.22)')
+        : rgbaFromHex(decorationRaw, .22);
+
+      root.style.setProperty('--custom-card-front', front);
+      root.style.setProperty('--custom-field', field);
+      root.style.setProperty('--custom-field-ink', fieldInk);
+      root.style.setProperty('--custom-field-glow', fieldGlow);
+      root.style.setProperty('--custom-card-front-tint', readability
+        ? (darkInterface ? mixColors(front, '#ffffff', .065) : mixColors(front, back, .055))
+        : front);
+      root.style.setProperty('--custom-card-back', back);
+      root.style.setProperty('--custom-card-back-dark', readability
+        ? (darkInterface ? mixColors(back, '#000000', .18) : mixColors(back, '#6d5a73', .075))
+        : back);
+      root.style.setProperty('--custom-card-accent-raw', textRaw);
+      root.style.setProperty('--custom-card-decoration-raw', decorationRaw);
+      root.style.setProperty('--custom-card-accent', cardText);
+      root.style.setProperty('--custom-card-text', cardText);
+      root.style.setProperty('--custom-card-decoration', frontDecoration);
+      root.style.setProperty('--custom-card-back-ink', backDecoration);
+      root.style.setProperty('--custom-card-border', cardBorder);
+      root.style.setProperty('--card-pattern-ink', patternInk);
+      root.style.setProperty('--card-front-glow', frontGlow);
+      root.style.setProperty('--card-back-sheen', backSheen);
+      root.style.setProperty('--card-back-ring', backRing);
+      root.style.setProperty('--custom-card-pattern', pattern.image);
+      root.style.setProperty('--custom-card-pattern-image', pattern.image);
+      root.style.setProperty('--custom-card-pattern-size', pattern.size);
+      root.style.setProperty('--custom-card-pattern-repeat', pattern.repeat);
+      root.style.setProperty('--custom-card-pattern-position', pattern.position);
+
+      root.style.setProperty('--theme-rgb', `${actionRgb.r}, ${actionRgb.g}, ${actionRgb.b}`);
+      root.style.setProperty('--theme-panel', rgbaFromHex(surface, readability ? (darkInterface ? .92 : .86) : .91));
+      root.style.setProperty('--theme-panel-strong', rgbaFromHex(surfaceStrong, readability ? .975 : .96));
+      root.style.setProperty('--theme-surface', surface);
+      root.style.setProperty('--theme-surface-strong', surfaceStrong);
+      root.style.setProperty('--theme-surface-soft', surfaceSoft);
+      root.style.setProperty('--theme-soft', pageSoft);
+      root.style.setProperty('--theme-soft-2', pageSoft2);
+      root.style.setProperty('--theme-mid', actionMid);
+      root.style.setProperty('--theme-dark', action);
+      root.style.setProperty('--theme-action-soft', actionSoft);
+      root.style.setProperty('--theme-on-action', onAction);
+      root.style.setProperty('--theme-shadow', rgbaFromHex(shadowHue, readability ? (darkInterface ? .25 : .095) : .12));
+      root.style.setProperty('--theme-shadow-soft', rgbaFromHex(shadowHue, readability ? (darkInterface ? .14 : .055) : .07));
+      root.style.setProperty('--theme-shadow-strong', rgbaFromHex(shadowHue, readability ? (darkInterface ? .32 : .14) : .18));
+      root.style.setProperty('--card-shadow', rgbaFromHex(cardShadowHue, readability ? (darkInterface ? .30 : .13) : .16));
+      root.style.setProperty('--lavender-50', surfaceStrong);
+      root.style.setProperty('--lavender-100', pageSoft);
+      root.style.setProperty('--lavender-200', actionSoft);
+      root.style.setProperty('--lavender-300', readability ? mixColors(action, '#ffffff', .64) : back);
+      root.style.setProperty('--lavender-400', actionMid);
+      root.style.setProperty('--lavender-500', action);
+      root.style.setProperty('--lavender-600', action);
+      root.style.setProperty('--ink', ink);
+      root.style.setProperty('--muted', muted);
+      root.style.setProperty('--placeholder', placeholder);
+      root.style.setProperty('--line-solid', lineColor);
+      root.style.setProperty('--line', rgbaFromHex(lineColor, readability ? (darkInterface ? .65 : .48) : .38));
+      root.style.setProperty('--shadow', `0 20px 58px ${rgbaFromHex(shadowHue, readability ? (darkInterface ? .28 : .10) : .14)}`);
+      root.style.setProperty('color-scheme', readability && darkInterface ? 'dark' : 'light');
+
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute('content', pageSoft);
+
+      const motif = backMotifForStyle();
+      document.querySelectorAll('.back-motif').forEach(element => {
+        element.textContent = motif;
+      });
+      const brandMark = document.querySelector('.brand-mark');
+      if (brandMark) brandMark.textContent = motif || '✦';
+      if (dom.stylePreviewMotif) dom.stylePreviewMotif.textContent = motif;
+      if (dom.readabilityToggle) dom.readabilityToggle.checked = readability;
+      if (dom.contrastStatus) {
+        dom.contrastStatus.dataset.mode = readability ? 'adjusted' : 'raw';
+        if (!readability) {
+          dom.contrastStatus.dataset.corrected = 'false';
+          dom.contrastStatus.textContent = '自動調整はオフです。文字が背景に溶け込む場合も、選択した色を優先して表示します。';
+        } else {
+          const corrected =
+            normalizeHex(cardText) !== textRaw ||
+            normalizeHex(frontDecoration) !== decorationRaw ||
+            normalizeHex(backDecoration) !== decorationRaw ||
+            normalizeHex(action) !== normalizeHex(themeSeed);
+          dom.contrastStatus.dataset.corrected = corrected ? 'true' : 'false';
+          dom.contrastStatus.textContent = corrected
+            ? '淡い色は、文字と模様を別々に判定し、色味を残したまま読みやすい濃さへ調整しています。'
+            : '選んだ文字色と模様色を保ちながら、パステルUIに整えています。';
+        }
+      }
+      if (persist) saveCardStyle(state.cardStyle);
+      renderPileZones(state.snapTargetPileId);
+      updatePlacementMarkers();
+    }
+
+    function openStyleSettings() {
+      const style = state.cardStyle || loadCardStyle();
+      dom.frontColorInput.value = style.front;
+      dom.fieldColorInput.value = style.field;
+      dom.backColorInput.value = style.back;
+      dom.accentColorInput.value = style.accent;
+      dom.decorationColorInput.value = style.decoration || style.accent;
+      dom.readabilityToggle.checked = style.readability !== false;
+      dom.backMotifSelect.value = style.motif;
+      dom.backPatternSelect.value = style.pattern;
+      dom.styleBackdrop.classList.add("open");
+      applyCardStyle(style);
+    }
+
+    function closeStyleSettings() {
+      dom.styleBackdrop.classList.remove("open");
+    }
+
+    function updateCardStyleFromControls() {
+      applyCardStyle({
+        front: dom.frontColorInput.value,
+        field: dom.fieldColorInput.value,
+        back: dom.backColorInput.value,
+        accent: dom.accentColorInput.value,
+        decoration: dom.decorationColorInput.value,
+        readability: dom.readabilityToggle.checked,
+        motif: dom.backMotifSelect.value,
+        pattern: dom.backPatternSelect.value
+      }, true);
+    }
+
+    function resetCardStyle() {
+      applyCardStyle({ ...DEFAULT_CARD_STYLE }, true);
+      dom.frontColorInput.value = DEFAULT_CARD_STYLE.front;
+      dom.fieldColorInput.value = DEFAULT_CARD_STYLE.field;
+      dom.backColorInput.value = DEFAULT_CARD_STYLE.back;
+      dom.accentColorInput.value = DEFAULT_CARD_STYLE.accent;
+      dom.decorationColorInput.value = DEFAULT_CARD_STYLE.decoration;
+      dom.readabilityToggle.checked = DEFAULT_CARD_STYLE.readability;
+      dom.backMotifSelect.value = DEFAULT_CARD_STYLE.motif;
+      dom.backPatternSelect.value = DEFAULT_CARD_STYLE.pattern;
+      showToast("カードデザインを初期状態に戻しました");
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#039;"
+      }[char]));
+    }
+
+    function loadCustomSpreads() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem("tarotti-custom-spreads") || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCustomSpreads(spreads) {
+      localStorage.setItem("tarotti-custom-spreads", JSON.stringify(spreads));
+    }
+
+    function refreshSpreadOptions(selectedId = null) {
+      [...dom.spreadSelect.querySelectorAll("option[data-custom='true']")].forEach(option => option.remove());
+
+      loadCustomSpreads().forEach((spread) => {
+        const option = document.createElement("option");
+        option.value = spread.id;
+        option.textContent = `自作：${spread.name}`;
+        option.dataset.custom = "true";
+        dom.spreadSelect.appendChild(option);
+      });
+
+      if (selectedId) dom.spreadSelect.value = selectedId;
+    }
+
+    function openEditor() {
+      state.editorSlots = state.activeSpread.slots.length
+        ? structuredClone(state.activeSpread.slots)
+        : [
+            { x: .39, y: .5, rotation: 0, label: "1枚目", meaning: "" },
+            { x: .61, y: .5, rotation: 0, label: "2枚目", meaning: "" }
+          ];
+      state.selectedEditorSlot = state.editorSlots.length ? 0 : null;
+      dom.customName.value = state.spreadKey.startsWith("custom-")
+        ? state.activeSpread.name
+        : `${state.activeSpread.name} コピー`;
+      dom.editorBackdrop.classList.add("open");
+      renderEditor();
+      updateInspector();
+    }
+
+    function closeEditor() {
+      dom.editorBackdrop.classList.remove("open");
+    }
+
+    function renderEditor() {
+      dom.editorCanvas.innerHTML = "";
+      state.editorSlots.forEach((slot, index) => {
+        const el = document.createElement("div");
+        el.className = "editor-slot";
+        el.classList.toggle("active", index === state.selectedEditorSlot);
+        el.style.left = `${slot.x * 100}%`;
+        el.style.top = `${slot.y * 100}%`;
+        el.style.setProperty("--editor-rotation", `${slot.rotation || 0}deg`);
+        el.innerHTML = `<span>${index + 1}</span>`;
+        el.dataset.index = index;
+
+        el.addEventListener("pointerdown", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+
+          state.selectedEditorSlot = index;
+          [...dom.editorCanvas.children].forEach((child, childIndex) => {
+            child.classList.toggle("active", childIndex === index);
+          });
+          updateInspector();
+
+          const canvasRect = dom.editorCanvas.getBoundingClientRect();
+          const startX = event.clientX;
+          const startY = event.clientY;
+          const originalX = slot.x;
+          const originalY = slot.y;
+          el.setPointerCapture(event.pointerId);
+
+          const move = (moveEvent) => {
+            const dx = (moveEvent.clientX - startX) / canvasRect.width;
+            const dy = (moveEvent.clientY - startY) / canvasRect.height;
+            slot.x = Math.max(.055, Math.min(.945, originalX + dx));
+            slot.y = Math.max(.09, Math.min(.91, originalY + dy));
+            el.style.left = `${slot.x * 100}%`;
+            el.style.top = `${slot.y * 100}%`;
+          };
+
+          const up = () => {
+            el.removeEventListener("pointermove", move);
+          };
+
+          el.addEventListener("pointermove", move);
+          el.addEventListener("pointerup", up, { once: true });
+          el.addEventListener("pointercancel", up, { once: true });
+        });
+
+        dom.editorCanvas.appendChild(el);
+      });
+    }
+
+    function updateInspector() {
+      const slot = state.editorSlots[state.selectedEditorSlot];
+      const disabled = !slot;
+      [
+        dom.slotLabelInput,
+        dom.slotMeaningInput,
+        dom.slotRotationInput,
+        dom.slotRotationNumber,
+        dom.deleteSlotButton
+      ].forEach(el => el.disabled = disabled);
+
+      if (!slot) {
+        dom.slotLabelInput.value = "";
+        dom.slotMeaningInput.value = "";
+        dom.slotRotationInput.value = "0";
+        dom.slotRotationNumber.value = "0";
+        return;
+      }
+
+      dom.slotLabelInput.value = slot.label || "";
+      dom.slotMeaningInput.value = slot.meaning || "";
+      dom.slotRotationInput.value = String(slot.rotation || 0);
+      dom.slotRotationNumber.value = String(slot.rotation || 0);
+    }
+
+    function addEditorSlot() {
+      state.editorSlots.push({
+        x: .5,
+        y: .5,
+        rotation: 0,
+        label: `${state.editorSlots.length + 1}枚目`,
+        meaning: ""
+      });
+      state.selectedEditorSlot = state.editorSlots.length - 1;
+      renderEditor();
+      updateInspector();
+    }
+
+    function deleteEditorSlot() {
+      if (state.selectedEditorSlot === null) return;
+      state.editorSlots.splice(state.selectedEditorSlot, 1);
+      state.selectedEditorSlot = state.editorSlots.length
+        ? Math.min(state.selectedEditorSlot, state.editorSlots.length - 1)
+        : null;
+      renderEditor();
+      updateInspector();
+    }
+
+    function updateSelectedEditorSlot(key, value) {
+      const slot = state.editorSlots[state.selectedEditorSlot];
+      if (!slot) return;
+      slot[key] = value;
+      renderEditor();
+    }
+
+    function saveEditorSpread() {
+      const name = dom.customName.value.trim() || "マイスプレッド";
+      if (!state.editorSlots.length) {
+        showToast("カード枠を1つ以上追加してください");
+        return;
+      }
+
+      const id = `custom-${Date.now()}`;
+      const spreads = loadCustomSpreads();
+      spreads.push({
+        id,
+        name,
+        slots: structuredClone(state.editorSlots)
+      });
+      saveCustomSpreads(spreads);
+      refreshSpreadOptions(id);
+      closeEditor();
+      startReading();
+      showToast("自作テンプレートを保存しました");
+    }
+
+    function handleResize() {
+      if (state.mode === "stack") {
+        stackDeck(false);
+      } else {
+        state.cards.forEach(card => {
+          if (card.assignedSlot !== null) {
+            assignCardToSlot(card, card.assignedSlot);
+          }
+        });
+      }
+      renderPileZones();
+      updatePlacementMarkers();
+      updateDeckBadge();
+    }
+
+    dom.startButton.addEventListener("click", startReading);
+    dom.scatterButton.addEventListener("click", scatterDeck);
+    dom.washButton.addEventListener("click", toggleWashMode);
+    dom.layerButton.addEventListener("click", toggleLayerMode);
+    dom.gatherButton.addEventListener("click", () => stackDeck(true));
+    dom.fanButton.addEventListener("click", fanDeck);
+    dom.cutButton.addEventListener("click", openCutPanel);
+    dom.moveDeckButton.addEventListener("click", toggleDeckMoveMode);
+    dom.zoomOutButton.addEventListener("click", () => setFieldScale(state.fieldScale - .08));
+    dom.zoomInButton.addEventListener("click", () => setFieldScale(state.fieldScale + .08));
+    dom.applyCutButton?.addEventListener("click", () => {
+      if (state.mode === "cut" && state.cutIndex >= 0) applyManualCut(state.cutIndex);
+    });
+    dom.cardListButton.addEventListener("click", openCardLibrary);
+    dom.styleButton.addEventListener("click", openStyleSettings);
+    dom.closeStyleButton.addEventListener("click", closeStyleSettings);
+    dom.styleBackdrop.addEventListener("pointerdown", event => {
+      if (event.target === dom.styleBackdrop) closeStyleSettings();
+    });
+    [
+      dom.frontColorInput,
+      dom.fieldColorInput,
+      dom.backColorInput,
+      dom.accentColorInput,
+      dom.decorationColorInput,
+      dom.backMotifSelect,
+      dom.backPatternSelect
+    ].forEach(control => control.addEventListener("input", updateCardStyleFromControls));
+    dom.readabilityToggle.addEventListener("change", updateCardStyleFromControls);
+    dom.resetStyleButton.addEventListener("click", resetCardStyle);
+    dom.closeLibraryButton.addEventListener("click", closeCardLibrary);
+    dom.libraryBackdrop.addEventListener("pointerdown", event => {
+      if (event.target === dom.libraryBackdrop) closeCardLibrary();
+    });
+    dom.editorButton.addEventListener("click", openEditor);
+    dom.resetButton.addEventListener("click", resetReading);
+
+    dom.table.addEventListener("pointerdown", onTablePointerDown);
+    dom.table.addEventListener("pointermove", onTablePointerMove);
+    dom.table.addEventListener("pointerup", onTablePointerUp);
+    dom.table.addEventListener("pointercancel", onTablePointerUp);
+    dom.table.addEventListener("pointerleave", () => {
+      if (state.mode === "cut") clearCutPreview();
+    });
+
+    dom.closeEditorButton.addEventListener("click", closeEditor);
+    dom.editorBackdrop.addEventListener("pointerdown", (event) => {
+      if (event.target === dom.editorBackdrop) closeEditor();
+    });
+    dom.addSlotButton.addEventListener("click", addEditorSlot);
+    dom.deleteSlotButton.addEventListener("click", deleteEditorSlot);
+    dom.saveSpreadButton.addEventListener("click", saveEditorSpread);
+
+    dom.slotLabelInput.addEventListener("input", (event) => {
+      updateSelectedEditorSlot("label", event.target.value);
+    });
+    dom.slotMeaningInput.addEventListener("input", (event) => {
+      updateSelectedEditorSlot("meaning", event.target.value);
+    });
+
+    function syncRotation(value) {
+      const number = Math.max(-180, Math.min(180, Number(value) || 0));
+      dom.slotRotationInput.value = String(number);
+      dom.slotRotationNumber.value = String(number);
+      updateSelectedEditorSlot("rotation", number);
+    }
+
+    dom.slotRotationInput.addEventListener("input", event => syncRotation(event.target.value));
+    dom.slotRotationNumber.addEventListener("input", event => syncRotation(event.target.value));
+
+    window.addEventListener("resize", handleResize);
+
+    refreshSpreadOptions();
+    setFieldScale(.8);
+    applyCardStyle(loadCardStyle());
+    state.cards = createDeckData();
+    buildCards();
+    renderSpread();
+    requestAnimationFrame(() => stackDeck(false));
+  </script>
+</body>
+</html>
