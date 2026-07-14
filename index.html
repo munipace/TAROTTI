@@ -2665,6 +2665,21 @@
       }
     }
 
+  
+
+    /* v13: mobile double-tap feedback */
+    @media (hover: none) and (pointer: coarse) {
+      .tarot-card:active {
+        filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--card-shadow) 58%, transparent));
+      }
+
+      .tarot-card .card-inner {
+        transition:
+          transform .48s cubic-bezier(.2,.75,.2,1),
+          box-shadow .14s ease;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -3199,6 +3214,7 @@
       cutIndex: 38,
       cutLayout: null,
       cardStyle: null,
+      lastTouchTap: null,
       animationFrame: null
     };
 
@@ -3525,6 +3541,7 @@
         el.addEventListener("pointerdown", (event) => onCardPointerDown(event, card));
         el.addEventListener("dblclick", (event) => {
           event.preventDefault();
+          if ((card.suppressDblClickUntil || 0) > performance.now()) return;
           flipCard(card);
           if (!card.faceUp) hideCardTooltip();
         });
@@ -3570,6 +3587,43 @@
     function flipCard(card) {
       card.faceUp = !card.faceUp;
       renderCardTransform(card);
+    }
+
+    function registerTouchTap(event, card) {
+      const now = performance.now();
+      const previous = state.lastTouchTap;
+      const isSameCard = previous?.cardId === card.id;
+      const isSoonEnough = previous && now - previous.time <= 380;
+      const isNearEnough = previous &&
+        Math.hypot(event.clientX - previous.x, event.clientY - previous.y) <= 30;
+
+      if (isSameCard && isSoonEnough && isNearEnough) {
+        state.lastTouchTap = null;
+        card.suppressDblClickUntil = now + 700;
+        flipCard(card);
+
+        if (card.faceUp) {
+          showCardTooltip(event, card);
+        } else {
+          hideCardTooltip();
+        }
+        return true;
+      }
+
+      state.lastTouchTap = {
+        cardId: card.id,
+        time: now,
+        x: event.clientX,
+        y: event.clientY
+      };
+      return false;
+    }
+
+    function clearPendingTouchTap(card = null) {
+      if (!state.lastTouchTap) return;
+      if (!card || state.lastTouchTap.cardId === card.id) {
+        state.lastTouchTap = null;
+      }
     }
 
     function showCardTooltip(event, card) {
@@ -3702,7 +3756,10 @@
       const dy = event.clientY - state.pointerStartY;
       const distance = Math.hypot(dx, dy);
 
-      if (distance > 5) state.moved = true;
+      if (distance > 5) {
+        state.moved = true;
+        clearPendingTouchTap(card);
+      }
       if (distance > 14 && card.pileId) {
         const oldPileId = card.pileId;
         card.pileId = null;
@@ -3754,8 +3811,14 @@
         renderCardTransform(card);
       }
 
-      if (!state.moved && card.faceUp && event.pointerType !== "mouse") {
-        showCardTooltip(event, card);
+      let handledDoubleTap = false;
+      if (!state.moved && event.pointerType !== "mouse") {
+        handledDoubleTap = registerTouchTap(event, card);
+        if (!handledDoubleTap && card.faceUp) {
+          showCardTooltip(event, card);
+        }
+      } else if (state.moved) {
+        clearPendingTouchTap(card);
       }
 
       cleanupPile(state.dragOriginPileId);
