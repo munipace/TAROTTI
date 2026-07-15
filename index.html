@@ -4310,6 +4310,92 @@
       }
     }
 
+  
+
+    /* v26: direct pile movement handle */
+    .pile-move-handle {
+      position: absolute;
+      left: -24px;
+      top: -24px;
+      z-index: 8;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      color: var(--theme-on-action);
+      background: transparent;
+      cursor: grab;
+      pointer-events: auto;
+      touch-action: none;
+      opacity: 1;
+    }
+
+    .pile-move-handle > span {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid
+        color-mix(in srgb, var(--theme-on-action) 38%, transparent);
+      border-radius: 11px;
+      background: var(--theme-dark);
+      box-shadow:
+        0 7px 18px var(--theme-shadow-soft),
+        0 1px 0 rgba(255,255,255,.24) inset;
+      font-size: 16px;
+      opacity: 0;
+      transform: scale(.84);
+      transition:
+        opacity .14s ease,
+        transform .14s ease,
+        box-shadow .14s ease;
+    }
+
+    .pile-move-handle:hover > span,
+    .pile-move-handle:focus-visible > span,
+    .pile-move-handle.dragging > span {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .pile-move-handle:focus-visible {
+      outline: none;
+    }
+
+    .pile-move-handle:active,
+    .pile-move-handle.dragging {
+      cursor: grabbing;
+    }
+
+    .pile-move-handle.dragging > span {
+      box-shadow:
+        0 11px 24px var(--theme-shadow-strong),
+        0 0 0 4px
+          color-mix(in srgb, var(--theme-action-soft) 72%, transparent);
+    }
+
+    .pile-zone:has(.pile-move-handle:hover),
+    .pile-zone:has(.pile-move-handle:focus-visible),
+    .pile-zone:has(.pile-move-handle.dragging) {
+      border-color: var(--theme-dark);
+      background:
+        color-mix(in srgb, var(--theme-action-soft) 54%, transparent);
+    }
+
+    /* The field itself communicates wheel zoom on desktop. */
+    @media (hover: hover) and (pointer: fine) {
+      .table {
+        cursor: default;
+      }
+
+      .table.wash-mode {
+        cursor: grab;
+      }
+    }
+
   </style>
 <style data-ui-builder-baked="true">
 /* Layout Lab baked overrides. */
@@ -5148,7 +5234,8 @@
       pendingSpreadKey: "one",
       spreadPickerFromMenu: false,
       readingInitialized: false,
-      animationFrame: null
+      animationFrame: null,
+      wheelZoomAccumulator: 0
     };
 
     state.savedDeckPosition = loadDeckPosition();
@@ -5840,22 +5927,140 @@
       if (!dom.pileLayer) return;
       dom.pileLayer.innerHTML = "";
       state.cards.forEach(card => card.element?.classList.remove("in-pile", "pile-top"));
+
       let number = 1;
       getPileGroups().forEach((cards, pileId) => {
         if (cards.length < 2) return;
+
         const orderedCards = [...cards].sort((a, b) => a.z - b.z);
         orderedCards.forEach(card => card.element?.classList.add("in-pile"));
         orderedCards.at(-1)?.element?.classList.add("pile-top");
+
         const center = pileCenter(pileId);
+        if (!center) return;
+
         const zone = document.createElement("div");
         zone.className = "pile-zone";
+        zone.dataset.pileId = pileId;
         zone.classList.toggle("snap-ready", pileId === highlightPileId);
         zone.style.left = `${center.x}px`;
         zone.style.top = `${center.y}px`;
-        zone.innerHTML = `<span class="pile-zone-label">山札 ${number}・${cards.length}枚</span>`;
+        zone.innerHTML = `
+          <button
+            class="pile-move-handle"
+            type="button"
+            aria-label="山札 ${number} を移動"
+            title="つかんで山札を移動"
+          >
+            <span aria-hidden="true">✥</span>
+          </button>
+          <span class="pile-zone-label">山札 ${number}・${cards.length}枚</span>
+        `;
+
+        const handle = zone.querySelector(".pile-move-handle");
+        handle.addEventListener("pointerdown", event => {
+          startPileHandleDrag(event, pileId);
+        });
+
         dom.pileLayer.appendChild(zone);
         number += 1;
       });
+    }
+
+    function updatePileZonePositions(highlightPileId = null) {
+      if (!dom.pileLayer) return;
+
+      dom.pileLayer.querySelectorAll(".pile-zone[data-pile-id]").forEach(zone => {
+        const pileId = zone.dataset.pileId;
+        const center = pileCenter(pileId);
+
+        if (!center) {
+          zone.remove();
+          return;
+        }
+
+        zone.style.left = `${center.x}px`;
+        zone.style.top = `${center.y}px`;
+        zone.classList.toggle("snap-ready", pileId === highlightPileId);
+      });
+    }
+
+    function startPileHandleDrag(event, pileId) {
+      event.preventDefault();
+      event.stopPropagation();
+      hideCardTooltip();
+
+      const handle = event.currentTarget;
+      const movable = state.cards
+        .filter(card => card.pileId === pileId)
+        .sort((a, b) => a.z - b.z);
+
+      if (movable.length < 2) return;
+
+      const point = screenToField(event.clientX, event.clientY);
+      state.activePileId = pileId;
+      state.snapTargetPileId = null;
+      state.deckDrag = {
+        pointerId: event.pointerId,
+        groupId: pileId,
+        startX: point.x,
+        startY: point.y,
+        original: movable.map(card => ({
+          card,
+          x: card.x,
+          y: card.y
+        }))
+      };
+
+      handle.classList.add("dragging");
+      handle.setPointerCapture(event.pointerId);
+
+      const movePile = moveEvent => {
+        if (!state.deckDrag || state.deckDrag.groupId !== pileId) return;
+
+        const current = screenToField(moveEvent.clientX, moveEvent.clientY);
+        const dx = current.x - state.deckDrag.startX;
+        const dy = current.y - state.deckDrag.startY;
+
+        state.deckDrag.original.forEach(item => {
+          item.card.x = item.x + dx;
+          item.card.y = item.y + dy;
+          clampCardToField(item.card);
+          renderCardTransform(item.card);
+        });
+
+        const probe = state.deckDrag.original[0]?.card;
+        const nearest = probe
+          ? findNearestPile(probe, pileId, 95)
+          : null;
+
+        state.snapTargetPileId = nearest?.pileId || null;
+        updatePileZonePositions(state.snapTargetPileId);
+        updateDeckBadge();
+      };
+
+      const stopPile = () => {
+        handle.removeEventListener("pointermove", movePile);
+        handle.classList.remove("dragging");
+
+        const targetPileId = state.snapTargetPileId;
+
+        if (targetPileId) {
+          mergePiles(pileId, targetPileId);
+          rememberPilePosition(targetPileId);
+        } else {
+          rememberPilePosition(pileId);
+        }
+
+        state.deckDrag = null;
+        state.snapTargetPileId = null;
+        renderPileZones();
+        updateDeckBadge();
+      };
+
+      handle.addEventListener("pointermove", movePile);
+      handle.addEventListener("pointerup", stopPile, { once: true });
+      handle.addEventListener("pointercancel", stopPile, { once: true });
     }
 
     function updatePlacementMarkers() {
@@ -6682,6 +6887,17 @@
       showToast(state.mode === "deckmove"
         ? "カードをつかむと、その山札グループ全体を移動します"
         : "通常のカード移動に戻りました");
+    }
+
+    function onTableWheel(event) {
+      event.preventDefault();
+
+      state.wheelZoomAccumulator += event.deltaY;
+      if (Math.abs(state.wheelZoomAccumulator) < 24) return;
+
+      const direction = state.wheelZoomAccumulator < 0 ? 1 : -1;
+      state.wheelZoomAccumulator = 0;
+      setFieldScale(state.fieldScale + direction * .04);
     }
 
     function onTablePointerDown(event) {
@@ -7806,6 +8022,7 @@
     });
     dom.resetButton.addEventListener("click", resetReading);
 
+    dom.table.addEventListener("wheel", onTableWheel, { passive: false });
     dom.table.addEventListener("pointerdown", onTablePointerDown);
     dom.table.addEventListener("pointermove", onTablePointerMove);
     dom.table.addEventListener("pointerup", onTablePointerUp);
