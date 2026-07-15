@@ -2680,11 +2680,1639 @@
       }
     }
 
+  
+
+    /* v14: lightweight spread recommendation flow */
+    .setup-row {
+      grid-template-columns: minmax(180px, 270px) auto auto;
+    }
+
+    .guide-button {
+      height: 40px;
+      padding-inline: 13px;
+      background: color-mix(in srgb, var(--theme-panel-strong) 82%, var(--theme-action-soft));
+    }
+
+    .guide-button .button-icon {
+      color: var(--custom-card-decoration);
+    }
+
+    .guide-modal {
+      width: min(650px, 100%);
+      max-height: min(760px, 92dvh);
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--theme-line) 70%, white);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 90% 8%, color-mix(in srgb, var(--theme-action-soft) 48%, transparent), transparent 34%),
+        var(--theme-panel);
+      box-shadow: var(--shadow);
+    }
+
+    .guide-header > div {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .guide-kicker {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .guide-body {
+      padding: 22px;
+      overflow-y: auto;
+      max-height: calc(92dvh - 62px);
+    }
+
+    .guide-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .guide-progress-line {
+      flex: 1;
+      height: 5px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--theme-line) 55%, transparent);
+    }
+
+    .guide-progress-line i {
+      display: block;
+      width: 50%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--theme-action-soft), var(--theme-action));
+      transition: width .24s ease;
+    }
+
+    .guide-body h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(20px, 3vw, 26px);
+      line-height: 1.35;
+    }
+
+    #guideLead {
+      margin: 8px 0 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .guide-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .guide-option {
+      min-height: 88px;
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 13px;
+      border: 1px solid var(--theme-line);
+      border-radius: 18px;
+      color: var(--ink);
+      text-align: left;
+      background:
+        linear-gradient(145deg, color-mix(in srgb, var(--theme-panel-strong) 90%, white), color-mix(in srgb, var(--theme-action-soft) 22%, var(--theme-panel)));
+      box-shadow: 0 7px 18px var(--theme-shadow-soft);
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .guide-option:hover,
+    .guide-option:focus-visible {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--theme-action) 48%, var(--theme-line));
+      box-shadow: 0 11px 24px var(--theme-shadow-soft);
+      outline: none;
+    }
+
+    .guide-option:active {
+      transform: scale(.985);
+    }
+
+    .guide-option-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--custom-card-decoration);
+      background: color-mix(in srgb, var(--theme-action-soft) 58%, var(--theme-panel-strong));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
+      font-size: 19px;
+    }
+
+    .guide-option-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .guide-option-copy strong {
+      font-size: 13px;
+    }
+
+    .guide-option-copy small {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .guide-option-arrow {
+      color: var(--muted);
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .guide-result {
+      text-align: center;
+    }
+
+    .guide-result-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      padding: 0 11px;
+      border-radius: 999px;
+      color: var(--theme-on-action);
+      background: var(--theme-action);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .05em;
+    }
+
+    .guide-result-intro {
+      margin: 15px 0 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .guide-result h2 {
+      color: var(--custom-card-decoration);
+    }
+
+    .guide-result-reason {
+      max-width: 500px;
+      margin: 12px auto 18px;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .guide-reading-card {
+      padding: 17px 18px;
+      border: 1px solid var(--theme-line);
+      border-radius: 20px;
+      text-align: left;
+      background:
+        radial-gradient(circle at 94% 12%, color-mix(in srgb, var(--theme-action-soft) 52%, transparent), transparent 34%),
+        color-mix(in srgb, var(--theme-panel-strong) 91%, var(--theme-action-soft));
+      box-shadow: 0 8px 22px var(--theme-shadow-soft);
+    }
+
+    .guide-reading-card h3 {
+      margin: 0 0 11px;
+      font-size: 13px;
+    }
+
+    .guide-reading-card ol {
+      margin: 0;
+      padding-left: 1.4em;
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .guide-reading-card li + li {
+      margin-top: 5px;
+    }
+
+    .guide-result-actions {
+      display: grid;
+      grid-template-columns: auto minmax(190px, 1fr);
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .guide-result-actions .primary {
+      min-height: 48px;
+    }
+
+    @media (max-width: 720px) {
+      .setup-row {
+        grid-template-columns: minmax(0, 1fr) 42px 42px;
+      }
+
+      .guide-button {
+        width: 42px;
+        padding: 0;
+        justify-content: center;
+      }
+
+      .guide-button .button-label {
+        display: none;
+      }
+
+      .guide-body {
+        padding: 17px;
+      }
+
+      .guide-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .guide-modal {
+        border-radius: 22px;
+      }
+
+      .guide-result-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .guide-result-actions .soft-button {
+        width: 100%;
+      }
+    }
+
+  
+
+    /* v15: choose a spread before the reading table exists */
+    body.guide-first {
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255,255,255,.86), transparent 31%),
+        radial-gradient(circle at 82% 18%, var(--theme-action-soft), transparent 30%),
+        linear-gradient(145deg, var(--theme-page-soft), var(--theme-page-soft-2));
+    }
+
+    body.guide-first .app {
+      display: none;
+    }
+
+    body.guide-first #guideBackdrop {
+      display: flex;
+      padding:
+        max(18px, env(safe-area-inset-top))
+        max(18px, env(safe-area-inset-right))
+        max(18px, env(safe-area-inset-bottom))
+        max(18px, env(safe-area-inset-left));
+      background:
+        radial-gradient(circle at 16% 10%, rgba(255,255,255,.82), transparent 30%),
+        radial-gradient(circle at 84% 20%, color-mix(in srgb, var(--theme-action-soft) 68%, transparent), transparent 34%),
+        linear-gradient(145deg, var(--theme-page-soft), var(--theme-page-soft-2));
+      backdrop-filter: none;
+    }
+
+    body.guide-first #closeGuideButton {
+      display: none;
+    }
+
+    body.guide-first .guide-modal {
+      width: min(720px, 100%);
+      max-height: min(820px, calc(100dvh - 36px));
+      animation: guideFirstAppear .34s cubic-bezier(.2,.78,.2,1);
+    }
+
+    body.guide-first .guide-header {
+      justify-content: center;
+      text-align: center;
+    }
+
+    body.guide-first .guide-header > div {
+      align-items: center;
+    }
+
+    body.guide-first .guide-header .modal-title {
+      font-size: 14px;
+    }
+
+    .guide-start-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 0 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--theme-line);
+      text-align: left;
+    }
+
+    .guide-start-mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 17px;
+      color: var(--custom-card-decoration);
+      background:
+        linear-gradient(145deg, var(--theme-action-soft), var(--theme-panel-strong));
+      box-shadow:
+        0 8px 22px var(--theme-shadow-soft),
+        inset 0 1px 0 rgba(255,255,255,.58);
+      font-size: 25px;
+    }
+
+    .guide-start-brand > span:last-child {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .guide-start-brand strong {
+      color: var(--ink);
+      font-size: 20px;
+      letter-spacing: .16em;
+    }
+
+    .guide-start-brand small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @keyframes guideFirstAppear {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 520px) {
+      body.guide-first #guideBackdrop {
+        padding: 10px;
+        align-items: stretch;
+      }
+
+      body.guide-first .guide-modal {
+        max-height: calc(100dvh - 20px);
+        margin: auto 0;
+      }
+
+      body.guide-first .guide-body {
+        padding: 16px;
+      }
+
+      .guide-start-brand {
+        justify-content: flex-start;
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+      }
+
+      .guide-start-mark {
+        width: 43px;
+        height: 43px;
+        border-radius: 15px;
+        font-size: 22px;
+      }
+
+      .guide-start-brand strong {
+        font-size: 17px;
+      }
+    }
+
+  
+
+    /* v16: menu-first information architecture */
+    body.menu-first {
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 16% 10%, rgba(255,255,255,.84), transparent 31%),
+        radial-gradient(circle at 84% 18%, color-mix(in srgb, var(--theme-action-soft) 72%, transparent), transparent 34%),
+        linear-gradient(145deg, var(--theme-page-soft), var(--theme-page-soft-2));
+    }
+
+    body.menu-first .app {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .home-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      display: none;
+      place-items: center;
+      overflow-y: auto;
+      padding:
+        max(18px, env(safe-area-inset-top))
+        max(18px, env(safe-area-inset-right))
+        max(18px, env(safe-area-inset-bottom))
+        max(18px, env(safe-area-inset-left));
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255,255,255,.82), transparent 31%),
+        radial-gradient(circle at 82% 22%, color-mix(in srgb, var(--theme-action-soft) 65%, transparent), transparent 31%),
+        linear-gradient(145deg, var(--theme-page-soft), var(--theme-page-soft-2));
+    }
+
+    body.menu-first .home-screen {
+      display: grid;
+    }
+
+    .home-shell {
+      width: min(760px, 100%);
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid color-mix(in srgb, var(--theme-line) 72%, white);
+      border-radius: 32px;
+      background:
+        linear-gradient(145deg, color-mix(in srgb, var(--theme-panel-strong) 94%, transparent), var(--theme-panel));
+      box-shadow:
+        0 26px 70px var(--theme-shadow),
+        inset 0 1px 0 rgba(255,255,255,.68);
+      backdrop-filter: blur(20px);
+    }
+
+    .home-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 30px;
+    }
+
+    .home-brand-mark {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 20px;
+      color: var(--custom-card-decoration);
+      background:
+        linear-gradient(145deg, var(--theme-action-soft), var(--theme-panel-strong));
+      box-shadow:
+        0 10px 26px var(--theme-shadow-soft),
+        inset 0 1px 0 rgba(255,255,255,.65);
+      font-size: 29px;
+    }
+
+    .home-brand > span:last-child {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .home-brand strong {
+      color: var(--ink);
+      font-size: 24px;
+      letter-spacing: .2em;
+    }
+
+    .home-brand small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .home-intro {
+      margin-bottom: 20px;
+    }
+
+    .home-kicker {
+      color: var(--theme-action);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .18em;
+    }
+
+    .home-intro h2 {
+      margin: 7px 0 5px;
+      color: var(--ink);
+      font-size: clamp(22px, 4vw, 30px);
+    }
+
+    .home-intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .home-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .home-menu-card {
+      min-height: 104px;
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--theme-line);
+      border-radius: 21px;
+      color: var(--ink);
+      background: color-mix(in srgb, var(--theme-panel-strong) 88%, transparent);
+      box-shadow:
+        0 8px 20px var(--theme-shadow-soft),
+        inset 0 1px 0 rgba(255,255,255,.55);
+      cursor: pointer;
+      text-align: left;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .home-menu-card:hover,
+    .home-menu-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--theme-action) 44%, var(--theme-line));
+      box-shadow:
+        0 12px 26px var(--theme-shadow-soft),
+        0 0 0 4px color-mix(in srgb, var(--theme-action-soft) 68%, transparent);
+      outline: none;
+    }
+
+    .home-menu-card-main {
+      grid-column: 1 / -1;
+      min-height: 118px;
+      background:
+        linear-gradient(145deg,
+          color-mix(in srgb, var(--theme-action-soft) 74%, var(--theme-panel-strong)),
+          var(--theme-panel-strong));
+    }
+
+    .home-menu-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: var(--theme-action);
+      background: var(--theme-panel-strong);
+      box-shadow: inset 0 0 0 1px var(--theme-line);
+      font-size: 22px;
+    }
+
+    .home-menu-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .home-menu-copy strong {
+      font-size: 15px;
+    }
+
+    .home-menu-copy small {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .home-menu-arrow {
+      color: var(--theme-action);
+      font-size: 25px;
+    }
+
+    .home-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+      text-align: center;
+    }
+
+    /* Reading header */
+    .spread-select-state {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .header-home-button {
+      flex: 0 0 auto;
+    }
+
+    .setup-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .spread-current-button {
+      min-width: min(330px, 34vw);
+      max-width: 390px;
+      min-height: 44px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 11px 5px 7px;
+      border: 1px solid var(--theme-line);
+      border-radius: 15px;
+      color: var(--ink);
+      background: var(--theme-panel-strong);
+      box-shadow: 0 6px 16px var(--theme-shadow-soft);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .spread-current-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--theme-action);
+      background: var(--theme-action-soft);
+    }
+
+    .spread-current-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .spread-current-copy small {
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .spread-current-copy strong {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 12px;
+    }
+
+    .spread-current-arrow {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .subbar-status {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .subbar .status-pill {
+      margin-left: 0;
+      max-width: min(42vw, 390px);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      border: 1px solid var(--theme-line);
+      background: var(--theme-panel-strong);
+    }
+
+    /* Control hierarchy */
+    .controls {
+      position: relative;
+      gap: 9px;
+      padding-right: 12px;
+    }
+
+    .control-cluster {
+      flex: 0 0 auto;
+    }
+
+    .control-cluster-deck {
+      order: -10;
+      border-color: color-mix(in srgb, var(--theme-action) 28%, var(--theme-line));
+      background: color-mix(in srgb, var(--theme-action-soft) 42%, var(--theme-panel));
+    }
+
+    .control-cluster-settings {
+      margin-right: 0;
+    }
+
+    .gathering-card .card-inner {
+      box-shadow:
+        0 9px 22px color-mix(in srgb, var(--card-shadow) 58%, transparent),
+        0 1px 0 rgba(255,255,255,.5) inset;
+    }
+
+    /* Visual spread picker */
+    .spread-picker-modal {
+      width: min(1040px, 100%);
+      max-height: min(840px, 94dvh);
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--theme-line) 70%, white);
+      border-radius: 26px;
+      background: var(--theme-panel);
+      box-shadow: var(--theme-shadow-large);
+    }
+
+    .spread-picker-header > div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-right: auto;
+    }
+
+    .spread-picker-kicker {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .spread-picker-tools {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--theme-line);
+      background: var(--theme-panel-soft);
+    }
+
+    .spread-gallery {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .spread-gallery-card {
+      position: relative;
+      min-height: 174px;
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr);
+      align-items: center;
+      gap: 13px;
+      padding: 13px;
+      border: 1px solid var(--theme-line);
+      border-radius: 19px;
+      color: var(--ink);
+      background: var(--theme-panel-strong);
+      box-shadow: 0 6px 17px var(--theme-shadow-soft);
+      cursor: pointer;
+      text-align: left;
+      transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+    }
+
+    .spread-gallery-card:hover,
+    .spread-gallery-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--theme-action) 45%, var(--theme-line));
+      outline: none;
+    }
+
+    .spread-gallery-card.selected {
+      border-color: var(--theme-action);
+      box-shadow:
+        0 8px 22px var(--theme-shadow-soft),
+        0 0 0 4px color-mix(in srgb, var(--theme-action-soft) 76%, transparent);
+    }
+
+    .spread-miniature {
+      position: relative;
+      width: 124px;
+      height: 132px;
+      overflow: hidden;
+      border: 1px solid var(--theme-line);
+      border-radius: 15px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,.4), transparent 48%),
+        var(--custom-field);
+    }
+
+    .spread-miniature i {
+      position: absolute;
+      width: 15px;
+      height: 25px;
+      border: 1px solid color-mix(in srgb, var(--custom-card-decoration) 58%, var(--theme-line));
+      border-radius: 3px;
+      background: var(--custom-card-front);
+      box-shadow: 0 2px 5px var(--theme-shadow-soft);
+    }
+
+    .spread-preview-free {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .spread-gallery-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .spread-gallery-copy small {
+      color: var(--theme-action);
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .spread-gallery-copy strong {
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .spread-gallery-copy > span {
+      display: -webkit-box;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.55;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+    }
+
+    .spread-gallery-check {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 23px;
+      height: 23px;
+      display: none;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--theme-on-action);
+      background: var(--theme-action);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .spread-gallery-card.selected .spread-gallery-check {
+      display: grid;
+    }
+
+    .spread-picker-footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--theme-line);
+      background: var(--theme-panel-soft);
+    }
+
+    .spread-picker-selection {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 2px 9px;
+      align-items: baseline;
+    }
+
+    .spread-picker-selection small {
+      color: var(--theme-action);
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .spread-picker-selection strong {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 13px;
+    }
+
+    .spread-picker-selection span {
+      grid-column: 1 / -1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* Category consultation */
+    .guide-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .guide-option {
+      min-height: 84px;
+    }
+
+    /* Disable grabbing semantics while washing. */
+    .table.wash-mode .tarot-card {
+      cursor: crosshair;
+    }
+
+    .table.wash-mode .tarot-card:active {
+      cursor: crosshair;
+    }
+
+    @media (max-width: 980px) {
+      .spread-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .spread-gallery-card {
+        grid-template-columns: 106px minmax(0, 1fr);
+      }
+
+      .spread-miniature {
+        width: 106px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        grid-template-columns: auto minmax(0, 1fr);
+        min-height: auto;
+      }
+
+      .topbar .brand {
+        min-width: 0;
+      }
+
+      .setup-row {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+
+      .spread-current-button {
+        min-width: 0;
+        max-width: none;
+        flex: 1;
+      }
+
+      .subbar-status .hint {
+        display: none;
+      }
+
+      .subbar .status-pill {
+        max-width: 42vw;
+      }
+
+      .spread-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .spread-gallery-card {
+        min-height: 146px;
+        grid-template-columns: 104px minmax(0, 1fr);
+      }
+
+      .spread-miniature {
+        width: 104px;
+        height: 112px;
+      }
+
+      .spread-picker-footer {
+        grid-template-columns: 1fr;
+      }
+
+      .spread-picker-footer .primary {
+        width: 100%;
+      }
+
+      .guide-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .home-screen {
+        padding: 10px;
+      }
+
+      .home-shell {
+        padding: 20px 15px;
+        border-radius: 25px;
+      }
+
+      .home-brand {
+        margin-bottom: 22px;
+      }
+
+      .home-menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .home-menu-card-main {
+        grid-column: auto;
+      }
+
+      .home-menu-card {
+        min-height: 88px;
+      }
+
+      .spread-picker-modal {
+        max-height: calc(100dvh - 16px);
+        border-radius: 21px;
+      }
+
+      .spread-gallery-card {
+        grid-template-columns: 88px minmax(0, 1fr);
+        padding: 10px;
+      }
+
+      .spread-miniature {
+        width: 88px;
+        height: 102px;
+      }
+
+      .guide-button .button-label {
+        display: inline;
+      }
+    }
+
+  
+
+    /* v17: menu cards use the player's card palette */
+    .home-menu-card {
+      --home-card-fg: var(--ink);
+      --home-card-subtle: var(--muted);
+      color: var(--home-card-fg);
+      border-color: color-mix(in srgb, currentColor 15%, transparent);
+    }
+
+    .home-menu-reading {
+      --home-card-fg: var(--custom-card-back-ink);
+      --home-card-subtle: color-mix(in srgb, var(--custom-card-back-ink) 76%, transparent);
+      background:
+        radial-gradient(circle at 16% 15%, rgba(255,255,255,.20), transparent 32%),
+        var(--custom-card-back);
+    }
+
+    .home-menu-library {
+      --home-card-fg: var(--custom-card-text);
+      --home-card-subtle: color-mix(in srgb, var(--custom-card-text) 72%, transparent);
+      background:
+        radial-gradient(circle at 16% 15%, rgba(255,255,255,.42), transparent 34%),
+        var(--custom-card-front);
+    }
+
+    .home-menu-style {
+      --home-card-fg: var(--custom-card-text);
+      --home-card-subtle: color-mix(in srgb, var(--custom-card-text) 72%, transparent);
+      background:
+        radial-gradient(circle at 18% 16%, rgba(255,255,255,.28), transparent 32%),
+        linear-gradient(
+          145deg,
+          color-mix(in srgb, var(--custom-card-decoration) 56%, var(--custom-card-front)),
+          color-mix(in srgb, var(--custom-card-back) 48%, var(--custom-card-front))
+        );
+    }
+
+    .home-menu-editor {
+      --home-card-fg: var(--ink);
+      --home-card-subtle: var(--muted);
+      background:
+        radial-gradient(circle at 16% 15%, rgba(255,255,255,.34), transparent 34%),
+        var(--custom-field);
+    }
+
+    .home-menu-card-main {
+      background:
+        radial-gradient(circle at 16% 15%, rgba(255,255,255,.20), transparent 32%),
+        var(--custom-card-back);
+    }
+
+    .home-menu-icon {
+      color: currentColor;
+      background: color-mix(in srgb, var(--custom-card-front) 28%, transparent);
+      box-shadow:
+        inset 0 0 0 1px color-mix(in srgb, currentColor 17%, transparent),
+        0 4px 12px color-mix(in srgb, var(--theme-shadow-soft) 72%, transparent);
+    }
+
+    .home-menu-icon svg {
+      width: 27px;
+      height: 27px;
+      overflow: visible;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .home-menu-copy strong,
+    .home-menu-arrow {
+      color: var(--home-card-fg);
+    }
+
+    .home-menu-copy small {
+      color: var(--home-card-subtle);
+    }
+
+    .home-menu-card:hover,
+    .home-menu-card:focus-visible {
+      border-color: color-mix(in srgb, currentColor 34%, transparent);
+      box-shadow:
+        0 13px 29px var(--theme-shadow-soft),
+        0 0 0 4px color-mix(in srgb, currentColor 10%, transparent);
+    }
+
+    /* The spread card itself is the confirmation action. */
+    .spread-picker-modal {
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+
+    .spread-gallery-card {
+      cursor: pointer;
+    }
+
+    .spread-gallery-check {
+      display: none !important;
+    }
+
+    .spread-gallery-card.selected {
+      border-color: var(--theme-line);
+      box-shadow: 0 6px 17px var(--theme-shadow-soft);
+    }
+
+    .spread-gallery-card::after {
+      content: "選ぶ";
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--theme-action);
+      background: var(--theme-action-soft);
+      font-size: 9px;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity .14s ease, transform .14s ease;
+    }
+
+    .spread-gallery-card:hover::after,
+    .spread-gallery-card:focus-visible::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (hover: none) {
+      .spread-gallery-card::after {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+  
+
+    /* v18: the pile currently being carried is visually above the target pile */
+    .tarot-card.dragging.in-pile .card-inner {
+      box-shadow:
+        0 15px 30px color-mix(in srgb, var(--card-shadow) 72%, transparent),
+        0 0 0 2px color-mix(in srgb, var(--custom-card-decoration) 26%, transparent),
+        0 1px 0 rgba(255,255,255,.5) inset;
+    }
+
+    .table:has(.pile-zone.snap-ready) .pile-zone.snap-ready {
+      transform: translate(-50%, -50%) scale(1.045);
+    }
+
+  
+
+    /* v19: title-menu icons use the same palette as reading-screen icons */
+    .home-menu-icon {
+      color: var(--theme-dark);
+      background: color-mix(in srgb, var(--theme-action-soft) 76%, white);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.74) inset,
+        0 4px 12px color-mix(in srgb, var(--theme-shadow-soft) 72%, transparent);
+    }
+
+    .home-menu-icon svg {
+      stroke: currentColor;
+    }
+
+  
+
+    /* v20: menu and reading screen share the exact same TAROTTI brand */
+    .home-brand-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .home-brand-row .brand {
+      min-width: max-content;
+    }
+
+    .home-brand-row .brand-mark,
+    .home-brand-row .brand h1,
+    .home-brand-row .brand small {
+      /* Values intentionally inherit from the shared reading-screen rules. */
+    }
+
+    @media (max-width: 520px) {
+      .home-brand-row {
+        margin-bottom: 22px;
+      }
+    }
+
+  
+    /* v21: explicit new/edit state and saved-spread management */
+    .editor-modal {
+      width: min(1120px, 100%);
+      grid-template-columns: minmax(0, 1fr) 340px;
+    }
+
+    .editor-main {
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+
+    .editor-modal-header {
+      flex-wrap: wrap;
+    }
+
+    .editor-title-group {
+      min-width: 190px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-right: auto;
+    }
+
+    .editor-mode-badge {
+      min-width: max-content;
+      padding: 5px 9px;
+      border: 1px solid color-mix(in srgb, var(--theme-action) 24%, var(--theme-line));
+      border-radius: 999px;
+      color: var(--theme-action);
+      background: var(--theme-action-soft);
+      font-size: 9px;
+      font-weight: 850;
+      letter-spacing: .06em;
+    }
+
+    .editor-mode-badge.editing {
+      color: var(--theme-on-action);
+      border-color: transparent;
+      background: var(--theme-action);
+      box-shadow: 0 5px 14px var(--theme-shadow-soft);
+    }
+
+    .editor-work-banner {
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: minmax(170px, auto) minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+      padding: 9px 15px;
+      border-bottom: 1px solid var(--theme-line);
+      background:
+        linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--theme-action-soft) 54%, var(--theme-panel)),
+          var(--theme-panel-soft)
+        );
+    }
+
+    .editor-work-banner > span {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .editor-work-banner small {
+      color: var(--theme-action);
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .editor-work-banner strong {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .editor-work-banner p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .editor-save-actions {
+      display: grid;
+      gap: 8px;
+      margin: 15px 0 18px;
+    }
+
+    .editor-save-actions .primary,
+    .editor-save-actions .soft-button {
+      width: 100%;
+      min-height: 43px;
+      justify-content: center;
+    }
+
+    .saved-spreads-section {
+      padding-top: 15px;
+      border-top: 1px solid var(--theme-line);
+    }
+
+    .saved-spreads-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .saved-spreads-heading h3 {
+      margin: 0 0 2px;
+    }
+
+    .saved-spreads-heading small {
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .saved-spread-count {
+      min-width: max-content;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--theme-action);
+      background: var(--theme-action-soft);
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .saved-spread-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .saved-spread-empty {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 13px;
+      border: 1px dashed var(--theme-line);
+      border-radius: 14px;
+      color: var(--muted);
+      background: var(--theme-panel-soft);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .saved-spread-empty small {
+      font-size: 9px;
+    }
+
+    .saved-spread-item {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 9px;
+      padding: 8px;
+      border: 1px solid var(--theme-line);
+      border-radius: 15px;
+      background: var(--theme-panel-strong);
+      box-shadow: 0 4px 12px var(--theme-shadow-soft);
+    }
+
+    .saved-spread-item.active {
+      border-color: var(--theme-action);
+      box-shadow:
+        0 5px 15px var(--theme-shadow-soft),
+        0 0 0 3px color-mix(in srgb, var(--theme-action-soft) 72%, transparent);
+    }
+
+    .saved-spread-preview {
+      position: relative;
+      grid-row: 1 / span 2;
+      width: 58px;
+      height: 68px;
+      overflow: hidden;
+      border: 1px solid var(--theme-line);
+      border-radius: 10px;
+      background: var(--custom-field);
+    }
+
+    .saved-spread-preview i {
+      position: absolute;
+      width: 8px;
+      height: 14px;
+      border: 1px solid color-mix(in srgb, var(--custom-card-decoration) 55%, var(--theme-line));
+      border-radius: 2px;
+      background: var(--custom-card-front);
+    }
+
+    .saved-spread-preview .spread-preview-free {
+      font-size: 7px;
+    }
+
+    .saved-spread-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .saved-spread-copy strong {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--ink);
+      font-size: 11px;
+    }
+
+    .saved-spread-copy small {
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .saved-spread-actions {
+      display: flex;
+      gap: 5px;
+    }
+
+    .saved-spread-actions button {
+      min-height: 27px;
+      padding: 0 9px;
+      border: 1px solid var(--theme-line);
+      border-radius: 9px;
+      color: var(--ink);
+      background: var(--theme-panel);
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 750;
+    }
+
+    .saved-spread-actions .saved-spread-edit {
+      color: var(--theme-action);
+      background: var(--theme-action-soft);
+    }
+
+    .saved-spread-actions .saved-spread-delete {
+      color: #a75d78;
+    }
+
+    @media (max-width: 820px) {
+      .editor-modal {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(390px, 1fr) auto;
+      }
+
+      .editor-work-banner {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .editor-sidebar {
+        max-height: 42dvh;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .editor-title-group {
+        width: 100%;
+      }
+
+      .editor-modal-header .soft-button {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+
+  
+
+    /* v22: old pile guides are removed during gather; only the final guide fades in */
+    .pile-zone {
+      animation: pileZoneAppear .16s ease-out;
+    }
+
+    @keyframes pileZoneAppear {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.96);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .pile-zone.snap-ready {
+      animation: none;
+    }
+
   </style>
 </head>
-<body>
+<body class="menu-first">
+
+  <section id="homeScreen" class="home-screen" aria-label="TAROTTI メニュー">
+    <div class="home-shell">
+      <header class="home-brand-row">
+        <div class="brand">
+          <div class="brand-mark">☾</div>
+          <div>
+            <h1>TAROTTI</h1>
+            <small>touch the cards, find your answer</small>
+          </div>
+        </div>
+      </header>
+
+      <div class="home-intro">
+        <span class="home-kicker">MAIN MENU</span>
+        <h2>何をしますか？</h2>
+        <p>占いを始める前に、カードやデザインを見ることもできます。</p>
+      </div>
+
+      <div class="home-menu-grid">
+        <button id="homeReadingButton" class="home-menu-card home-menu-card-main home-menu-reading" type="button">
+          <span class="home-menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="5.5" y="2.8" width="13" height="18.4" rx="2.4"></rect>
+              <path d="M14.2 7.1a4.2 4.2 0 1 0 0 7.8 4.8 4.8 0 0 1 0-7.8Z"></path>
+              <path d="m18.3 5.1.45 1.05 1.05.45-1.05.45-.45 1.05-.45-1.05-1.05-.45 1.05-.45.45-1.05Z"></path>
+            </svg>
+          </span>
+          <span class="home-menu-copy">
+            <strong>占う</strong>
+            <small>スプレッドを選んで占い画面へ</small>
+          </span>
+          <span class="home-menu-arrow">›</span>
+        </button>
+
+        <button id="homeLibraryButton" class="home-menu-card home-menu-library" type="button">
+          <span class="home-menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="7.4" y="3.2" width="11.6" height="16.8" rx="2.1"></rect>
+              <path d="M7.4 6H5.8a2 2 0 0 0-2 2v10.2a2 2 0 0 0 2 2h8.3"></path>
+              <path d="M10.2 7.5h6M10.2 11h6M10.2 14.5h4"></path>
+            </svg>
+          </span>
+          <span class="home-menu-copy">
+            <strong>カード一覧</strong>
+            <small>78枚の意味を確認する</small>
+          </span>
+          <span class="home-menu-arrow">›</span>
+        </button>
+
+        <button id="homeStyleButton" class="home-menu-card home-menu-style" type="button">
+          <span class="home-menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3.1a8.9 8.9 0 1 0 0 17.8h1.3a1.8 1.8 0 0 0 0-3.6h-.7a1.7 1.7 0 0 1 0-3.4h2.8A5.5 5.5 0 0 0 20.9 8.4C20.9 5.5 17 3.1 12 3.1Z"></path>
+              <circle cx="7.5" cy="9.2" r=".9"></circle>
+              <circle cx="10.2" cy="6.8" r=".9"></circle>
+              <circle cx="14" cy="6.7" r=".9"></circle>
+              <circle cx="16.8" cy="9.2" r=".9"></circle>
+            </svg>
+          </span>
+          <span class="home-menu-copy">
+            <strong>デザイン</strong>
+            <small>カードとフィールドの色を変える</small>
+          </span>
+          <span class="home-menu-arrow">›</span>
+        </button>
+
+        <button id="homeEditorButton" class="home-menu-card home-menu-editor" type="button">
+          <span class="home-menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3.5" y="4" width="6.2" height="9.5" rx="1.2"></rect>
+              <rect x="12.1" y="4" width="6.2" height="9.5" rx="1.2"></rect>
+              <path d="M6.6 16.2v4.3M4.45 18.35h4.3"></path>
+              <path d="M12.1 17.2h6.2"></path>
+            </svg>
+          </span>
+          <span class="home-menu-copy">
+            <strong>配置図を作る</strong>
+            <small>自分用のスプレッドを保存する</small>
+          </span>
+          <span class="home-menu-arrow">›</span>
+        </button>
+      </div>
+
+      <p class="home-note">占い画面へ進んだ後も、すべての機能をそのまま開けます。</p>
+    </div>
+  </section>
   <main class="app">
     <header class="topbar">
+      <button id="homeButton" class="icon-button header-home-button" type="button" aria-label="メニューへ戻る">⌂</button>
+
       <div class="brand">
         <div class="brand-mark">☾</div>
         <div>
@@ -2693,19 +4321,31 @@
         </div>
       </div>
 
+      <select id="spreadSelect" class="spread-select-state" aria-hidden="true" tabindex="-1">
+        <option value="free">フリー配置</option>
+        <option value="one">ワンオラクル</option>
+        <option value="three">スリーカード</option>
+        <option value="situation">スリーカード（状況・行動・結果）</option>
+        <option value="celtic">ケルト十字</option>
+        <option value="horoscope">ホロスコープ</option>
+        <option value="hexagram">ヘキサグラム</option>
+        <option value="pyramid">ピラミッド</option>
+        <option value="greek">ギリシャ十字</option>
+      </select>
+
       <div class="setup-row">
-        <select id="spreadSelect" class="soft-select" aria-label="スプレッド">
-          <option value="one">ワンオラクル</option>
-          <option value="three">スリーカード</option>
-          <option value="situation">スリーカード（状況・行動・結果）</option>
-          <option value="celtic">ケルト十字</option>
-          <option value="horoscope">ホロスコープ</option>
-          <option value="hexagram">ヘキサグラム</option>
-          <option value="pyramid">ピラミッド</option>
-          <option value="greek">ギリシャ十字</option>
-          <option value="free">フリー配置</option>
-        </select>
-        <button id="startButton" class="primary">占いを始める</button>
+        <button id="spreadPickerButton" class="spread-current-button" type="button">
+          <span class="spread-current-icon">▤</span>
+          <span class="spread-current-copy">
+            <small>使用中のスプレッド</small>
+            <strong id="spreadCurrentName">ワンオラクル</strong>
+          </span>
+          <span class="spread-current-arrow">⌄</span>
+        </button>
+
+        <button id="guideButton" class="soft-button guide-button" type="button">
+          <span class="button-icon">✦</span><span class="button-label">悩みから選ぶ</span>
+        </button>
       </div>
     </header>
 
@@ -2714,7 +4354,10 @@
         <span id="spreadTitle" class="spread-title">ワンオラクル</span>
         <span id="questionPreview" class="question-preview">カードに触れて、ゆっくり混ぜてください。</span>
       </div>
-      <span class="hint">ダブルタップ／ダブルクリックでカードをめくる</span>
+      <div class="subbar-status">
+        <span class="hint">ダブルタップ／ダブルクリックでカードをめくる</span>
+        <span id="statusPill" class="status-pill">山札モード</span>
+      </div>
     </section>
 
     <section class="table-wrap">
@@ -2735,20 +4378,7 @@
     </section>
 
     <nav class="controls" aria-label="カード操作">
-      <div class="control-cluster">
-        <span class="cluster-label">シャッフル</span>
-        <button id="scatterButton" class="soft-button">
-          <span class="button-icon">✦</span><span class="button-label">散らす</span>
-        </button>
-        <button id="washButton" class="soft-button">
-          <span class="button-icon">↻</span><span class="button-label">円で混ぜる</span>
-        </button>
-        <button id="layerButton" class="soft-button">
-          <span class="button-icon">≋</span><span class="button-label">レイヤー混ぜ</span>
-        </button>
-      </div>
-
-      <div class="control-cluster">
+      <div class="control-cluster control-cluster-deck">
         <span class="cluster-label">山札</span>
         <button id="gatherButton" class="soft-button">
           <span class="button-icon">▣</span><span class="button-label">ひとまとめ</span>
@@ -2765,6 +4395,16 @@
       </div>
 
       <div class="control-cluster">
+        <span class="cluster-label">シャッフル</span>
+        <button id="scatterButton" class="soft-button">
+          <span class="button-icon">✦</span><span class="button-label">散らす</span>
+        </button>
+        <button id="washButton" class="soft-button">
+          <span class="button-icon">↻</span><span class="button-label">円で混ぜる</span>
+        </button>
+      </div>
+
+      <div class="control-cluster">
         <span class="cluster-label">表示</span>
         <div class="zoom-group" aria-label="フィールド拡大縮小">
           <button id="zoomOutButton" class="icon-button" aria-label="縮小">−</button>
@@ -2776,7 +4416,7 @@
         </button>
       </div>
 
-      <div class="control-cluster">
+      <div class="control-cluster control-cluster-settings">
         <span class="cluster-label">設定</span>
         <button id="styleButton" class="soft-button">
           <span class="button-icon">✿</span><span class="button-label">デザイン</span>
@@ -2788,9 +4428,73 @@
           <span class="button-icon">↺</span><span class="button-label">リセット</span>
         </button>
       </div>
-      <span id="statusPill" class="status-pill">山札モード</span>
     </nav>
   </main>
+
+
+  <div id="spreadPickerBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="スプレッドを選ぶ">
+    <section class="spread-picker-modal">
+      <header class="modal-header spread-picker-header">
+        <div>
+          <strong class="modal-title">スプレッドを選ぶ</strong>
+          <span class="spread-picker-kicker">配置図を見ながら、使いたい占い方を選べます</span>
+        </div>
+        <button id="closeSpreadPickerButton" class="icon-button" aria-label="閉じる">×</button>
+      </header>
+
+      <div class="spread-picker-tools">
+        <button id="pickerGuideButton" class="soft-button" type="button">
+          <span class="button-icon">✦</span>
+          <span>悩みのカテゴリから相談する</span>
+        </button>
+      </div>
+
+      <div id="spreadGallery" class="spread-gallery"></div>
+    </section>
+  </div>
+
+  <div id="guideBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="スプレッド相談">
+    <section class="guide-modal">
+      <header class="modal-header guide-header">
+        <div>
+          <strong class="modal-title">スプレッド相談</strong>
+          <span class="guide-kicker">悩みのカテゴリから、占いたい内容を絞ります</span>
+        </div>
+        <button id="closeGuideButton" class="icon-button" aria-label="閉じる">×</button>
+      </header>
+
+      <div class="guide-body">
+        <div id="guideChooser">
+          <div class="guide-progress">
+            <span id="guideStepText">STEP 1</span>
+            <span class="guide-progress-line"><i id="guideProgressFill"></i></span>
+          </div>
+          <h2 id="guideQuestion">どのカテゴリの悩みですか？</h2>
+          <p id="guideLead">いちばん近いカテゴリから選んでください。</p>
+          <div id="guideOptions" class="guide-options"></div>
+        </div>
+
+        <div id="guideResult" class="guide-result" hidden>
+          <span class="guide-result-badge">おすすめ</span>
+          <p class="guide-result-intro">その悩みには</p>
+          <h2 id="guideResultTitle"></h2>
+          <p id="guideResultReason" class="guide-result-reason"></p>
+
+          <section class="guide-reading-card">
+            <h3>こうやって占ってみましょう</h3>
+            <ol id="guideMethodList"></ol>
+          </section>
+
+          <div class="guide-result-actions">
+            <button id="guideRetryButton" class="soft-button" type="button">
+              <span class="button-icon">↺</span><span>選び直す</span>
+            </button>
+            <button id="guideApplyButton" class="primary" type="button">このスプレッドで始める</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <div id="libraryBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="カード一覧">
     <section class="library-modal">
@@ -2879,15 +4583,30 @@
 
   <div id="editorBackdrop" class="modal-backdrop" role="dialog" aria-modal="true"
        aria-label="スプレッド配置図エディター">
-    <section class="modal">
+    <section class="modal editor-modal">
       <div class="editor-main">
-        <header class="modal-header">
-          <strong class="modal-title">スプレッド配置図エディター</strong>
-          <button id="addSlotButton" class="soft-button">
-            <span class="button-icon">＋</span><span>カード枠</span>
+        <header class="modal-header editor-modal-header">
+          <div class="editor-title-group">
+            <strong class="modal-title">スプレッド配置図エディター</strong>
+            <span id="editorModeBadge" class="editor-mode-badge">新規作成</span>
+          </div>
+          <button id="newSpreadButton" class="soft-button" type="button">
+            <span class="button-icon">＋</span><span>新規作成</span>
+          </button>
+          <button id="addSlotButton" class="soft-button" type="button">
+            <span class="button-icon">▭</span><span>カード枠を追加</span>
           </button>
           <button id="closeEditorButton" class="icon-button" aria-label="閉じる">×</button>
         </header>
+
+        <div class="editor-work-banner">
+          <span>
+            <small>現在の作業</small>
+            <strong id="editorWorkingName">新しいスプレッド</strong>
+          </span>
+          <p id="editorWorkingDescription">新しいテンプレートを作成しています。</p>
+        </div>
+
         <div id="editorCanvas" class="editor-canvas"></div>
       </div>
 
@@ -2915,15 +4634,30 @@
               <input id="slotRotationNumber" class="field" type="number" min="-180" max="180" value="0" />
             </div>
           </div>
-          <button id="deleteSlotButton" class="soft-button danger">
+          <button id="deleteSlotButton" class="soft-button danger" type="button">
             <span class="button-icon">×</span><span>選択枠を削除</span>
           </button>
         </div>
 
-        <div style="height:14px"></div>
-        <button id="saveSpreadButton" class="primary" style="width:100%">
-          テンプレートを保存
-        </button>
+        <div class="editor-save-actions">
+          <button id="saveSpreadButton" class="primary" type="button">
+            新規テンプレートを保存
+          </button>
+          <button id="deleteCurrentSpreadButton" class="soft-button danger" type="button" hidden>
+            <span class="button-icon">⌫</span><span>このテンプレートを削除</span>
+          </button>
+        </div>
+
+        <section class="saved-spreads-section">
+          <div class="saved-spreads-heading">
+            <div>
+              <h3>保存済みテンプレート</h3>
+              <small>編集または削除できます</small>
+            </div>
+            <span id="savedSpreadCount" class="saved-spread-count">0件</span>
+          </div>
+          <div id="savedSpreadList" class="saved-spread-list"></div>
+        </section>
       </aside>
     </section>
   </div>
@@ -3134,13 +4868,38 @@
       pileLayer: document.getElementById("pileLayer"),
       orderLayer: document.getElementById("orderLayer"),
       deckBadge: document.getElementById("deckBadge"),
+      homeScreen: document.getElementById("homeScreen"),
+      homeReadingButton: document.getElementById("homeReadingButton"),
+      homeLibraryButton: document.getElementById("homeLibraryButton"),
+      homeStyleButton: document.getElementById("homeStyleButton"),
+      homeEditorButton: document.getElementById("homeEditorButton"),
+      homeButton: document.getElementById("homeButton"),
       spreadSelect: document.getElementById("spreadSelect"),
+      spreadPickerButton: document.getElementById("spreadPickerButton"),
+      spreadCurrentName: document.getElementById("spreadCurrentName"),
+      spreadPickerBackdrop: document.getElementById("spreadPickerBackdrop"),
+      closeSpreadPickerButton: document.getElementById("closeSpreadPickerButton"),
+      pickerGuideButton: document.getElementById("pickerGuideButton"),
+      spreadGallery: document.getElementById("spreadGallery"),
+      guideButton: document.getElementById("guideButton"),
+      guideBackdrop: document.getElementById("guideBackdrop"),
+      closeGuideButton: document.getElementById("closeGuideButton"),
+      guideChooser: document.getElementById("guideChooser"),
+      guideStepText: document.getElementById("guideStepText"),
+      guideProgressFill: document.getElementById("guideProgressFill"),
+      guideQuestion: document.getElementById("guideQuestion"),
+      guideLead: document.getElementById("guideLead"),
+      guideOptions: document.getElementById("guideOptions"),
+      guideResult: document.getElementById("guideResult"),
+      guideResultTitle: document.getElementById("guideResultTitle"),
+      guideResultReason: document.getElementById("guideResultReason"),
+      guideMethodList: document.getElementById("guideMethodList"),
+      guideRetryButton: document.getElementById("guideRetryButton"),
+      guideApplyButton: document.getElementById("guideApplyButton"),
       spreadTitle: document.getElementById("spreadTitle"),
       questionPreview: document.getElementById("questionPreview"),
-      startButton: document.getElementById("startButton"),
       scatterButton: document.getElementById("scatterButton"),
       washButton: document.getElementById("washButton"),
-      layerButton: document.getElementById("layerButton"),
       gatherButton: document.getElementById("gatherButton"),
       fanButton: document.getElementById("fanButton"),
       cutButton: document.getElementById("cutButton"),
@@ -3177,6 +4936,10 @@
       cardTooltip: document.getElementById("cardTooltip"),
       editorBackdrop: document.getElementById("editorBackdrop"),
       editorCanvas: document.getElementById("editorCanvas"),
+      editorModeBadge: document.getElementById("editorModeBadge"),
+      editorWorkingName: document.getElementById("editorWorkingName"),
+      editorWorkingDescription: document.getElementById("editorWorkingDescription"),
+      newSpreadButton: document.getElementById("newSpreadButton"),
       addSlotButton: document.getElementById("addSlotButton"),
       closeEditorButton: document.getElementById("closeEditorButton"),
       customName: document.getElementById("customName"),
@@ -3185,7 +4948,10 @@
       slotRotationInput: document.getElementById("slotRotationInput"),
       slotRotationNumber: document.getElementById("slotRotationNumber"),
       deleteSlotButton: document.getElementById("deleteSlotButton"),
-      saveSpreadButton: document.getElementById("saveSpreadButton")
+      saveSpreadButton: document.getElementById("saveSpreadButton"),
+      deleteCurrentSpreadButton: document.getElementById("deleteCurrentSpreadButton"),
+      savedSpreadCount: document.getElementById("savedSpreadCount"),
+      savedSpreadList: document.getElementById("savedSpreadList")
     };
 
     const state = {
@@ -3204,19 +4970,354 @@
       washPrevY: 0,
       selectedEditorSlot: null,
       editorSlots: [],
+      editorMode: "new",
+      editorSpreadId: null,
+      editorSourceKey: null,
       fieldScale: .8,
       deckDrag: null,
       splitPiles: null,
       pileCounter: 0,
       activePileId: null,
+      savedDeckPosition: null,
       dragOriginPileId: null,
       snapTargetPileId: null,
       cutIndex: 38,
       cutLayout: null,
       cardStyle: null,
       lastTouchTap: null,
+      guideRecommendation: null,
+      guideCategory: null,
+      pendingGuideMessage: null,
+      pendingSpreadKey: "one",
+      spreadPickerFromMenu: false,
+      readingInitialized: false,
       animationFrame: null
     };
+
+    state.savedDeckPosition = loadDeckPosition();
+
+    const SPREAD_GUIDE = {
+      one: {
+        title: "ワンオラクル",
+        reason: "迷いを広げず、いま必要な一言だけを受け取りたいときに向いています。",
+        short: "一枚を選び、今必要な助言として受け取ります。",
+        method: [
+          "聞きたいことを頭の中で一つだけ思い浮かべます。",
+          "カードを混ぜ、気になる一枚を選びます。",
+          "正解を決めるのではなく、今の自分への助言として読みます。"
+        ]
+      },
+      three: {
+        title: "スリーカード（過去・現在・未来）",
+        reason: "出来事のつながりや、これからの流れをシンプルに確認できます。",
+        short: "過去・現在・未来の順に三枚を読みます。",
+        method: [
+          "過去に何が影響しているかを一枚目で見ます。",
+          "現在の状態を二枚目で確認します。",
+          "今の流れが続いた先を三枚目で読みます。"
+        ]
+      },
+      situation: {
+        title: "スリーカード（状況・行動・結果）",
+        reason: "何が起きているかだけでなく、次にどう動くかまで整理できます。",
+        short: "状況・行動・結果の順に三枚を読みます。",
+        method: [
+          "一枚目で、今の状況をそのまま確認します。",
+          "二枚目を、取るとよい行動や姿勢として読みます。",
+          "三枚目で、その行動を選んだ先の結果を見ます。"
+        ]
+      },
+      horoscope: {
+        title: "ホロスコープ",
+        reason: "一つの問題よりも、生活全体や一年の各分野を広く見たいときに適しています。",
+        short: "十二の分野と中央の全体テーマを順に見ます。",
+        method: [
+          "中央のカードを、今回の全体テーマとして最初に確認します。",
+          "第1室から第12室まで、気になる生活分野を順に読みます。",
+          "すべてを細かく断定せず、強く響く分野を重点的に見ます。"
+        ]
+      },
+      greek: {
+        title: "ギリシャ十字",
+        reason: "複雑すぎない五つの視点で、問題の中心と周囲を整理できます。",
+        short: "中心・可能性・基盤・過去・未来の五点を見ます。",
+        method: [
+          "中央のカードで問題の核心を確認します。",
+          "上下のカードで可能性と基盤を見ます。",
+          "左右のカードで過去の影響と未来の流れをつなげます。"
+        ]
+      },
+      hexagram: {
+        title: "ヘキサグラム",
+        reason: "複数の要素が絡む悩みを、周囲の六要素と中心の核心に分けて見られます。",
+        short: "周囲の六枚と中央の核心を結びつけて読みます。",
+        method: [
+          "中央のカードを、悩みの核心として先に確認します。",
+          "周囲の六枚を、過去・未来・環境・行動などの要素として読みます。",
+          "最後に、周囲の要素が核心へどう影響しているかをまとめます。"
+        ]
+      },
+      pyramid: {
+        title: "ピラミッド",
+        reason: "悩みを土台から順番に積み上げ、最終的な答えへ進みたいときに向いています。",
+        short: "下段から上段へ、段階を追って読み進めます。",
+        method: [
+          "下段の三枚で、現在の土台や原因を確認します。",
+          "中段の二枚で、途中の変化や選択肢を読みます。",
+          "頂点の一枚を、全体を踏まえた結論として受け取ります。"
+        ]
+      },
+      celtic: {
+        title: "ケルト十字",
+        reason: "原因・意識・周囲・願望・未来まで、悩みを徹底的に掘り下げられます。",
+        short: "中心の問題から周囲と未来へ、十枚を順に読みます。",
+        method: [
+          "中央の二枚で、現在の問題と障害を確認します。",
+          "十字部分で、過去・意識・潜在意識・近い未来を読みます。",
+          "右側の四枚で、自分・周囲・願望と恐れ・最終結果をまとめます。"
+        ]
+      }
+    };
+
+    const GUIDE_CATEGORY_OPTIONS = [
+      { key: "love", icon: "♡", title: "恋愛・相手とのこと", note: "気持ち、関係、これから" },
+      { key: "work", icon: "✦", title: "仕事・学業・創作", note: "進め方、成果、方向性" },
+      { key: "relations", icon: "◇", title: "人間関係", note: "家族、友人、周囲との関係" },
+      { key: "self", icon: "☾", title: "自分の気持ち・心", note: "本音、迷い、今必要なこと" },
+      { key: "choice", icon: "↝", title: "選択・これから", note: "決断、未来、行動の方向" },
+      { key: "life", icon: "◎", title: "生活全体・一年", note: "複数の分野を広く見る" }
+    ];
+
+    const GUIDE_CATEGORY_LABELS = {
+      love: "恋愛・相手とのこと",
+      work: "仕事・学業・創作",
+      relations: "人間関係",
+      self: "自分の気持ち・心",
+      choice: "選択・これから",
+      life: "生活全体・一年"
+    };
+
+    const GUIDE_CATEGORY_TARGETS = {
+      love: { message: "one", flow: "three", action: "situation", organize: "greek", deep: "celtic" },
+      work: { message: "one", flow: "three", action: "situation", organize: "pyramid", deep: "hexagram" },
+      relations: { message: "one", flow: "three", action: "situation", organize: "greek", deep: "celtic" },
+      self: { message: "one", flow: "three", action: "situation", organize: "pyramid", deep: "greek" },
+      choice: { message: "one", flow: "three", action: "situation", organize: "hexagram", deep: "celtic" },
+      life: { message: "one", flow: "three", action: "situation", organize: "horoscope", deep: "celtic" }
+    };
+
+    const GUIDE_PURPOSE_OPTIONS = [
+      { key: "message", icon: "✦", title: "今必要なメッセージ", note: "まず一つだけ答えがほしい" },
+      { key: "flow", icon: "↝", title: "これまでとこれから", note: "時間の流れを確認したい" },
+      { key: "action", icon: "◇", title: "どう動けばいいか", note: "状況と次の行動を知りたい" },
+      { key: "organize", icon: "＋", title: "悩みを整理したい", note: "いくつかの視点に分けて見たい" },
+      { key: "deep", icon: "✥", title: "詳しく掘り下げたい", note: "原因や周囲、未来まで確認したい" }
+    ];
+
+    function renderGuideOptions(options) {
+      dom.guideOptions.innerHTML = "";
+      options.forEach(option => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "guide-option";
+        button.innerHTML = `
+          <span class="guide-option-icon">${escapeHtml(option.icon)}</span>
+          <span class="guide-option-copy">
+            <strong>${escapeHtml(option.title)}</strong>
+            <small>${escapeHtml(option.note)}</small>
+          </span>
+          <span class="guide-option-arrow">›</span>
+        `;
+        button.addEventListener("click", () => selectGuideOption(option.key));
+        dom.guideOptions.appendChild(button);
+      });
+    }
+
+    function openSpreadGuide() {
+      dom.spreadPickerBackdrop.classList.remove("open");
+      dom.guideBackdrop.classList.add("open");
+      resetSpreadGuide();
+    }
+
+    function closeSpreadGuide() {
+      dom.guideBackdrop.classList.remove("open");
+    }
+
+    function revealReadingScreen() {
+      document.body.classList.remove("menu-first", "guide-first");
+      dom.guideBackdrop.classList.remove("open");
+      dom.spreadPickerBackdrop.classList.remove("open");
+      requestAnimationFrame(() => {
+        handleResize();
+      });
+    }
+
+    function resetSpreadGuide() {
+      state.guideRecommendation = null;
+      state.guideCategory = null;
+      dom.guideChooser.hidden = false;
+      dom.guideResult.hidden = true;
+      dom.guideStepText.textContent = "カテゴリ";
+      dom.guideProgressFill.style.width = "50%";
+      dom.guideQuestion.textContent = "どのカテゴリの悩みですか？";
+      dom.guideLead.textContent = "いちばん近いカテゴリから選んでください。";
+      renderGuideOptions(GUIDE_CATEGORY_OPTIONS);
+    }
+
+    function selectGuideOption(key) {
+      if (GUIDE_CATEGORY_TARGETS[key]) {
+        state.guideCategory = key;
+        dom.guideStepText.textContent = "知りたいこと";
+        dom.guideProgressFill.style.width = "100%";
+        dom.guideQuestion.textContent = `${GUIDE_CATEGORY_LABELS[key]}について、何を知りたいですか？`;
+        dom.guideLead.textContent = "答えの詳しさや、見たい方向に近いものを選んでください。";
+        renderGuideOptions(GUIDE_PURPOSE_OPTIONS);
+        return;
+      }
+
+      if (state.guideCategory && GUIDE_CATEGORY_TARGETS[state.guideCategory]?.[key]) {
+        showGuideResult(GUIDE_CATEGORY_TARGETS[state.guideCategory][key]);
+      }
+    }
+
+    function showGuideResult(key) {
+      const guide = SPREAD_GUIDE[key];
+      if (!guide) return;
+      state.guideRecommendation = key;
+      dom.guideChooser.hidden = true;
+      dom.guideResult.hidden = false;
+      dom.guideResultTitle.textContent = guide.title;
+      const categoryName = GUIDE_CATEGORY_LABELS[state.guideCategory];
+      dom.guideResultReason.textContent = categoryName
+        ? `${categoryName}について、${guide.reason}`
+        : guide.reason;
+      dom.guideMethodList.innerHTML = guide.method
+        .map(item => `<li>${escapeHtml(item)}</li>`)
+        .join("");
+    }
+
+    function applyGuideRecommendation() {
+      const key = state.guideRecommendation;
+      const guide = SPREAD_GUIDE[key];
+      if (!key || !guide) return;
+
+      dom.spreadSelect.value = key;
+      state.pendingSpreadKey = key;
+      state.pendingGuideMessage = guide.short;
+      revealReadingScreen();
+      startReading();
+      showToast(`${guide.title}を選びました`);
+    }
+
+
+    const SPREAD_PICKER_FALLBACK = {
+      free: "カード枠を使わず、自由にカードを置きます。"
+    };
+
+    function getSpreadDescription(key, spread) {
+      if (SPREAD_GUIDE[key]?.reason) return SPREAD_GUIDE[key].reason;
+      if (SPREAD_PICKER_FALLBACK[key]) return SPREAD_PICKER_FALLBACK[key];
+      return `${spread.slots.length}枚のカードを使う自作スプレッドです。`;
+    }
+
+    function spreadPreviewMarkup(spread) {
+      if (!spread.slots.length) {
+        return '<span class="spread-preview-free">自由配置</span>';
+      }
+      return spread.slots.map((slot, index) => `
+        <i
+          style="left:${slot.x * 100}%;top:${slot.y * 100}%;transform:translate(-50%,-50%) rotate(${slot.rotation || 0}deg)"
+          title="${index + 1}"
+        ></i>
+      `).join("");
+    }
+
+    function getSpreadPickerEntries() {
+      const builtinOrder = [
+        "free",
+        "one",
+        "three",
+        "situation",
+        "greek",
+        "pyramid",
+        "hexagram",
+        "celtic",
+        "horoscope"
+      ];
+
+      const builtins = builtinOrder
+        .filter(key => BUILTIN_SPREADS[key])
+        .map(key => ({
+          key,
+          spread: BUILTIN_SPREADS[key],
+          custom: false
+        }));
+
+      const customs = loadCustomSpreads().map(spread => ({
+        key: spread.id,
+        spread,
+        custom: true
+      }));
+
+      return builtins.concat(customs);
+    }
+
+    function renderSpreadGallery() {
+      dom.spreadGallery.innerHTML = "";
+      const selectedKey = state.pendingSpreadKey || state.spreadKey || "one";
+
+      getSpreadPickerEntries().forEach(({ key, spread, custom }) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "spread-gallery-card";
+        button.classList.toggle("selected", key === selectedKey);
+        button.innerHTML = `
+          <span class="spread-miniature">${spreadPreviewMarkup(spread)}</span>
+          <span class="spread-gallery-copy">
+            <small>${custom ? "自作スプレッド" : `${spread.slots.length || "自由"}枚`}</small>
+            <strong>${escapeHtml(spread.name)}</strong>
+            <span>${escapeHtml(getSpreadDescription(key, spread))}</span>
+          </span>
+          <span class="spread-gallery-check">✓</span>
+        `;
+        button.addEventListener("click", () => selectSpreadInPicker(key));
+        dom.spreadGallery.appendChild(button);
+      });
+    }
+
+    function selectSpreadInPicker(key) {
+      state.pendingSpreadKey = key;
+      dom.spreadSelect.value = key;
+      closeSpreadPicker();
+      revealReadingScreen();
+      startReading();
+      showToast(`${getSpreadByKey(key).name}で占いを始めます`);
+    }
+
+    function openSpreadPicker(fromMenu = false) {
+      state.spreadPickerFromMenu = fromMenu;
+      state.pendingSpreadKey = state.readingInitialized
+        ? state.spreadKey
+        : (state.pendingSpreadKey || "free");
+      renderSpreadGallery();
+      dom.spreadPickerBackdrop.classList.add("open");
+    }
+
+    function closeSpreadPicker() {
+      dom.spreadPickerBackdrop.classList.remove("open");
+    }
+
+    function openHomeMenu() {
+      hideCardTooltip();
+      [
+        dom.guideBackdrop,
+        dom.spreadPickerBackdrop,
+        dom.libraryBackdrop,
+        dom.styleBackdrop,
+        dom.editorBackdrop
+      ].forEach(backdrop => backdrop?.classList.remove("open"));
+      document.body.classList.add("menu-first");
+    }
 
     function cryptoRandom() {
       const value = new Uint32Array(1);
@@ -3335,6 +5436,83 @@
       updateDeckBadge();
     }
 
+    const DECK_POSITION_STORAGE_KEY = "tarotti-deck-position";
+
+    function loadDeckPosition() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(DECK_POSITION_STORAGE_KEY) || "null");
+        if (
+          saved &&
+          Number.isFinite(saved.xRatio) &&
+          Number.isFinite(saved.yRatio)
+        ) {
+          return {
+            xRatio: Math.max(0, Math.min(1, saved.xRatio)),
+            yRatio: Math.max(0, Math.min(1, saved.yRatio))
+          };
+        }
+      } catch {
+        // Ignore invalid or unavailable saved data.
+      }
+      return null;
+    }
+
+    function saveDeckPosition(point) {
+      const rect = tableRect();
+      if (!point || rect.width <= 0 || rect.height <= 0) return;
+
+      const normalized = {
+        xRatio: Math.max(0, Math.min(1, point.x / rect.width)),
+        yRatio: Math.max(0, Math.min(1, point.y / rect.height))
+      };
+
+      state.savedDeckPosition = normalized;
+      try {
+        localStorage.setItem(DECK_POSITION_STORAGE_KEY, JSON.stringify(normalized));
+      } catch {
+        // The reading remains usable even when browser storage is unavailable.
+      }
+    }
+
+    function savedDeckPoint() {
+      const rect = tableRect();
+      const saved = state.savedDeckPosition;
+      if (!saved || rect.width <= 0 || rect.height <= 0) return null;
+
+      const bounds = visibleFieldBounds();
+      return {
+        x: Math.max(bounds.left, Math.min(bounds.right, saved.xRatio * rect.width)),
+        y: Math.max(bounds.top, Math.min(bounds.bottom, saved.yRatio * rect.height))
+      };
+    }
+
+    function rememberPilePosition(pileId) {
+      const center = pileCenter(pileId);
+      if (center) saveDeckPosition(center);
+    }
+
+    function currentGatherPoint() {
+      const activeCenter = state.activePileId
+        ? pileCenter(state.activePileId)
+        : null;
+      if (activeCenter) return activeCenter;
+
+      const groups = [...getPileGroups().entries()]
+        .filter(([, cards]) => cards.length >= 2)
+        .sort(([, cardsA], [, cardsB]) => {
+          const topA = Math.max(...cardsA.map(card => card.z));
+          const topB = Math.max(...cardsB.map(card => card.z));
+          return topB - topA;
+        });
+
+      if (groups.length) {
+        const center = pileCenter(groups[0][0]);
+        if (center) return center;
+      }
+
+      return savedDeckPoint() || getDefaultStackPoint();
+    }
+
     function createPileId() {
       state.pileCounter += 1;
       return `pile-${Date.now()}-${state.pileCounter}`;
@@ -3421,18 +5599,53 @@
       setCardPosition(card, center.x, center.y, 0);
       compactPile(pileId, center, true);
       state.activePileId = pileId;
+      saveDeckPosition(center);
       return true;
     }
 
     function mergePiles(sourcePileId, targetPileId) {
       if (!sourcePileId || !targetPileId || sourcePileId === targetPileId) return;
+
       const targetCenter = pileCenter(targetPileId);
-      state.cards.forEach(card => {
-        if (card.pileId === sourcePileId) card.pileId = targetPileId;
+      const targetCards = state.cards
+        .filter(card => card.pileId === targetPileId)
+        .sort((a, b) => a.z - b.z);
+      const sourceCards = state.cards
+        .filter(card => card.pileId === sourcePileId)
+        .sort((a, b) => a.z - b.z);
+
+      if (!targetCenter || !targetCards.length || !sourceCards.length) return;
+
+      // The pile already on the table stays below. The pile being held
+      // (sourcePileId) is appended above it without changing either pile's order.
+      const baseZ = topZ() + 1;
+      const combined = targetCards.concat(sourceCards);
+
+      combined.forEach((card, index) => {
+        card.pileId = targetPileId;
+        card.assignedSlot = null;
+        card.z = baseZ + index;
+        card.element.style.transition = "transform .28s cubic-bezier(.2,.8,.2,1)";
+        setCardPosition(
+          card,
+          targetCenter.x + ((index % 4) - 1.5) * .32,
+          targetCenter.y + ((index % 5) - 2) * .25,
+          randomBetween(-.45, .45)
+        );
       });
-      compactPile(targetPileId, targetCenter, true);
+
+      setTimeout(() => {
+        combined.forEach(card => {
+          card.element.style.transition = "";
+        });
+      }, 320);
+
       state.activePileId = targetPileId;
-      showToast("山札グループをひとつに重ねました");
+      normalizeZ();
+      renderPileZones();
+      updateDeckBadge();
+      saveDeckPosition(targetCenter);
+      showToast("持っている山札を上に重ねました");
     }
 
     function renderPileZones(highlightPileId = null) {
@@ -3474,12 +5687,16 @@
       });
     }
 
-    function getStackPoint() {
+    function getDefaultStackPoint() {
       const rect = tableRect();
       return {
         x: Math.min(rect.width - 54, Math.max(48, rect.width * .14)),
         y: Math.min(rect.height - 78, Math.max(80, rect.height * .72))
       };
+    }
+
+    function getStackPoint() {
+      return savedDeckPoint() || getDefaultStackPoint();
     }
 
     function setCardPosition(card, x, y, rotation = card.rotation) {
@@ -3671,11 +5888,15 @@
         return;
       }
 
-      if (state.mode === "layer") {
-        randomizeCardLayer(card);
-        showToast("カードの重なり順を入れ替えました");
+      if (state.mode === "wash") {
+        const point = screenToField(event.clientX, event.clientY);
+        state.washPointer = event.pointerId;
+        state.washPrevX = point.x;
+        state.washPrevY = point.y;
+        card.element.setPointerCapture(event.pointerId);
         return;
       }
+
 
       if (state.mode === "deckmove") {
         const point = screenToField(event.clientX, event.clientY);
@@ -3711,11 +5932,22 @@
 
         const stopDeck = () => {
           card.element.removeEventListener("pointermove", moveDeck);
-          if (state.deckDrag?.groupId && state.snapTargetPileId) {
-            mergePiles(state.deckDrag.groupId, state.snapTargetPileId);
-          } else if (!state.deckDrag?.groupId && state.snapTargetPileId) {
-            snapCardToPile(card, state.snapTargetPileId);
+
+          const movedGroupId = state.deckDrag?.groupId || null;
+          const targetPileId = state.snapTargetPileId || null;
+
+          if (movedGroupId && targetPileId) {
+            mergePiles(movedGroupId, targetPileId);
+            rememberPilePosition(targetPileId);
+          } else if (!movedGroupId && targetPileId) {
+            snapCardToPile(card, targetPileId);
+            rememberPilePosition(targetPileId);
+          } else if (movedGroupId) {
+            rememberPilePosition(movedGroupId);
+          } else {
+            saveDeckPosition({ x: card.x, y: card.y });
           }
+
           state.deckDrag = null;
           state.snapTargetPileId = null;
           renderPileZones();
@@ -3803,6 +6035,7 @@
               y: (card.y + loose.card.y) / 2
             }, true);
             state.activePileId = newPileId;
+            rememberPilePosition(newPileId);
             showToast("新しい山札グループを作りました");
           }
         }
@@ -3900,34 +6133,91 @@
 
     function stackDeck(animate = true) {
       setMode("stack");
-      const point = getStackPoint();
-      const ordered = shuffleArray(state.cards);
+      const point = animate ? currentGatherPoint() : getStackPoint();
+
+      // Remove every old pile/cut guide before making the new single pile.
+      state.splitPiles = null;
+      state.cutLayout = null;
+      state.snapTargetPileId = null;
+      if (dom.pileLayer) dom.pileLayer.innerHTML = "";
+
+      state.cards.forEach(card => {
+        card.element?.classList.remove(
+          "in-pile",
+          "pile-top",
+          "cut-preview",
+          "cut-boundary",
+          "cut-layout-card",
+          "cut-stack-top"
+        );
+      });
+
+      // Lower z-index cards remain lower in the gathered deck; no shuffle occurs here.
+      const ordered = [...state.cards].sort((a, b) => a.z - b.z);
       const pileId = createPileId();
       state.activePileId = pileId;
+
+      if (animate) {
+        dom.questionPreview.textContent =
+          "現在の前後順を保ったまま、下のカードから順に山札へ重ねています。";
+        dom.statusPill.textContent = "現在のレイヤー順でひとまとめ";
+      }
 
       ordered.forEach((card, index) => {
         card.assignedSlot = null;
         card.pileId = pileId;
         card.faceUp = false;
-        card.reversed = cryptoRandom() < .5;
         card.z = index + 1;
 
         const x = point.x + ((index % 4) - 1.5) * .35;
         const y = point.y + ((index % 5) - 2) * .28;
-        const rotation = randomBetween(-1.2, 1.2);
+        const rotation = 0;
+
+        card.element.classList.add("gathering-card");
 
         if (animate) {
-          card.element.style.transition = "transform .46s cubic-bezier(.2,.8,.2,1)";
-          requestAnimationFrame(() => setCardPosition(card, x, y, rotation));
-          setTimeout(() => card.element.style.transition = "", 520);
+          const delay = Math.min(360, index * 5);
+          card.element.style.transition =
+            `transform .42s cubic-bezier(.2,.8,.2,1) ${delay}ms`;
+          requestAnimationFrame(() => {
+            setCardPosition(card, x, y, rotation);
+          });
         } else {
           setCardPosition(card, x, y, rotation);
         }
       });
 
-      renderPileZones();
-      updatePlacementMarkers();
-      updateDeckBadge();
+      const finishDelay = animate ? 860 : 0;
+
+      setTimeout(() => {
+        ordered.forEach(card => {
+          card.element.style.transition = "";
+          card.element.classList.remove("gathering-card");
+        });
+
+        // Generate the pile frame only after the cards reached their new position.
+        renderPileZones();
+        updatePlacementMarkers();
+        updateDeckBadge();
+
+        if (animate) {
+          dom.questionPreview.textContent =
+            "現在のレイヤー順を保ったまま、ひとつの山札になりました。";
+        }
+        dom.statusPill.textContent = "山札モード";
+      }, finishDelay);
+
+      if (!animate) {
+        renderPileZones();
+        updatePlacementMarkers();
+        updateDeckBadge();
+      }
+
+      saveDeckPosition(point);
+
+      if (animate) {
+        showToast("現在の山札位置へ、前後順を保ってひとまとめにしています");
+      }
     }
 
     function scatterDeck() {
@@ -4152,13 +6442,14 @@
       state.activePileId = topPileId;
       state.splitPiles = { topPile, bottomPile };
       state.cutLayout = null;
-      setMode("piles");
-      dom.statusPill.textContent = `下側は左 ${bottomPile.length}枚／上側は右 ${topPile.length}枚`;
+      setMode("deckmove");
+      dom.statusPill.textContent =
+        `山札移動モード・左 ${bottomPile.length}枚／右 ${topPile.length}枚`;
       setTimeout(() => state.cards.forEach(card => card.element.style.transition = ""), 430);
       renderPileZones();
       updatePlacementMarkers();
       updateDeckBadge();
-      showToast("上側を右、下側を左に分けました");
+      showToast("カットしました。山札をつかんで束ごと移動できます");
     }
 
     function setMode(mode) {
@@ -4170,7 +6461,6 @@
       if (mode !== "fan") state.cards.forEach(card => card.element?.classList.remove("fan-hover"));
       dom.table.classList.toggle("wash-mode", mode === "wash");
       dom.washButton.classList.toggle("active", mode === "wash");
-      dom.layerButton.classList.toggle("active", mode === "layer");
       dom.moveDeckButton.classList.toggle("active", mode === "deckmove");
       dom.cutButton.classList.toggle("active", mode === "cut");
 
@@ -4178,9 +6468,8 @@
         stack: "山札モード",
         scatter: "カードを散らした状態",
         wash: "円で混ぜるモード",
-        layer: "タップで重なり順を変更",
         fan: "扇形表示",
-        deckmove: "山札をまとめて移動",
+        deckmove: "山札移動モード",
         cut: "カット位置を選択",
         "cut-split": "山札を上下に分割",
         piles: "複数の山札グループ"
@@ -4194,15 +6483,8 @@
       }
       setMode(state.mode === "wash" ? "scatter" : "wash");
       showToast(state.mode === "wash"
-        ? "空いている場所を押しながら円を描いてください"
+        ? "カードの上からでも押したまま円を描いて混ぜられます"
         : "円で混ぜるモードを終了しました");
-    }
-
-    function toggleLayerMode() {
-      setMode(state.mode === "layer" ? "scatter" : "layer");
-      showToast(state.mode === "layer"
-        ? "カードをタップすると前後の重なりが変わります"
-        : "レイヤー混ぜを終了しました");
     }
 
     function toggleDeckMoveMode() {
@@ -4216,7 +6498,7 @@
 
     function onTablePointerDown(event) {
       if (!event.target.closest(".tarot-card")) hideCardTooltip();
-      if (state.mode !== "wash" || event.target !== dom.table && !event.target.classList.contains("spread-layer")) return;
+      if (state.mode !== "wash") return;
 
       const point = screenToField(event.clientX, event.clientY);
       state.washPointer = event.pointerId;
@@ -4289,6 +6571,7 @@
     }
 
     function resetReading() {
+      state.readingInitialized = true;
       state.cards = createDeckData();
       buildCards();
       renderSpread();
@@ -4303,7 +6586,9 @@
       state.spreadKey = key;
       state.activeSpread = getSpreadByKey(key);
       dom.spreadTitle.textContent = state.activeSpread.name;
-      dom.questionPreview.textContent = "カードに触れて、ゆっくり混ぜてください。";
+      dom.spreadCurrentName.textContent = state.activeSpread.name;
+      dom.questionPreview.textContent = state.pendingGuideMessage || "カードに触れて、ゆっくり混ぜてください。";
+      state.pendingGuideMessage = null;
       resetReading();
     }
 
@@ -4884,24 +7169,193 @@
       if (selectedId) dom.spreadSelect.value = selectedId;
     }
 
-    function openEditor() {
-      state.editorSlots = state.activeSpread.slots.length
-        ? structuredClone(state.activeSpread.slots)
-        : [
-            { x: .39, y: .5, rotation: 0, label: "1枚目", meaning: "" },
-            { x: .61, y: .5, rotation: 0, label: "2枚目", meaning: "" }
-          ];
+    function defaultEditorSlots() {
+      return [
+        { x: .39, y: .5, rotation: 0, label: "1枚目", meaning: "" },
+        { x: .61, y: .5, rotation: 0, label: "2枚目", meaning: "" }
+      ];
+    }
+
+    function updateEditorModeUI() {
+      const isEditing = state.editorMode === "edit";
+      const sourceSpread = state.editorSourceKey
+        ? getSpreadByKey(state.editorSourceKey)
+        : null;
+
+      dom.editorModeBadge.textContent = isEditing
+        ? "編集中"
+        : (sourceSpread ? "新規作成・複製" : "新規作成");
+      dom.editorModeBadge.classList.toggle("editing", isEditing);
+
+      dom.editorWorkingName.textContent = isEditing
+        ? (dom.customName.value.trim() || "名称未設定")
+        : (sourceSpread ? `${sourceSpread.name}を複製中` : "新しいスプレッド");
+
+      dom.editorWorkingDescription.textContent = isEditing
+        ? "保存済みテンプレートを編集しています。保存すると同じテンプレートが更新されます。"
+        : (sourceSpread
+          ? "この配置を元に、新しいテンプレートとして保存します。"
+          : "新しいテンプレートを作成しています。保存すると自作スプレッドへ追加されます。");
+
+      dom.saveSpreadButton.textContent = isEditing
+        ? "変更を保存"
+        : "新規テンプレートを保存";
+      dom.deleteCurrentSpreadButton.hidden = !isEditing;
+    }
+
+    function beginNewSpread(sourceKey = null) {
+      const sourceSpread = sourceKey ? getSpreadByKey(sourceKey) : null;
+
+      state.editorMode = "new";
+      state.editorSpreadId = null;
+      state.editorSourceKey = sourceKey;
+      state.editorSlots = sourceSpread?.slots?.length
+        ? structuredClone(sourceSpread.slots)
+        : defaultEditorSlots();
       state.selectedEditorSlot = state.editorSlots.length ? 0 : null;
-      dom.customName.value = state.spreadKey.startsWith("custom-")
-        ? state.activeSpread.name
-        : `${state.activeSpread.name} コピー`;
-      dom.editorBackdrop.classList.add("open");
+
+      dom.customName.value = sourceSpread
+        ? `${sourceSpread.name} コピー`
+        : "マイスプレッド";
+
+      updateEditorModeUI();
       renderEditor();
       updateInspector();
+      renderSavedSpreadList();
+    }
+
+    function beginEditSpread(spreadId) {
+      const spread = loadCustomSpreads().find(item => item.id === spreadId);
+      if (!spread) {
+        showToast("編集するテンプレートが見つかりません");
+        renderSavedSpreadList();
+        return;
+      }
+
+      state.editorMode = "edit";
+      state.editorSpreadId = spread.id;
+      state.editorSourceKey = null;
+      state.editorSlots = structuredClone(spread.slots);
+      state.selectedEditorSlot = state.editorSlots.length ? 0 : null;
+      dom.customName.value = spread.name;
+
+      updateEditorModeUI();
+      renderEditor();
+      updateInspector();
+      renderSavedSpreadList();
+    }
+
+    function openEditor(options = {}) {
+      dom.editorBackdrop.classList.add("open");
+
+      if (options.mode === "edit" && options.spreadId) {
+        beginEditSpread(options.spreadId);
+      } else if (options.mode === "new") {
+        beginNewSpread(options.sourceKey || null);
+      } else if (state.spreadKey?.startsWith("custom-")) {
+        beginEditSpread(state.spreadKey);
+      } else if (state.readingInitialized && state.activeSpread) {
+        beginNewSpread(state.spreadKey);
+      } else {
+        beginNewSpread();
+      }
     }
 
     function closeEditor() {
       dom.editorBackdrop.classList.remove("open");
+    }
+
+    function renderSavedSpreadList() {
+      const spreads = loadCustomSpreads();
+      dom.savedSpreadCount.textContent = `${spreads.length}件`;
+      dom.savedSpreadList.innerHTML = "";
+
+      if (!spreads.length) {
+        dom.savedSpreadList.innerHTML = `
+          <div class="saved-spread-empty">
+            <span>まだ保存された配置図はありません。</span>
+            <small>上の編集画面で作成し、新規テンプレートとして保存してください。</small>
+          </div>
+        `;
+        return;
+      }
+
+      spreads.forEach(spread => {
+        const item = document.createElement("article");
+        item.className = "saved-spread-item";
+        item.classList.toggle(
+          "active",
+          state.editorMode === "edit" && state.editorSpreadId === spread.id
+        );
+
+        item.innerHTML = `
+          <span class="saved-spread-preview">
+            ${spreadPreviewMarkup(spread)}
+          </span>
+          <span class="saved-spread-copy">
+            <strong>${escapeHtml(spread.name)}</strong>
+            <small>${spread.slots.length}枚・自作テンプレート</small>
+          </span>
+          <span class="saved-spread-actions">
+            <button type="button" class="saved-spread-edit">編集</button>
+            <button type="button" class="saved-spread-delete">削除</button>
+          </span>
+        `;
+
+        item.querySelector(".saved-spread-edit").addEventListener("click", () => {
+          beginEditSpread(spread.id);
+        });
+        item.querySelector(".saved-spread-delete").addEventListener("click", () => {
+          deleteCustomSpread(spread.id);
+        });
+        dom.savedSpreadList.appendChild(item);
+      });
+    }
+
+    function deleteCustomSpread(spreadId) {
+      const spreads = loadCustomSpreads();
+      const spread = spreads.find(item => item.id === spreadId);
+      if (!spread) return;
+
+      const approved = window.confirm(
+        `「${spread.name}」を削除しますか？\nこの操作は元に戻せません。`
+      );
+      if (!approved) return;
+
+      saveCustomSpreads(spreads.filter(item => item.id !== spreadId));
+      refreshSpreadOptions();
+
+      if (state.pendingSpreadKey === spreadId) {
+        state.pendingSpreadKey = "free";
+      }
+
+      if (state.spreadKey === spreadId) {
+        state.spreadKey = "free";
+        state.activeSpread = structuredClone(BUILTIN_SPREADS.free);
+        dom.spreadSelect.value = "free";
+        dom.spreadTitle.textContent = BUILTIN_SPREADS.free.name;
+        dom.spreadCurrentName.textContent = BUILTIN_SPREADS.free.name;
+
+        if (state.readingInitialized && !document.body.classList.contains("menu-first")) {
+          renderSpread();
+          state.cards.forEach(card => {
+            card.assignedSlot = null;
+          });
+          updatePlacementMarkers();
+        }
+      }
+
+      if (state.editorSpreadId === spreadId) {
+        beginNewSpread();
+      } else {
+        renderSavedSpreadList();
+      }
+
+      if (dom.spreadPickerBackdrop.classList.contains("open")) {
+        renderSpreadGallery();
+      }
+
+      showToast(`「${spread.name}」を削除しました`);
     }
 
     function renderEditor() {
@@ -5017,18 +7471,72 @@
         return;
       }
 
-      const id = `custom-${Date.now()}`;
       const spreads = loadCustomSpreads();
-      spreads.push({
-        id,
-        name,
-        slots: structuredClone(state.editorSlots)
-      });
+      let savedId = state.editorSpreadId;
+      let message;
+
+      if (state.editorMode === "edit" && savedId) {
+        const index = spreads.findIndex(item => item.id === savedId);
+        if (index === -1) {
+          showToast("更新するテンプレートが見つかりません");
+          beginNewSpread();
+          return;
+        }
+
+        spreads[index] = {
+          ...spreads[index],
+          name,
+          slots: structuredClone(state.editorSlots),
+          updatedAt: Date.now()
+        };
+        message = `「${name}」の変更を保存しました`;
+      } else {
+        savedId = `custom-${Date.now()}`;
+        spreads.push({
+          id: savedId,
+          name,
+          slots: structuredClone(state.editorSlots),
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        });
+        message = `「${name}」を新規保存しました`;
+      }
+
       saveCustomSpreads(spreads);
-      refreshSpreadOptions(id);
-      closeEditor();
-      startReading();
-      showToast("自作テンプレートを保存しました");
+      refreshSpreadOptions(savedId);
+      state.pendingSpreadKey = savedId;
+      state.editorMode = "edit";
+      state.editorSpreadId = savedId;
+      state.editorSourceKey = null;
+
+      if (state.spreadKey === savedId) {
+        state.activeSpread = {
+          id: savedId,
+          name,
+          slots: structuredClone(state.editorSlots)
+        };
+        dom.spreadTitle.textContent = name;
+        dom.spreadCurrentName.textContent = name;
+        renderSpread();
+
+        state.cards.forEach(card => {
+          if (
+            card.assignedSlot !== null &&
+            state.activeSpread.slots[card.assignedSlot]
+          ) {
+            assignCardToSlot(card, card.assignedSlot);
+          }
+        });
+      }
+
+      updateEditorModeUI();
+      renderSavedSpreadList();
+
+      if (dom.spreadPickerBackdrop.classList.contains("open")) {
+        renderSpreadGallery();
+      }
+
+      showToast(message);
     }
 
     function handleResize() {
@@ -5046,10 +7554,30 @@
       updateDeckBadge();
     }
 
-    dom.startButton.addEventListener("click", startReading);
+    dom.homeReadingButton.addEventListener("click", () => openSpreadPicker(true));
+    dom.homeLibraryButton.addEventListener("click", openCardLibrary);
+    dom.homeStyleButton.addEventListener("click", openStyleSettings);
+    dom.homeEditorButton.addEventListener("click", () => {
+      openEditor({ mode: "new" });
+    });
+    dom.homeButton.addEventListener("click", openHomeMenu);
+
+    dom.spreadPickerButton.addEventListener("click", () => openSpreadPicker(false));
+    dom.closeSpreadPickerButton.addEventListener("click", closeSpreadPicker);
+    dom.spreadPickerBackdrop.addEventListener("pointerdown", event => {
+      if (event.target === dom.spreadPickerBackdrop) closeSpreadPicker();
+    });
+    dom.pickerGuideButton.addEventListener("click", openSpreadGuide);
+
+    dom.guideButton.addEventListener("click", openSpreadGuide);
+    dom.closeGuideButton.addEventListener("click", closeSpreadGuide);
+    dom.guideBackdrop.addEventListener("pointerdown", event => {
+      if (event.target === dom.guideBackdrop) closeSpreadGuide();
+    });
+    dom.guideRetryButton.addEventListener("click", resetSpreadGuide);
+    dom.guideApplyButton.addEventListener("click", applyGuideRecommendation);
     dom.scatterButton.addEventListener("click", scatterDeck);
     dom.washButton.addEventListener("click", toggleWashMode);
-    dom.layerButton.addEventListener("click", toggleLayerMode);
     dom.gatherButton.addEventListener("click", () => stackDeck(true));
     dom.fanButton.addEventListener("click", fanDeck);
     dom.cutButton.addEventListener("click", openCutPanel);
@@ -5080,7 +7608,13 @@
     dom.libraryBackdrop.addEventListener("pointerdown", event => {
       if (event.target === dom.libraryBackdrop) closeCardLibrary();
     });
-    dom.editorButton.addEventListener("click", openEditor);
+    dom.editorButton.addEventListener("click", () => {
+      if (state.spreadKey?.startsWith("custom-")) {
+        openEditor({ mode: "edit", spreadId: state.spreadKey });
+      } else {
+        openEditor({ mode: "new", sourceKey: state.spreadKey });
+      }
+    });
     dom.resetButton.addEventListener("click", resetReading);
 
     dom.table.addEventListener("pointerdown", onTablePointerDown);
@@ -5095,9 +7629,15 @@
     dom.editorBackdrop.addEventListener("pointerdown", (event) => {
       if (event.target === dom.editorBackdrop) closeEditor();
     });
+    dom.newSpreadButton.addEventListener("click", () => beginNewSpread());
     dom.addSlotButton.addEventListener("click", addEditorSlot);
     dom.deleteSlotButton.addEventListener("click", deleteEditorSlot);
     dom.saveSpreadButton.addEventListener("click", saveEditorSpread);
+    dom.deleteCurrentSpreadButton.addEventListener("click", () => {
+      if (state.editorSpreadId) deleteCustomSpread(state.editorSpreadId);
+    });
+
+    dom.customName.addEventListener("input", updateEditorModeUI);
 
     dom.slotLabelInput.addEventListener("input", (event) => {
       updateSelectedEditorSlot("label", event.target.value);
@@ -5121,10 +7661,6 @@
     refreshSpreadOptions();
     setFieldScale(.8);
     applyCardStyle(loadCardStyle());
-    state.cards = createDeckData();
-    buildCards();
-    renderSpread();
-    requestAnimationFrame(() => stackDeck(false));
   </script>
 </body>
 </html>
