@@ -4403,6 +4403,1628 @@
       display: none !important;
     }
 
+  
+
+    /* v28: user-adjustable UI and text size */
+    :root {
+      --ui-scale: 1;
+      --text-scale: 1;
+    }
+
+    /* Design-panel controls */
+    .display-size-settings {
+      display: grid;
+      gap: 9px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background:
+        color-mix(
+          in srgb,
+          var(--theme-action-soft) 34%,
+          var(--theme-surface-soft)
+        );
+    }
+
+    .display-size-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 3px;
+    }
+
+    .display-size-heading > div,
+    .display-size-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .display-size-heading strong {
+      color: var(--ink);
+      font-size: calc(12px * var(--text-scale));
+    }
+
+    .display-size-heading small,
+    .display-size-copy small {
+      color: var(--muted);
+      font-size: calc(9px * var(--text-scale));
+      line-height: 1.45;
+    }
+
+    .display-size-row {
+      min-height: calc(64px * var(--ui-scale));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(128px, 43%);
+      align-items: center;
+      gap: calc(10px * var(--ui-scale));
+      padding:
+        calc(9px * var(--ui-scale))
+        calc(10px * var(--ui-scale));
+      border: 1px solid var(--line);
+      border-radius: calc(13px * var(--ui-scale));
+      background: var(--theme-panel-strong);
+    }
+
+    .display-size-copy strong {
+      color: var(--ink);
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    .display-size-control {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) calc(48px * var(--ui-scale));
+      align-items: center;
+      gap: calc(7px * var(--ui-scale));
+    }
+
+    .display-size-control input[type="range"] {
+      min-width: 0;
+    }
+
+    .display-size-control output {
+      min-width: calc(48px * var(--ui-scale));
+      padding:
+        calc(5px * var(--ui-scale))
+        calc(6px * var(--ui-scale));
+      border: 1px solid var(--line);
+      border-radius: calc(9px * var(--ui-scale));
+      color: var(--theme-dark);
+      background: var(--theme-action-soft);
+      font-size: calc(10px * var(--text-scale));
+      font-weight: 850;
+      text-align: center;
+    }
+
+    /* Main reading UI dimensions */
+    .topbar {
+      min-height: calc(62px * var(--ui-scale));
+      padding:
+        calc(10px * var(--ui-scale))
+        calc(16px * var(--ui-scale));
+      gap: calc(12px * var(--ui-scale));
+    }
+
+    .brand {
+      gap: calc(10px * var(--ui-scale));
+    }
+
+    .brand-mark {
+      width: calc(38px * var(--ui-scale));
+      height: calc(38px * var(--ui-scale));
+      border-radius: calc(14px * var(--ui-scale));
+      font-size: calc(20px * var(--text-scale));
+    }
+
+    .brand h1 {
+      font-size: calc(18px * var(--text-scale));
+    }
+
+    .brand small {
+      font-size: calc(10px * var(--text-scale));
+    }
+
+    .spread-current-button {
+      min-height: calc(44px * var(--ui-scale));
+      padding:
+        calc(5px * var(--ui-scale))
+        calc(11px * var(--ui-scale))
+        calc(5px * var(--ui-scale))
+        calc(7px * var(--ui-scale));
+      gap: calc(9px * var(--ui-scale));
+      border-radius: calc(15px * var(--ui-scale));
+    }
+
+    .spread-current-icon {
+      width: calc(34px * var(--ui-scale));
+      height: calc(34px * var(--ui-scale));
+      border-radius: calc(11px * var(--ui-scale));
+    }
+
+    .spread-current-copy small {
+      font-size: calc(9px * var(--text-scale));
+    }
+
+    .spread-current-copy strong {
+      font-size: calc(12px * var(--text-scale));
+    }
+
+    .subbar {
+      min-height: calc(42px * var(--ui-scale));
+      padding:
+        calc(6px * var(--ui-scale))
+        calc(14px * var(--ui-scale));
+      gap: calc(10px * var(--ui-scale));
+    }
+
+    .spread-title {
+      font-size: calc(13px * var(--text-scale));
+    }
+
+    .question-preview {
+      font-size: calc(12px * var(--text-scale));
+    }
+
+    .hint,
+    .status-pill {
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    .status-pill::before {
+      font-size: calc(8px * var(--text-scale));
+    }
+
+    .controls {
+      min-height: calc(76px * var(--ui-scale));
+      gap: calc(8px * var(--ui-scale));
+      padding:
+        calc(9px * var(--ui-scale))
+        calc(12px * var(--ui-scale))
+        calc((9px + env(safe-area-inset-bottom)) * var(--ui-scale));
+    }
+
+    .control-cluster {
+      gap: calc(5px * var(--ui-scale));
+      padding:
+        calc(16px * var(--ui-scale))
+        calc(6px * var(--ui-scale))
+        calc(5px * var(--ui-scale));
+      border-radius: calc(18px * var(--ui-scale));
+    }
+
+    .cluster-label {
+      left: calc(11px * var(--ui-scale));
+      top: calc(3px * var(--ui-scale));
+      font-size: calc(8px * var(--text-scale));
+    }
+
+    .soft-button {
+      min-height: calc(42px * var(--ui-scale));
+      height: calc(48px * var(--ui-scale));
+      padding:
+        0
+        calc(14px * var(--ui-scale));
+      gap: calc(7px * var(--ui-scale));
+      border-radius: calc(16px * var(--ui-scale));
+      font-size: calc(12px * var(--text-scale));
+    }
+
+    .control-cluster .soft-button {
+      height: calc(42px * var(--ui-scale));
+      padding-inline: calc(11px * var(--ui-scale));
+    }
+
+    .primary {
+      min-height: calc(40px * var(--ui-scale));
+      padding-inline: calc(16px * var(--ui-scale));
+      border-radius: calc(14px * var(--ui-scale));
+      font-size: calc(12px * var(--text-scale));
+    }
+
+    .icon-button {
+      width: calc(38px * var(--ui-scale));
+      height: calc(38px * var(--ui-scale));
+      border-radius: calc(13px * var(--ui-scale));
+      font-size: calc(18px * var(--text-scale));
+    }
+
+    .button-icon {
+      font-size: calc(18px * var(--text-scale));
+    }
+
+    .field,
+    .soft-select {
+      min-height: calc(40px * var(--ui-scale));
+      padding-inline: calc(13px * var(--ui-scale));
+      border-radius: calc(14px * var(--ui-scale));
+      font-size: calc(12px * var(--text-scale));
+    }
+
+    .zoom-group {
+      padding: calc(4px * var(--ui-scale));
+      border-radius: calc(16px * var(--ui-scale));
+    }
+
+    .zoom-group .icon-button {
+      width: calc(38px * var(--ui-scale));
+      height: calc(38px * var(--ui-scale));
+    }
+
+    .zoom-value {
+      min-width: calc(44px * var(--ui-scale));
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    /* Menu */
+    .home-shell {
+      padding: calc(clamp(22px, 4vw, 38px) * var(--ui-scale));
+      border-radius: calc(32px * var(--ui-scale));
+    }
+
+    .home-intro h2 {
+      font-size:
+        calc(clamp(22px, 4vw, 30px) * var(--text-scale));
+    }
+
+    .home-intro p {
+      font-size: calc(12px * var(--text-scale));
+    }
+
+    .home-kicker {
+      font-size: calc(10px * var(--text-scale));
+    }
+
+    .home-menu-grid {
+      gap: calc(12px * var(--ui-scale));
+    }
+
+    .home-menu-card {
+      min-height: calc(104px * var(--ui-scale));
+      gap: calc(12px * var(--ui-scale));
+      padding: calc(16px * var(--ui-scale));
+      border-radius: calc(21px * var(--ui-scale));
+    }
+
+    .home-menu-card-main {
+      min-height: calc(118px * var(--ui-scale));
+    }
+
+    .home-menu-icon {
+      width: calc(46px * var(--ui-scale));
+      height: calc(46px * var(--ui-scale));
+      border-radius: calc(16px * var(--ui-scale));
+    }
+
+    .home-menu-icon svg {
+      width: calc(27px * var(--ui-scale));
+      height: calc(27px * var(--ui-scale));
+    }
+
+    .home-menu-copy strong {
+      font-size: calc(15px * var(--text-scale));
+    }
+
+    .home-menu-copy small {
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    .home-note {
+      font-size: calc(10px * var(--text-scale));
+    }
+
+    /* Modals and secondary screens */
+    .modal-header {
+      min-height: calc(60px * var(--ui-scale));
+      padding:
+        calc(10px * var(--ui-scale))
+        calc(14px * var(--ui-scale));
+      gap: calc(8px * var(--ui-scale));
+    }
+
+    .modal-title {
+      font-size: calc(15px * var(--text-scale));
+    }
+
+    .modal-header > span,
+    .spread-picker-kicker {
+      font-size: calc(10px * var(--text-scale)) !important;
+    }
+
+    .style-body {
+      grid-template-columns:
+        calc(210px * var(--ui-scale))
+        minmax(0, 1fr);
+      gap: calc(18px * var(--ui-scale));
+      padding: calc(18px * var(--ui-scale));
+    }
+
+    .style-controls {
+      gap: calc(13px * var(--ui-scale));
+    }
+
+    .color-row {
+      min-height: calc(58px * var(--ui-scale));
+      padding:
+        calc(8px * var(--ui-scale))
+        calc(10px * var(--ui-scale))
+        calc(8px * var(--ui-scale))
+        calc(12px * var(--ui-scale));
+      border-radius: calc(14px * var(--ui-scale));
+    }
+
+    .color-row label,
+    .style-controls > label,
+    .form-group label {
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    input[type="color"] {
+      width: calc(54px * var(--ui-scale));
+      height: calc(40px * var(--ui-scale));
+      border-radius: calc(12px * var(--ui-scale));
+    }
+
+    .readability-toggle-title {
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    .readability-toggle-description,
+    .contrast-note,
+    .style-preview-wrap small {
+      font-size: calc(10px * var(--text-scale));
+    }
+
+    .guide-question {
+      font-size: calc(20px * var(--text-scale));
+    }
+
+    .guide-lead,
+    .guide-option small,
+    .guide-result-reason,
+    .guide-method-list {
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    .guide-option strong,
+    .guide-result-card h3 {
+      font-size: calc(13px * var(--text-scale));
+    }
+
+    .guide-step-text,
+    .guide-back-button,
+    .spread-gallery-copy small,
+    .spread-gallery-copy > span,
+    .spread-picker-selection span {
+      font-size: calc(10px * var(--text-scale));
+    }
+
+    .spread-gallery-copy strong,
+    .spread-picker-selection strong {
+      font-size: calc(13px * var(--text-scale));
+    }
+
+    .editor-sidebar h3 {
+      font-size: calc(14px * var(--text-scale));
+    }
+
+    .editor-mode-badge,
+    .editor-work-banner small,
+    .saved-spread-count,
+    .saved-spread-actions button {
+      font-size: calc(9px * var(--text-scale));
+    }
+
+    .editor-work-banner strong {
+      font-size: calc(13px * var(--text-scale));
+    }
+
+    .editor-work-banner p,
+    .saved-spread-empty,
+    .saved-spread-copy small {
+      font-size: calc(10px * var(--text-scale));
+    }
+
+    .saved-spread-copy strong {
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    .library-card .card-name {
+      font-size: calc(10px * var(--text-scale));
+    }
+
+    .library-card small,
+    .library-meaning,
+    .library-meaning b {
+      font-size: calc(10px * var(--text-scale));
+    }
+
+    .card-meaning-tooltip strong {
+      font-size: calc(12px * var(--text-scale));
+    }
+
+    .card-meaning-tooltip p {
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    .toast {
+      font-size: calc(12px * var(--text-scale));
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        min-height: calc(104px * var(--ui-scale));
+        padding:
+          calc(8px * var(--ui-scale))
+          calc(10px * var(--ui-scale));
+        gap: calc(7px * var(--ui-scale));
+      }
+
+      .brand-mark {
+        width: calc(34px * var(--ui-scale));
+        height: calc(34px * var(--ui-scale));
+        border-radius: calc(12px * var(--ui-scale));
+      }
+
+      .brand h1 {
+        font-size: calc(16px * var(--text-scale));
+      }
+
+      .style-body {
+        grid-template-columns: 1fr;
+      }
+
+      .display-size-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .home-menu-card {
+        min-height: calc(88px * var(--ui-scale));
+      }
+
+      .button-icon {
+        font-size: calc(20px * var(--text-scale));
+      }
+
+      .display-size-control {
+        grid-template-columns: minmax(0, 1fr) 52px;
+      }
+    }
+
+  
+
+    /* v29: design-colored range bars */
+    .display-size-control input[type="range"] {
+      width: 100%;
+      height: calc(22px * var(--ui-scale));
+      margin: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      outline: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .display-size-control input[type="range"]::-webkit-slider-runnable-track {
+      height: calc(8px * var(--ui-scale));
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background:
+        linear-gradient(
+          90deg,
+          var(--theme-dark),
+          color-mix(
+            in srgb,
+            var(--theme-action-soft) 74%,
+            var(--theme-panel-strong)
+          )
+        );
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.48) inset,
+        0 3px 8px var(--theme-shadow-soft);
+    }
+
+    .display-size-control input[type="range"]::-webkit-slider-thumb {
+      width: calc(20px * var(--ui-scale));
+      height: calc(20px * var(--ui-scale));
+      margin-top: calc(-7px * var(--ui-scale));
+      appearance: none;
+      -webkit-appearance: none;
+      border: 2px solid var(--theme-panel-strong);
+      border-radius: 50%;
+      background: var(--theme-dark);
+      box-shadow:
+        0 4px 10px var(--theme-shadow-strong),
+        0 0 0 1px var(--line);
+    }
+
+    .display-size-control input[type="range"]::-moz-range-track {
+      height: calc(8px * var(--ui-scale));
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background:
+        linear-gradient(
+          90deg,
+          var(--theme-dark),
+          color-mix(
+            in srgb,
+            var(--theme-action-soft) 74%,
+            var(--theme-panel-strong)
+          )
+        );
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.48) inset,
+        0 3px 8px var(--theme-shadow-soft);
+    }
+
+    .display-size-control input[type="range"]::-moz-range-thumb {
+      width: calc(18px * var(--ui-scale));
+      height: calc(18px * var(--ui-scale));
+      border: 2px solid var(--theme-panel-strong);
+      border-radius: 50%;
+      background: var(--theme-dark);
+      box-shadow:
+        0 4px 10px var(--theme-shadow-strong),
+        0 0 0 1px var(--line);
+    }
+
+    /* Text-size changes never alter symbols inside icon containers. */
+    .brand-mark {
+      font-size: calc(20px * var(--ui-scale));
+    }
+
+    .icon-button {
+      font-size: calc(18px * var(--ui-scale));
+    }
+
+    .button-icon {
+      font-size: calc(18px * var(--ui-scale));
+    }
+
+    .spread-current-icon {
+      font-size: calc(16px * var(--ui-scale));
+    }
+
+    .guide-option-icon {
+      font-size: calc(19px * var(--ui-scale));
+    }
+
+    .home-menu-arrow {
+      font-size: calc(25px * var(--ui-scale));
+    }
+
+    .pile-move-handle > span {
+      font-size: calc(16px * var(--ui-scale));
+    }
+
+    @media (max-width: 720px) {
+      .brand-mark {
+        font-size: calc(18px * var(--ui-scale));
+      }
+    }
+
+    @media (max-width: 430px) {
+      .button-icon {
+        font-size: calc(20px * var(--ui-scale));
+      }
+    }
+
+    /* Card motif size is independent from UI and text size. */
+    .back-motif {
+      transform: scale(var(--card-motif-scale, 1));
+      transform-origin: center;
+    }
+
+    /* Custom front/back gradients. */
+    .card-front {
+      background:
+        radial-gradient(
+          circle at 50% 32%,
+          var(--card-front-glow),
+          transparent 33%
+        ),
+        var(--custom-card-front-gradient);
+    }
+
+    .card-back,
+    .style-preview-card {
+      background:
+        linear-gradient(var(--card-back-sheen), var(--card-back-sheen)),
+        var(--custom-card-pattern-image),
+        radial-gradient(
+          circle at 50% 50%,
+          transparent 0 18%,
+          var(--card-back-ring) 19% 21%,
+          transparent 22% 34%,
+          color-mix(in srgb, var(--card-back-ring) 68%, transparent) 35% 37%,
+          transparent 38%
+        ),
+        var(--custom-card-back-gradient);
+      background-size:
+        auto,
+        var(--custom-card-pattern-size),
+        auto,
+        auto;
+      background-repeat:
+        no-repeat,
+        var(--custom-card-pattern-repeat),
+        no-repeat,
+        no-repeat;
+      background-position:
+        center,
+        var(--custom-card-pattern-position),
+        center,
+        center;
+    }
+
+    /* Gradient and motif controls */
+    .card-gradient-settings {
+      display: grid;
+      gap: 9px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background:
+        color-mix(
+          in srgb,
+          var(--theme-action-soft) 34%,
+          var(--theme-surface-soft)
+        );
+    }
+
+    .design-section-heading > div,
+    .gradient-option-copy,
+    .gradient-direction-row > span {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .design-section-heading strong,
+    .gradient-option-copy strong,
+    .gradient-direction-row strong {
+      color: var(--ink);
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    .design-section-heading small,
+    .gradient-option-copy small,
+    .gradient-direction-row small {
+      color: var(--muted);
+      font-size: calc(9px * var(--text-scale));
+      line-height: 1.45;
+    }
+
+    .gradient-option-row,
+    .gradient-direction-row,
+    .motif-size-row {
+      min-height: calc(62px * var(--ui-scale));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: calc(10px * var(--ui-scale));
+      padding:
+        calc(9px * var(--ui-scale))
+        calc(10px * var(--ui-scale));
+      border: 1px solid var(--line);
+      border-radius: calc(13px * var(--ui-scale));
+      background: var(--theme-panel-strong);
+      transition:
+        opacity .16s ease,
+        background .16s ease,
+        border-color .16s ease;
+    }
+
+    .gradient-option-row.disabled {
+      opacity: .68;
+      background:
+        color-mix(
+          in srgb,
+          var(--theme-surface-soft) 76%,
+          var(--theme-panel-strong)
+        );
+    }
+
+    .gradient-option-controls {
+      display: flex;
+      align-items: center;
+      gap: calc(9px * var(--ui-scale));
+    }
+
+    .gradient-option-controls input[type="color"] {
+      width: calc(48px * var(--ui-scale));
+      height: calc(38px * var(--ui-scale));
+    }
+
+    .gradient-option-controls input[type="color"]:disabled {
+      cursor: not-allowed;
+      filter: grayscale(.35);
+      opacity: .58;
+    }
+
+    .gradient-direction-row {
+      grid-template-columns: minmax(0, 1fr) minmax(150px, 43%);
+    }
+
+    .motif-size-row {
+      grid-template-columns: minmax(0, 1fr) minmax(138px, 45%);
+    }
+
+    @media (max-width: 520px) {
+      .gradient-direction-row,
+      .motif-size-row {
+        grid-template-columns: 1fr;
+      }
+
+      .gradient-option-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+    }
+
+  
+
+    /* v30: rebuilt card-design workspace */
+    .style-modal-rebuilt {
+      width: min(1120px, calc(100vw - 24px));
+      height: min(840px, calc(100dvh - 24px));
+      max-height: none;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    .style-modal-title {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-right: auto;
+    }
+
+    .style-modal-title .modal-title {
+      margin-right: 0;
+    }
+
+    .style-modal-title > span {
+      color: var(--muted);
+      font-size: calc(10px * var(--text-scale));
+    }
+
+    .style-workspace {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(290px, 350px) minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    .style-preview-pane {
+      min-width: 0;
+      padding: calc(16px * var(--ui-scale));
+      border-right: 1px solid var(--line);
+      background:
+        color-mix(
+          in srgb,
+          var(--theme-surface-soft) 78%,
+          var(--custom-field)
+        );
+      overflow: hidden;
+    }
+
+    .style-preview-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      align-content: stretch;
+      gap: calc(14px * var(--ui-scale));
+      padding: calc(16px * var(--ui-scale));
+      border-radius: calc(22px * var(--ui-scale));
+      background:
+        radial-gradient(
+          circle at 50% 40%,
+          var(--custom-field-glow),
+          transparent 46%
+        ),
+        radial-gradient(
+          circle,
+          var(--custom-field-ink) 0 1px,
+          transparent 1.3px
+        ) 0 0 / 17px 17px,
+        var(--custom-field);
+      overflow: hidden;
+    }
+
+    .style-preview-heading > span {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .style-preview-heading strong {
+      color: var(--custom-field-text);
+      font-size: calc(13px * var(--text-scale));
+    }
+
+    .style-preview-heading small {
+      color:
+        color-mix(
+          in srgb,
+          var(--custom-field-text) 72%,
+          transparent
+        );
+      font-size: calc(9px * var(--text-scale));
+    }
+
+    .style-preview-cards {
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 2vw, 24px);
+    }
+
+    .style-preview-card-item {
+      min-width: 0;
+      margin: 0;
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+    }
+
+    .style-preview-card-item figcaption {
+      color:
+        color-mix(
+          in srgb,
+          var(--custom-field-text) 78%,
+          transparent
+        );
+      font-size: calc(9px * var(--text-scale));
+      font-weight: 750;
+    }
+
+    .style-preview-card,
+    .style-preview-front-card {
+      width: clamp(102px, 10vw, 132px);
+      aspect-ratio: 2 / 3.4;
+      border: 1px solid var(--custom-card-border);
+      border-radius: 14px;
+      box-shadow:
+        0 16px 34px var(--card-shadow),
+        0 1px 0 rgba(255,255,255,.45) inset;
+    }
+
+    .style-preview-front-card {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      padding: 10px;
+      background:
+        radial-gradient(
+          circle at 50% 32%,
+          var(--card-front-glow),
+          transparent 33%
+        ),
+        var(--custom-card-front-gradient);
+    }
+
+    .style-preview-front-index {
+      color: var(--custom-card-text-secondary);
+      font-size: 10px;
+      font-weight: 850;
+    }
+
+    .style-preview-front-symbol {
+      display: grid;
+      place-items: center;
+      color: var(--custom-card-text-primary);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 35px;
+    }
+
+    .style-preview-front-name {
+      color: var(--custom-card-text-primary);
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .style-preview-field-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 11px 12px;
+      border:
+        1px solid
+        color-mix(
+          in srgb,
+          var(--custom-field-text) 20%,
+          transparent
+        );
+      border-radius: 14px;
+      color: var(--custom-field-text);
+      background:
+        color-mix(
+          in srgb,
+          var(--custom-field) 74%,
+          rgba(255,255,255,.62)
+        );
+    }
+
+    .style-preview-field-copy strong {
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    .style-preview-field-copy span {
+      opacity: .75;
+      font-size: calc(9px * var(--text-scale));
+      line-height: 1.45;
+    }
+
+    .style-settings-pane {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      background: var(--theme-surface-strong);
+    }
+
+    .style-tabs {
+      display: flex;
+      gap: 7px;
+      padding:
+        calc(10px * var(--ui-scale))
+        calc(14px * var(--ui-scale));
+      border-bottom: 1px solid var(--line);
+      background: var(--theme-surface-soft);
+    }
+
+    .style-tab {
+      min-height: calc(40px * var(--ui-scale));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding:
+        0
+        calc(15px * var(--ui-scale));
+      border: 1px solid transparent;
+      border-radius: calc(13px * var(--ui-scale));
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-size: calc(11px * var(--text-scale));
+      font-weight: 800;
+    }
+
+    .style-tab .button-icon {
+      font-size: calc(14px * var(--ui-scale));
+    }
+
+    .style-tab.active {
+      color: var(--theme-on-action);
+      border-color: transparent;
+      background: var(--theme-dark);
+      box-shadow: 0 6px 16px var(--theme-shadow-soft);
+    }
+
+    .style-tab-content {
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+
+    .style-tab-panel {
+      display: grid;
+      gap: calc(13px * var(--ui-scale));
+      padding: calc(16px * var(--ui-scale));
+    }
+
+    .style-tab-panel[hidden] {
+      display: none !important;
+    }
+
+    .style-panel-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-bottom: 3px;
+    }
+
+    .style-panel-heading strong {
+      color: var(--ink);
+      font-size: calc(15px * var(--text-scale));
+    }
+
+    .style-panel-heading small {
+      color: var(--muted);
+      font-size: calc(10px * var(--text-scale));
+    }
+
+    .design-subsection,
+    .card-detail-settings {
+      display: grid;
+      gap: 9px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--theme-surface-soft);
+    }
+
+    .design-subsection-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .design-subsection-title strong {
+      color: var(--ink);
+      font-size: calc(12px * var(--text-scale));
+    }
+
+    .design-subsection-title small {
+      color: var(--muted);
+      font-size: calc(9px * var(--text-scale));
+    }
+
+    .design-color-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .design-color-item {
+      min-height: calc(68px * var(--ui-scale));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding:
+        calc(9px * var(--ui-scale))
+        calc(10px * var(--ui-scale));
+      border: 1px solid var(--line);
+      border-radius: calc(14px * var(--ui-scale));
+      background: var(--theme-panel-strong);
+      cursor: pointer;
+    }
+
+    .design-color-item > span {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .design-color-item strong {
+      color: var(--ink);
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    .design-color-item small {
+      color: var(--muted);
+      font-size: calc(9px * var(--text-scale));
+      line-height: 1.4;
+    }
+
+    .design-color-item input[type="color"] {
+      width: calc(50px * var(--ui-scale));
+      height: calc(42px * var(--ui-scale));
+    }
+
+    .card-setting-row {
+      min-height: calc(64px * var(--ui-scale));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(170px, 42%);
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--theme-panel-strong);
+    }
+
+    .card-setting-row > span {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-setting-row strong {
+      color: var(--ink);
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    .card-setting-row small {
+      color: var(--muted);
+      font-size: calc(9px * var(--text-scale));
+    }
+
+    .style-settings-footer {
+      padding:
+        calc(10px * var(--ui-scale))
+        calc(14px * var(--ui-scale));
+      border-top: 1px solid var(--line);
+      background: var(--theme-surface-soft);
+    }
+
+    .style-settings-footer .soft-button {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* The entire switch is clickable. This fixes the gradient toggle. */
+    .switch-control {
+      cursor: pointer;
+    }
+
+    .switch-control input {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .switch-track {
+      pointer-events: none;
+    }
+
+    /* Field, card-primary and card-secondary text are independent. */
+    .card-front,
+    .card-name,
+    .card-symbol,
+    .major-numeral,
+    .library-card .card-name,
+    .library-card .card-symbol,
+    .library-meaning b {
+      color: var(--custom-card-text-primary);
+    }
+
+    .card-index,
+    .library-card .card-index,
+    .library-card small,
+    .library-meaning,
+    .card-meaning-tooltip p {
+      color: var(--custom-card-text-secondary);
+    }
+
+    @media (max-width: 800px) {
+      .style-modal-rebuilt {
+        width: min(760px, calc(100vw - 16px));
+        height: calc(100dvh - 16px);
+      }
+
+      .style-workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(220px, 31dvh) minmax(0, 1fr);
+      }
+
+      .style-preview-pane {
+        padding: 10px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .style-preview-wrap {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 8px 14px;
+        padding: 11px 13px;
+      }
+
+      .style-preview-heading {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .style-preview-cards {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        justify-content: flex-end;
+      }
+
+      .style-preview-card,
+      .style-preview-front-card {
+        width: clamp(74px, 12vw, 94px);
+      }
+
+      .style-preview-field-copy {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: end;
+      }
+
+      .style-preview-card-item figcaption {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .style-modal-title > span {
+        display: none;
+      }
+
+      .style-tabs {
+        padding: 8px;
+      }
+
+      .style-tab {
+        flex: 1;
+        padding-inline: 8px;
+      }
+
+      .design-color-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .design-subsection-title {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .card-setting-row {
+        grid-template-columns: 1fr;
+      }
+
+      .style-preview-cards {
+        gap: 8px;
+      }
+
+      .style-preview-card,
+      .style-preview-front-card {
+        width: 70px;
+      }
+    }
+
+  
+
+    /* v31: field and card previews are switched by the active tab */
+    .style-preview-pane {
+      background: var(--custom-field);
+    }
+
+    .style-preview-pane[data-preview-mode="field"] .style-card-preview,
+    .style-preview-pane[data-preview-mode="card"] .style-field-preview {
+      display: none !important;
+    }
+
+    .style-field-preview {
+      color: var(--custom-field-text);
+      background:
+        radial-gradient(
+          circle at 55% 35%,
+          var(--custom-field-glow),
+          transparent 45%
+        ),
+        radial-gradient(
+          circle,
+          var(--custom-field-ink) 0 1px,
+          transparent 1.3px
+        ) 0 0 / 17px 17px,
+        var(--custom-field);
+    }
+
+    .field-preview-topbar {
+      padding-bottom: 12px;
+      border-bottom:
+        1px solid
+        color-mix(
+          in srgb,
+          var(--custom-field-text) 18%,
+          transparent
+        );
+    }
+
+    .field-preview-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .field-preview-logo-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: var(--theme-button-1-text);
+      background: var(--theme-button-1);
+      box-shadow: 0 7px 17px var(--theme-shadow-soft);
+      font-size: 18px;
+    }
+
+    .field-preview-logo > span:last-child {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .field-preview-logo strong {
+      color: var(--custom-field-text);
+      font-size: calc(13px * var(--text-scale));
+      letter-spacing: .14em;
+    }
+
+    .field-preview-logo small {
+      color:
+        color-mix(
+          in srgb,
+          var(--custom-field-text) 68%,
+          transparent
+        );
+      font-size: calc(8px * var(--text-scale));
+    }
+
+    .field-preview-body {
+      align-self: center;
+      display: grid;
+      gap: 7px;
+      color: var(--custom-field-text);
+    }
+
+    .field-preview-kicker {
+      color: var(--theme-button-1);
+      font-size: calc(9px * var(--text-scale));
+      font-weight: 850;
+      letter-spacing: .1em;
+    }
+
+    .field-preview-body > strong {
+      font-size: calc(16px * var(--text-scale));
+    }
+
+    .field-preview-body > p {
+      margin: 0;
+      opacity: .72;
+      font-size: calc(10px * var(--text-scale));
+      line-height: 1.55;
+    }
+
+    .field-preview-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .field-preview-button {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      cursor: default;
+      font-size: calc(11px * var(--text-scale));
+      font-weight: 800;
+    }
+
+    .field-preview-button-1 {
+      color: var(--theme-button-1-text);
+      background: var(--theme-button-1);
+    }
+
+    .field-preview-button-2 {
+      color: var(--theme-button-2-text);
+      background: var(--theme-button-2);
+    }
+
+    .field-preview-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 2px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--custom-field-text);
+      background: var(--theme-panel-strong);
+    }
+
+    .field-preview-panel span {
+      font-size: calc(10px * var(--text-scale));
+      font-weight: 800;
+    }
+
+    .field-preview-panel small {
+      color: var(--muted);
+      font-size: calc(8px * var(--text-scale));
+      line-height: 1.45;
+    }
+
+    .style-preview-card-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 11px;
+      border: 1px solid var(--custom-card-border);
+      border-radius: 13px;
+      background: var(--custom-card-front);
+    }
+
+    .style-preview-card-copy-primary {
+      color: var(--custom-card-text-primary);
+      font-size: calc(11px * var(--text-scale));
+      font-weight: 800;
+    }
+
+    .style-preview-card-copy-secondary {
+      color: var(--custom-card-text-secondary);
+      font-size: calc(9px * var(--text-scale));
+    }
+
+    .color-source-row {
+      min-height: calc(64px * var(--ui-scale));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 42%);
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--theme-panel-strong);
+    }
+
+    .color-source-row > span {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .color-source-row strong {
+      color: var(--ink);
+      font-size: calc(11px * var(--text-scale));
+    }
+
+    .color-source-row small {
+      color: var(--muted);
+      font-size: calc(9px * var(--text-scale));
+    }
+
+    /* Button 1 and Button 2 are now independent design roles. */
+    .primary,
+    .brand-mark,
+    .soft-button.active,
+    .style-tab.active,
+    .status-pill::before,
+    .home-menu-reading {
+      color: var(--theme-button-1-text);
+      background: var(--theme-button-1);
+    }
+
+    .soft-button:not(.active),
+    .icon-button,
+    .spread-current-button,
+    .guide-back-button,
+    .home-menu-library,
+    .home-menu-style,
+    .home-menu-editor {
+      color: var(--theme-button-2-text);
+      background: var(--theme-button-2);
+    }
+
+    .home-menu-reading {
+      --home-card-fg: var(--theme-button-1-text);
+      --home-card-subtle:
+        color-mix(
+          in srgb,
+          var(--theme-button-1-text) 72%,
+          transparent
+        );
+    }
+
+    .home-menu-library,
+    .home-menu-style,
+    .home-menu-editor {
+      --home-card-fg: var(--theme-button-2-text);
+      --home-card-subtle:
+        color-mix(
+          in srgb,
+          var(--theme-button-2-text) 72%,
+          transparent
+        );
+    }
+
+    .home-menu-card-main,
+    .home-menu-reading,
+    .home-menu-library,
+    .home-menu-style,
+    .home-menu-editor {
+      background-image:
+        radial-gradient(
+          circle at 16% 15%,
+          rgba(255,255,255,.18),
+          transparent 32%
+        );
+    }
+
+    /* Theme-aware scrollbars throughout the application. */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color:
+        var(--theme-button-1)
+        color-mix(
+          in srgb,
+          var(--theme-button-2) 64%,
+          var(--theme-surface-soft)
+        );
+    }
+
+    *::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    *::-webkit-scrollbar-track {
+      border-radius: 999px;
+      background:
+        color-mix(
+          in srgb,
+          var(--theme-button-2) 54%,
+          var(--theme-surface-soft)
+        );
+      box-shadow:
+        inset 0 0 0 1px
+        color-mix(
+          in srgb,
+          var(--theme-button-1) 10%,
+          transparent
+        );
+    }
+
+    *::-webkit-scrollbar-thumb {
+      min-height: 34px;
+      border: 2px solid
+        color-mix(
+          in srgb,
+          var(--theme-button-2) 54%,
+          var(--theme-surface-soft)
+        );
+      border-radius: 999px;
+      background:
+        linear-gradient(
+          180deg,
+          var(--theme-button-1),
+          color-mix(
+            in srgb,
+            var(--theme-button-1) 58%,
+            var(--theme-button-2)
+          )
+        );
+      box-shadow: 0 3px 8px var(--theme-shadow-soft);
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--theme-button-1);
+    }
+
+    .controls {
+      scrollbar-width: thin;
+    }
+
+    .controls::-webkit-scrollbar {
+      display: block;
+      height: 6px;
+    }
+
+    @media (max-width: 560px) {
+      .color-source-row {
+        grid-template-columns: 1fr;
+      }
+
+      *::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+      }
+    }
+
   </style>
 <style data-ui-builder-baked="true">
 /* Layout Lab baked overrides. */
@@ -4757,75 +6379,411 @@
   </div>
 
 
-  <div id="styleBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="カードデザイン設定">
-    <section class="style-modal">
+  <div id="styleBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="デザイン設定">
+    <section class="style-modal style-modal-rebuilt">
       <header class="modal-header">
-        <strong class="modal-title">カードデザイン</strong>
-        <span style="color:var(--muted);font-size:11px">カード文字・模様・フィールド・UIの配色が連動し、ブラウザに保存されます</span>
+        <div class="style-modal-title">
+          <strong class="modal-title">デザイン</strong>
+          <span>フィールドとカードを分けて編集できます</span>
+        </div>
         <button id="closeStyleButton" class="icon-button" aria-label="閉じる">×</button>
       </header>
-      <div class="style-body">
-        <div class="style-preview-wrap">
-          <div id="stylePreviewCard" class="style-preview-card">
-            <span id="stylePreviewMotif" class="back-motif">☾</span>
+
+      <div class="style-workspace">
+        <aside id="stylePreviewPane" class="style-preview-pane" data-preview-mode="field">
+          <div id="styleFieldPreview" class="style-preview-wrap style-field-preview">
+            <div class="field-preview-topbar">
+              <span class="field-preview-logo">
+                <span class="field-preview-logo-mark">☾</span>
+                <span>
+                  <strong>TAROTTI</strong>
+                  <small>FIELD PREVIEW</small>
+                </span>
+              </span>
+            </div>
+
+            <div class="field-preview-body">
+              <span class="field-preview-kicker">フィールド文字</span>
+              <strong>占い画面のUIプレビュー</strong>
+              <p>背景、文字、ボタン①・②の組み合わせを確認できます。</p>
+
+              <div class="field-preview-buttons">
+                <button class="field-preview-button field-preview-button-1" type="button">
+                  ボタン①
+                </button>
+                <button class="field-preview-button field-preview-button-2" type="button">
+                  ボタン②
+                </button>
+              </div>
+
+              <div class="field-preview-panel">
+                <span>通常のパネル</span>
+                <small>カードの色は、参照先として選んだ場合だけ使用します。</small>
+              </div>
+            </div>
           </div>
-          <small>フィールド上のカード裏面プレビュー</small>
-        </div>
-        <div class="style-controls">
-          <div class="color-row">
-            <label for="frontColorInput">カード表面の色</label>
-            <input id="frontColorInput" type="color" value="#fffafd" />
+
+          <div id="styleCardPreview" class="style-preview-wrap style-card-preview" hidden>
+            <div class="style-preview-heading">
+              <span>
+                <strong>カードプレビュー</strong>
+                <small>表面と裏面を並べて確認できます</small>
+              </span>
+            </div>
+
+            <div class="style-preview-cards">
+              <figure class="style-preview-card-item">
+                <div id="stylePreviewCard" class="style-preview-card">
+                  <span id="stylePreviewMotif" class="back-motif">☾</span>
+                </div>
+                <figcaption>カード裏面</figcaption>
+              </figure>
+
+              <figure class="style-preview-card-item">
+                <div id="stylePreviewFrontCard" class="style-preview-front-card">
+                  <span class="style-preview-front-index">0</span>
+                  <span class="style-preview-front-symbol">☾</span>
+                  <span class="style-preview-front-name">THE FOOL</span>
+                </div>
+                <figcaption>カード表面</figcaption>
+              </figure>
+            </div>
+
+            <div class="style-preview-card-copy">
+              <span class="style-preview-card-copy-primary">カード文字1</span>
+              <span class="style-preview-card-copy-secondary">カード文字2・補助情報</span>
+            </div>
           </div>
-          <div class="color-row">
-            <label for="fieldColorInput">フィールドの色</label>
-            <input id="fieldColorInput" type="color" value="#f2eef9" />
+        </aside>
+
+        <section class="style-settings-pane">
+          <nav class="style-tabs" aria-label="デザイン設定の分類">
+            <button class="style-tab active" type="button" data-style-tab="field">
+              <span class="button-icon">▦</span>
+              <span>フィールド</span>
+            </button>
+            <button class="style-tab" type="button" data-style-tab="card">
+              <span class="button-icon">▣</span>
+              <span>カード</span>
+            </button>
+            <button class="style-tab" type="button" data-style-tab="display">
+              <span class="button-icon">Aa</span>
+              <span>表示</span>
+            </button>
+          </nav>
+
+          <div class="style-tab-content">
+            <section class="style-tab-panel active" data-style-panel="field">
+              <header class="style-panel-heading">
+                <strong>フィールドとUI</strong>
+                <small>カードの配色とは独立して保存されます</small>
+              </header>
+
+              <div class="design-subsection">
+                <div class="design-subsection-title">
+                  <strong>フィールド配色</strong>
+                  <small>占い画面、メニュー、各種パネル</small>
+                </div>
+
+                <div class="design-color-grid">
+                  <label class="design-color-item" for="fieldColorInput">
+                    <span>
+                      <strong>フィールド背景</strong>
+                      <small>画面と占いテーブルの基調色</small>
+                    </span>
+                    <input id="fieldColorInput" type="color" value="#f2eef9" />
+                  </label>
+
+                  <label class="design-color-item" for="fieldTextColorInput">
+                    <span>
+                      <strong>フィールド文字</strong>
+                      <small>メニュー、説明、操作名</small>
+                    </span>
+                    <input id="fieldTextColorInput" type="color" value="#514962" />
+                  </label>
+
+                  <label class="design-color-item" for="fieldAccent1Input">
+                    <span>
+                      <strong>フィールド強調色1</strong>
+                      <small>ボタン①の標準色</small>
+                    </span>
+                    <input id="fieldAccent1Input" type="color" value="#765ca7" />
+                  </label>
+
+                  <label class="design-color-item" for="fieldAccent2Input">
+                    <span>
+                      <strong>フィールド強調色2</strong>
+                      <small>ボタン②の標準色</small>
+                    </span>
+                    <input id="fieldAccent2Input" type="color" value="#eee8fa" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="design-subsection">
+                <div class="design-subsection-title">
+                  <strong>ボタンの色</strong>
+                  <small>フィールド色またはカード色を参照できます</small>
+                </div>
+
+                <label class="color-source-row" for="button1SourceSelect">
+                  <span>
+                    <strong>ボタン①</strong>
+                    <small>決定、選択中、強調操作</small>
+                  </span>
+                  <select id="button1SourceSelect" class="soft-select">
+
+                    <option value="fieldAccent1">フィールド強調色1</option>
+                    <option value="fieldAccent2">フィールド強調色2</option>
+                    <option value="cardFront">カード表面色</option>
+                    <option value="cardBack">カード裏面色</option>
+                    <option value="cardTextPrimary">カード文字1</option>
+                    <option value="cardTextSecondary">カード文字2</option>
+                    <option value="cardDecoration">カードモチーフ色</option>
+                  </select>
+                </label>
+
+                <label class="color-source-row" for="button2SourceSelect">
+                  <span>
+                    <strong>ボタン②</strong>
+                    <small>通常操作、補助操作、メニューカード</small>
+                  </span>
+                  <select id="button2SourceSelect" class="soft-select">
+
+                    <option value="fieldAccent1">フィールド強調色1</option>
+                    <option value="fieldAccent2">フィールド強調色2</option>
+                    <option value="cardFront">カード表面色</option>
+                    <option value="cardBack">カード裏面色</option>
+                    <option value="cardTextPrimary">カード文字1</option>
+                    <option value="cardTextSecondary">カード文字2</option>
+                    <option value="cardDecoration">カードモチーフ色</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="readability-toggle" for="readabilityToggle">
+                <span class="readability-toggle-copy">
+                  <span class="readability-toggle-title">見やすさ自動調整</span>
+                  <span class="readability-toggle-description">用途を変えず、背景との明暗差だけを補正します。</span>
+                </span>
+                <span class="switch-control">
+                  <input id="readabilityToggle" type="checkbox" checked />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </span>
+              </label>
+
+              <div id="contrastStatus" class="contrast-note" aria-live="polite">
+                フィールドとカードは別々に判定されます。
+              </div>
+            </section>
+
+            <section class="style-tab-panel" data-style-panel="card" hidden>
+              <header class="style-panel-heading">
+                <strong>カードデザイン</strong>
+                <small>カードの背景・文字・モチーフだけを編集します</small>
+              </header>
+
+              <div class="design-subsection">
+                <div class="design-subsection-title">
+                  <strong>カード配色</strong>
+                  <small>フィールドUIには自動使用されません</small>
+                </div>
+
+                <div class="design-color-grid">
+                  <label class="design-color-item" for="frontColorInput">
+                    <span>
+                      <strong>カード表面</strong>
+                      <small>めくった面の背景色</small>
+                    </span>
+                    <input id="frontColorInput" type="color" value="#fffafd" />
+                  </label>
+
+                  <label class="design-color-item" for="backColorInput">
+                    <span>
+                      <strong>カード裏面</strong>
+                      <small>山札と伏せたカードの背景色</small>
+                    </span>
+                    <input id="backColorInput" type="color" value="#b7a4dc" />
+                  </label>
+
+                  <label class="design-color-item" for="cardTextPrimaryInput">
+                    <span>
+                      <strong>カード文字1</strong>
+                      <small>カード名、中央の記号</small>
+                    </span>
+                    <input id="cardTextPrimaryInput" type="color" value="#765ca7" />
+                  </label>
+
+                  <label class="design-color-item" for="cardTextSecondaryInput">
+                    <span>
+                      <strong>カード文字2</strong>
+                      <small>番号、補助情報、意味の文章</small>
+                    </span>
+                    <input id="cardTextSecondaryInput" type="color" value="#7b728b" />
+                  </label>
+
+                  <label class="design-color-item" for="decorationColorInput">
+                    <span>
+                      <strong>カードモチーフ</strong>
+                      <small>裏面マーク、柄、カード枠</small>
+                    </span>
+                    <input id="decorationColorInput" type="color" value="#9b83c8" />
+                  </label>
+                </div>
+              </div>
+
+              <section class="card-gradient-settings" aria-labelledby="cardGradientTitle">
+                <div class="design-section-heading">
+                  <div>
+                    <strong id="cardGradientTitle">グラデーション</strong>
+                    <small>表面と裏面を個別に設定できます</small>
+                  </div>
+                </div>
+
+                <div id="frontGradientRow" class="gradient-option-row">
+                  <span class="gradient-option-copy">
+                    <strong>カード表面</strong>
+                    <small>表面色から指定色へ変化</small>
+                  </span>
+                  <span class="gradient-option-controls">
+                    <input id="frontGradientColorInput" type="color" value="#eee7fa"
+                           aria-label="カード表面のグラデーション色" />
+                    <label class="switch-control" aria-label="カード表面のグラデーション">
+                      <input id="frontGradientToggle" type="checkbox" />
+                      <span class="switch-track" aria-hidden="true"></span>
+                    </label>
+                  </span>
+                </div>
+
+                <div id="backGradientRow" class="gradient-option-row">
+                  <span class="gradient-option-copy">
+                    <strong>カード裏面</strong>
+                    <small>裏面色から指定色へ変化</small>
+                  </span>
+                  <span class="gradient-option-controls">
+                    <input id="backGradientColorInput" type="color" value="#8d73bd"
+                           aria-label="カード裏面のグラデーション色" />
+                    <label class="switch-control" aria-label="カード裏面のグラデーション">
+                      <input id="backGradientToggle" type="checkbox" />
+                      <span class="switch-track" aria-hidden="true"></span>
+                    </label>
+                  </span>
+                </div>
+
+                <label class="gradient-direction-row" for="gradientDirectionSelect">
+                  <span>
+                    <strong>グラデーションの方向</strong>
+                    <small>表面と裏面に共通で適用</small>
+                  </span>
+                  <select id="gradientDirectionSelect" class="soft-select">
+                    <option value="diagonal">左上から右下</option>
+                    <option value="reverse">右上から左下</option>
+                    <option value="vertical">上から下</option>
+                    <option value="horizontal">左から右</option>
+                    <option value="radial">中央から外側</option>
+                  </select>
+                </label>
+              </section>
+
+              <section class="card-detail-settings">
+                <label class="card-setting-row" for="backMotifSelect">
+                  <span>
+                    <strong>裏面のモチーフ</strong>
+                    <small>カード中央に表示するマーク</small>
+                  </span>
+                  <select id="backMotifSelect" class="soft-select">
+                    <option value="moon">三日月</option>
+                    <option value="fullMoon">満月</option>
+                    <option value="star">星</option>
+                    <option value="sparkle">四芒星</option>
+                    <option value="sun">太陽</option>
+                    <option value="crystal">水晶</option>
+                    <option value="flower">花</option>
+                    <option value="heart">ハート</option>
+                    <option value="clover">クローバー</option>
+                    <option value="crown">王冠</option>
+                    <option value="infinity">無限</option>
+                    <option value="compass">方位</option>
+                    <option value="eye">瞳</option>
+                    <option value="snow">雪</option>
+                    <option value="leaf">葉</option>
+                    <option value="none">モチーフなし</option>
+                  </select>
+                </label>
+
+                <label class="motif-size-row" for="motifSizeInput">
+                  <span class="display-size-copy">
+                    <strong>モチーフの大きさ</strong>
+                    <small>カード裏面中央のマークだけを変更</small>
+                  </span>
+                  <span class="display-size-control motif-size-control">
+                    <input id="motifSizeInput" type="range" min="50" max="160" step="5" value="100" />
+                    <output id="motifSizeValue" for="motifSizeInput">100%</output>
+                  </span>
+                </label>
+
+                <label class="card-setting-row" for="backPatternSelect">
+                  <span>
+                    <strong>裏面の柄</strong>
+                    <small>モチーフの後ろに表示する模様</small>
+                  </span>
+                  <select id="backPatternSelect" class="soft-select">
+                    <option value="diagonal">斜めの織柄</option>
+                    <option value="grid">格子柄</option>
+                    <option value="dots">ドット柄</option>
+                    <option value="rays">放射柄</option>
+                    <option value="plain">無地</option>
+                  </select>
+                </label>
+              </section>
+            </section>
+
+            <section class="style-tab-panel" data-style-panel="display" hidden>
+              <header class="style-panel-heading">
+                <strong>画面表示</strong>
+                <small>フィールドとカードの配色には影響しません</small>
+              </header>
+
+              <section class="display-size-settings" aria-labelledby="displaySizeTitle">
+                <div class="display-size-heading">
+                  <div>
+                    <strong id="displaySizeTitle">表示サイズ</strong>
+                    <small>メニューや占い画面へ即時反映されます</small>
+                  </div>
+                </div>
+
+                <label class="display-size-row" for="uiScaleInput">
+                  <span class="display-size-copy">
+                    <strong>UIサイズ</strong>
+                    <small>ボタン、入力欄、操作パネル</small>
+                  </span>
+                  <span class="display-size-control">
+                    <input id="uiScaleInput" type="range" min="90" max="130" step="5" value="100" />
+                    <output id="uiScaleValue" for="uiScaleInput">100%</output>
+                  </span>
+                </label>
+
+                <label class="display-size-row" for="textScaleInput">
+                  <span class="display-size-copy">
+                    <strong>文字サイズ</strong>
+                    <small>メニュー、説明、ボタンの文字</small>
+                  </span>
+                  <span class="display-size-control">
+                    <input id="textScaleInput" type="range" min="90" max="150" step="5" value="100" />
+                    <output id="textScaleValue" for="textScaleInput">100%</output>
+                  </span>
+                </label>
+              </section>
+            </section>
           </div>
-          <div class="color-row">
-            <label for="backColorInput">カード裏面の色</label>
-            <input id="backColorInput" type="color" value="#b7a4dc" />
-          </div>
-          <div class="color-row">
-            <label for="accentColorInput">カード文字の色</label>
-            <input id="accentColorInput" type="color" value="#765ca7" />
-          </div>
-          <div class="color-row">
-            <label for="decorationColorInput">模様・モチーフの色</label>
-            <input id="decorationColorInput" type="color" value="#9b83c8" />
-          </div>
-          <label class="readability-toggle" for="readabilityToggle">
-            <span class="readability-toggle-copy">
-              <span class="readability-toggle-title">見やすさ自動調整</span>
-              <span class="readability-toggle-description">オフにすると、読みづらい配色でも選択した色を優先して表示します。</span>
-            </span>
-            <span class="switch-control">
-              <input id="readabilityToggle" type="checkbox" checked />
-              <span class="switch-track" aria-hidden="true"></span>
-            </span>
-          </label>
-          <div id="contrastStatus" class="contrast-note" aria-live="polite">
-            文字・ボタン・影は、選んだ色調を保ちながら読みやすい濃さへ自動調整されます。
-          </div>
-          <label for="backMotifSelect">裏面のモチーフ</label>
-          <select id="backMotifSelect" class="soft-select">
-            <option value="moon">月</option>
-            <option value="star">星</option>
-            <option value="sun">太陽</option>
-            <option value="crystal">水晶</option>
-            <option value="flower">花</option>
-            <option value="none">モチーフなし</option>
-          </select>
-          <label for="backPatternSelect">裏面の柄</label>
-          <select id="backPatternSelect" class="soft-select">
-            <option value="diagonal">斜めの織柄</option>
-            <option value="grid">格子柄</option>
-            <option value="dots">ドット柄</option>
-            <option value="rays">放射柄</option>
-            <option value="plain">無地</option>
-          </select>
-          <button id="resetStyleButton" class="soft-button" style="justify-content:center">
-            <span class="button-icon">↺</span><span>初期デザインに戻す</span>
-          </button>
-        </div>
+
+          <footer class="style-settings-footer">
+            <button id="resetStyleButton" class="soft-button" type="button">
+              <span class="button-icon">↺</span>
+              <span>初期デザインに戻す</span>
+            </button>
+          </footer>
+        </section>
       </div>
     </section>
   </div>
@@ -5160,9 +7118,31 @@
       frontColorInput: document.getElementById("frontColorInput"),
       fieldColorInput: document.getElementById("fieldColorInput"),
       backColorInput: document.getElementById("backColorInput"),
-      accentColorInput: document.getElementById("accentColorInput"),
+      stylePreviewPane: document.getElementById("stylePreviewPane"),
+      styleFieldPreview: document.getElementById("styleFieldPreview"),
+      styleCardPreview: document.getElementById("styleCardPreview"),
+      fieldTextColorInput: document.getElementById("fieldTextColorInput"),
+      fieldAccent1Input: document.getElementById("fieldAccent1Input"),
+      fieldAccent2Input: document.getElementById("fieldAccent2Input"),
+      button1SourceSelect: document.getElementById("button1SourceSelect"),
+      button2SourceSelect: document.getElementById("button2SourceSelect"),
+      cardTextPrimaryInput: document.getElementById("cardTextPrimaryInput"),
+      cardTextSecondaryInput: document.getElementById("cardTextSecondaryInput"),
       decorationColorInput: document.getElementById("decorationColorInput"),
       readabilityToggle: document.getElementById("readabilityToggle"),
+      uiScaleInput: document.getElementById("uiScaleInput"),
+      uiScaleValue: document.getElementById("uiScaleValue"),
+      textScaleInput: document.getElementById("textScaleInput"),
+      textScaleValue: document.getElementById("textScaleValue"),
+      motifSizeInput: document.getElementById("motifSizeInput"),
+      motifSizeValue: document.getElementById("motifSizeValue"),
+      frontGradientToggle: document.getElementById("frontGradientToggle"),
+      frontGradientColorInput: document.getElementById("frontGradientColorInput"),
+      frontGradientRow: document.getElementById("frontGradientRow"),
+      backGradientToggle: document.getElementById("backGradientToggle"),
+      backGradientColorInput: document.getElementById("backGradientColorInput"),
+      backGradientRow: document.getElementById("backGradientRow"),
+      gradientDirectionSelect: document.getElementById("gradientDirectionSelect"),
       backMotifSelect: document.getElementById("backMotifSelect"),
       backPatternSelect: document.getElementById("backPatternSelect"),
       resetStyleButton: document.getElementById("resetStyleButton"),
@@ -7061,21 +9041,62 @@
       front: "#fffafd",
       field: "#f2eef9",
       back: "#b7a4dc",
+      fieldText: "#514962",
+      fieldAccent1: "#765ca7",
+      fieldAccent2: "#eee8fa",
+      button1Source: "fieldAccent1",
+      button2Source: "fieldAccent2",
+      cardTextPrimary: "#765ca7",
+      cardTextSecondary: "#7b728b",
       accent: "#765ca7",
       decoration: "#9b83c8",
       readability: true,
+      uiScale: 100,
+      textScale: 100,
+      motifSize: 100,
       motif: "moon",
-      pattern: "diagonal"
+      pattern: "diagonal",
+      frontGradient: false,
+      frontGradientColor: "#eee7fa",
+      backGradient: false,
+      backGradientColor: "#8d73bd",
+      gradientDirection: "diagonal"
     };
 
     const BACK_MOTIFS = {
       moon: "☾",
+      fullMoon: "●",
       star: "✦",
+      sparkle: "✧",
       sun: "☀",
       crystal: "◇",
       flower: "✿",
+      heart: "♡",
+      clover: "♧",
+      crown: "♛",
+      infinity: "∞",
+      compass: "✥",
+      eye: "◉",
+      snow: "❄",
+      leaf: "❧",
       none: ""
     };
+
+    const CARD_GRADIENT_DIRECTIONS = {
+      diagonal: "145deg",
+      reverse: "215deg",
+      vertical: "180deg",
+      horizontal: "90deg"
+    };
+
+    function createCardGradient(startColor, endColor, direction = "diagonal") {
+      if (direction === "radial") {
+        return `radial-gradient(circle at 34% 24%, ${startColor}, ${endColor})`;
+      }
+      const angle = CARD_GRADIENT_DIRECTIONS[direction]
+        || CARD_GRADIENT_DIRECTIONS.diagonal;
+      return `linear-gradient(${angle}, ${startColor}, ${endColor})`;
+    }
 
     const BACK_PATTERNS = {
       diagonal: {
@@ -7207,9 +9228,38 @@
       try {
         const saved = JSON.parse(localStorage.getItem("tarotti-card-style") || "null");
         const merged = { ...DEFAULT_CARD_STYLE, ...(saved || {}) };
-        if (saved && !saved.decoration) {
-          merged.decoration = saved.accent || DEFAULT_CARD_STYLE.decoration;
+
+        if (saved) {
+          if (!saved.decoration) {
+            merged.decoration = saved.accent || DEFAULT_CARD_STYLE.decoration;
+          }
+          if (!saved.fieldText) {
+            merged.fieldText = DEFAULT_CARD_STYLE.fieldText;
+          }
+          if (!saved.fieldAccent1) {
+            merged.fieldAccent1 =
+              saved.decoration || DEFAULT_CARD_STYLE.fieldAccent1;
+          }
+          if (!saved.fieldAccent2) {
+            merged.fieldAccent2 = DEFAULT_CARD_STYLE.fieldAccent2;
+          }
+          if (!saved.button1Source) {
+            merged.button1Source = DEFAULT_CARD_STYLE.button1Source;
+          }
+          if (!saved.button2Source) {
+            merged.button2Source = DEFAULT_CARD_STYLE.button2Source;
+          }
+          if (!saved.cardTextPrimary) {
+            merged.cardTextPrimary =
+              saved.accent || DEFAULT_CARD_STYLE.cardTextPrimary;
+          }
+          if (!saved.cardTextSecondary) {
+            merged.cardTextSecondary =
+              saved.accent || DEFAULT_CARD_STYLE.cardTextSecondary;
+          }
         }
+
+        merged.accent = merged.cardTextPrimary;
         return merged;
       } catch {
         return { ...DEFAULT_CARD_STYLE };
@@ -7272,19 +9322,120 @@
       return result;
     }
 
+
+    function resolveStyleColorSource(source, palette) {
+      return normalizeHex(
+        palette[source]
+          || palette.fieldAccent1
+          || DEFAULT_CARD_STYLE.fieldAccent1
+      );
+    }
+
     function applyCardStyle(style, persist = false) {
       state.cardStyle = { ...DEFAULT_CARD_STYLE, ...style };
       const root = document.documentElement;
       const front = normalizeHex(state.cardStyle.front);
       const field = normalizeHex(state.cardStyle.field);
       const back = normalizeHex(state.cardStyle.back);
-      const textRaw = normalizeHex(state.cardStyle.accent);
-      const decorationRaw = normalizeHex(state.cardStyle.decoration || state.cardStyle.accent);
+      const fieldTextRaw = normalizeHex(
+        state.cardStyle.fieldText || DEFAULT_CARD_STYLE.fieldText
+      );
+      const fieldAccent1Raw = normalizeHex(
+        state.cardStyle.fieldAccent1 || DEFAULT_CARD_STYLE.fieldAccent1
+      );
+      const fieldAccent2Raw = normalizeHex(
+        state.cardStyle.fieldAccent2 || DEFAULT_CARD_STYLE.fieldAccent2
+      );
+      const button1Source =
+        state.cardStyle.button1Source || DEFAULT_CARD_STYLE.button1Source;
+      const button2Source =
+        state.cardStyle.button2Source || DEFAULT_CARD_STYLE.button2Source;
+      const cardTextPrimaryRaw = normalizeHex(
+        state.cardStyle.cardTextPrimary
+          || state.cardStyle.accent
+          || DEFAULT_CARD_STYLE.cardTextPrimary
+      );
+      const cardTextSecondaryRaw = normalizeHex(
+        state.cardStyle.cardTextSecondary
+          || DEFAULT_CARD_STYLE.cardTextSecondary
+      );
+      const decorationRaw = normalizeHex(
+        state.cardStyle.decoration || DEFAULT_CARD_STYLE.decoration
+      );
+      const sourcePalette = {
+        fieldAccent1: fieldAccent1Raw,
+        fieldAccent2: fieldAccent2Raw,
+        cardFront: front,
+        cardBack: back,
+        cardTextPrimary: cardTextPrimaryRaw,
+        cardTextSecondary: cardTextSecondaryRaw,
+        cardDecoration: decorationRaw
+      };
+      const button1Raw = resolveStyleColorSource(
+        button1Source,
+        sourcePalette
+      );
+      const button2Raw = resolveStyleColorSource(
+        button2Source,
+        sourcePalette
+      );
+
+      state.cardStyle.accent = cardTextPrimaryRaw;
+      state.cardStyle.fieldAccent1 = fieldAccent1Raw;
+      state.cardStyle.fieldAccent2 = fieldAccent2Raw;
+      state.cardStyle.button1Source = button1Source;
+      state.cardStyle.button2Source = button2Source;
       const readability = state.cardStyle.readability !== false;
+      const uiScale = Math.max(
+        90,
+        Math.min(130, Number(state.cardStyle.uiScale) || 100)
+      );
+      const textScale = Math.max(
+        90,
+        Math.min(150, Number(state.cardStyle.textScale) || 100)
+      );
+      const motifSize = Math.max(
+        50,
+        Math.min(160, Number(state.cardStyle.motifSize) || 100)
+      );
+      state.cardStyle.uiScale = uiScale;
+      state.cardStyle.textScale = textScale;
+      state.cardStyle.motifSize = motifSize;
+      state.cardStyle.frontGradient = state.cardStyle.frontGradient === true;
+      state.cardStyle.backGradient = state.cardStyle.backGradient === true;
+
+      root.style.setProperty("--ui-scale", String(uiScale / 100));
+      root.style.setProperty("--text-scale", String(textScale / 100));
+      root.style.setProperty("--card-motif-scale", String(motifSize / 100));
+      document.body.dataset.uiScale = String(uiScale);
+      document.body.dataset.textScale = String(textScale);
+
+      if (dom.uiScaleInput) dom.uiScaleInput.value = String(uiScale);
+      if (dom.uiScaleValue) dom.uiScaleValue.textContent = `${uiScale}%`;
+      if (dom.textScaleInput) dom.textScaleInput.value = String(textScale);
+      if (dom.textScaleValue) dom.textScaleValue.textContent = `${textScale}%`;
+      if (dom.motifSizeInput) dom.motifSizeInput.value = String(motifSize);
+      if (dom.motifSizeValue) dom.motifSizeValue.textContent = `${motifSize}%`;
+
+      const frontGradientColor = normalizeHex(
+        state.cardStyle.frontGradientColor || DEFAULT_CARD_STYLE.frontGradientColor
+      );
+      const backGradientColor = normalizeHex(
+        state.cardStyle.backGradientColor || DEFAULT_CARD_STYLE.backGradientColor
+      );
+      const gradientDirection =
+        state.cardStyle.gradientDirection || DEFAULT_CARD_STYLE.gradientDirection;
+
+      state.cardStyle.frontGradientColor = frontGradientColor;
+      state.cardStyle.backGradientColor = backGradientColor;
+      state.cardStyle.gradientDirection = gradientDirection;
+
       const pattern = BACK_PATTERNS[state.cardStyle.pattern] || BACK_PATTERNS.diagonal;
 
-      const darkInterface = relativeLuminance(field) < .16 && relativeLuminance(back) < .22;
-      const themeSeed = readability ? selectThemeSeed(field, back, decorationRaw) : back;
+      const darkInterface = relativeLuminance(field) < .16;
+      const themeSeed = readability
+        ? selectThemeSeed(field, fieldAccent1Raw, fieldTextRaw)
+        : fieldAccent1Raw;
 
       let surfaceStrong;
       let surface;
@@ -7295,6 +9446,8 @@
       let actionMid;
       let actionSoft;
       let onAction;
+      let secondaryAction;
+      let onSecondaryAction;
       let ink;
       let muted;
       let placeholder;
@@ -7302,6 +9455,7 @@
       let shadowHue;
       let cardShadowHue;
       let cardText;
+      let cardTextSecondary;
       let frontDecoration;
       let backDecoration;
       let cardBorder;
@@ -7316,39 +9470,86 @@
           ? mixColors('#211e29', field, .16)
           : mixColors('#fbf9ff', field, .18);
         surfaceSoft = darkInterface
-          ? mixColors(field, back, .10)
+          ? mixColors(field, fieldAccent2Raw, .12)
           : mixColors(field, '#ffffff', .30);
         pageSoft = darkInterface
           ? mixColors('#191720', field, .26)
           : mixColors(field, '#ffffff', .16);
         pageSoft2 = darkInterface
-          ? mixColors(field, back, .10)
-          : mixColors(field, back, .055);
+          ? mixColors(field, fieldAccent2Raw, .14)
+          : mixColors(field, fieldAccent2Raw, .09);
 
-        action = moveColorToContrast(themeSeed, surfaceStrong, 3.35, '#5a426d');
+        action = moveColorToContrast(
+          button1Raw,
+          surfaceStrong,
+          3.15,
+          '#5a426d'
+        );
+        secondaryAction = button2Raw;
         actionMid = darkInterface
-          ? mixColors(action, surfaceStrong, .16)
+          ? mixColors(action, secondaryAction, .22)
           : mixColors(action, '#ffffff', .36);
-        actionSoft = darkInterface
-          ? mixColors(action, surfaceStrong, .73)
-          : mixColors(action, '#ffffff', .82);
-        onAction = bestTextColor(action, '#352d3e', '#ffffff');
+        actionSoft = secondaryAction;
+        onAction = bestTextColor(action, fieldTextRaw, '#ffffff');
+        onSecondaryAction = bestTextColor(
+          secondaryAction,
+          fieldTextRaw,
+          '#ffffff'
+        );
 
-        const inkSeed = darkInterface ? '#f8f4ff' : mixColors(action, '#302938', .70);
-        ink = moveColorToContrast(inkSeed, surfaceStrong, 7, '#302938');
-        const mutedSeed = mixColors(ink, surfaceStrong, darkInterface ? .34 : .44);
-        muted = moveColorToContrast(mutedSeed, surfaceStrong, 4.5, '#5b5364');
-        placeholder = moveColorToContrast(mixColors(muted, surfaceStrong, .14), surfaceStrong, 3.3, '#67606d');
+        ink = contrastRatio(fieldTextRaw, surfaceStrong) >= 7
+          ? fieldTextRaw
+          : moveColorToContrast(
+              fieldTextRaw,
+              surfaceStrong,
+              7,
+              darkInterface ? '#f8f4ff' : '#302938'
+            );
+        const mutedSeed = mixColors(
+          fieldTextRaw,
+          surfaceStrong,
+          darkInterface ? .30 : .40
+        );
+        muted = moveColorToContrast(
+          mutedSeed,
+          surfaceStrong,
+          4.5,
+          darkInterface ? '#d8d0e0' : '#5b5364'
+        );
+        placeholder = moveColorToContrast(
+          mixColors(fieldTextRaw, surfaceStrong, .22),
+          surfaceStrong,
+          3.3,
+          darkInterface ? '#c6becd' : '#67606d'
+        );
 
         lineColor = darkInterface
-          ? mixColors(action, surfaceStrong, .52)
-          : mixColors(action, '#d8cee3', .26);
-        shadowHue = mixColors(action, darkInterface ? '#08070a' : '#6a5d75', .70);
+          ? mixColors(fieldAccent2Raw, surfaceStrong, .50)
+          : mixColors(fieldAccent2Raw, fieldTextRaw, .20);
+        shadowHue = mixColors(
+          fieldAccent1Raw,
+          darkInterface ? '#08070a' : '#6a5d75',
+          .70
+        );
         cardShadowHue = mixColors(back, darkInterface ? '#050407' : '#66596f', .72);
 
-        cardText = contrastRatio(textRaw, front) >= 4.5
-          ? textRaw
-          : moveColorToContrast(textRaw, front, 4.8, '#493a58');
+        cardText = contrastRatio(cardTextPrimaryRaw, front) >= 4.5
+          ? cardTextPrimaryRaw
+          : moveColorToContrast(
+              cardTextPrimaryRaw,
+              front,
+              4.8,
+              '#493a58'
+            );
+        cardTextSecondary =
+          contrastRatio(cardTextSecondaryRaw, front) >= 4.5
+            ? cardTextSecondaryRaw
+            : moveColorToContrast(
+                cardTextSecondaryRaw,
+                front,
+                4.6,
+                '#5d5366'
+              );
         frontDecoration = contrastRatio(decorationRaw, front) >= 3.2
           ? decorationRaw
           : moveColorToContrast(decorationRaw, front, 3.35, '#5a426d');
@@ -7372,19 +9573,26 @@
         pageSoft = field;
         pageSoft2 = field;
 
-        action = back;
-        actionMid = back;
-        actionSoft = mixColors(back, field, .68);
-        onAction = textRaw;
+        action = button1Raw;
+        secondaryAction = button2Raw;
+        actionMid = mixColors(button1Raw, button2Raw, .35);
+        actionSoft = button2Raw;
+        onAction = bestTextColor(action, fieldTextRaw, '#ffffff');
+        onSecondaryAction = bestTextColor(
+          secondaryAction,
+          fieldTextRaw,
+          '#ffffff'
+        );
 
-        ink = textRaw;
-        muted = textRaw;
-        placeholder = textRaw;
-        lineColor = decorationRaw;
-        shadowHue = decorationRaw;
-        cardShadowHue = back;
+        ink = fieldTextRaw;
+        muted = fieldTextRaw;
+        placeholder = fieldTextRaw;
+        lineColor = fieldAccent2Raw;
+        shadowHue = fieldAccent1Raw;
+        cardShadowHue = decorationRaw;
 
-        cardText = textRaw;
+        cardText = cardTextPrimaryRaw;
+        cardTextSecondary = cardTextSecondaryRaw;
         frontDecoration = decorationRaw;
         backDecoration = decorationRaw;
         cardBorder = decorationRaw;
@@ -7396,7 +9604,7 @@
         ? (relativeLuminance(field) > .46
           ? rgbaFromHex(moveColorToContrast(themeSeed, field, 1.45, '#756382'), .075)
           : 'rgba(255,255,255,.065)')
-        : rgbaFromHex(decorationRaw, .055);
+        : rgbaFromHex(fieldAccent1Raw, .055);
       const fieldGlow = readability
         ? (relativeLuminance(field) > .42 ? 'rgba(255,255,255,.52)' : 'rgba(255,255,255,.08)')
         : 'transparent';
@@ -7410,21 +9618,40 @@
         ? (relativeLuminance(back) > .58 ? rgbaFromHex(backDecoration, .14) : 'rgba(255,255,255,.22)')
         : rgbaFromHex(decorationRaw, .22);
 
+      const automaticFrontTint = readability
+        ? (darkInterface
+          ? mixColors(front, '#ffffff', .065)
+          : mixColors(front, decorationRaw, .055))
+        : front;
+      const automaticBackDark = readability
+        ? (darkInterface
+          ? mixColors(back, '#000000', .18)
+          : mixColors(back, '#6d5a73', .075))
+        : back;
+
+      const frontGradientLayer = state.cardStyle.frontGradient
+        ? createCardGradient(front, frontGradientColor, gradientDirection)
+        : `linear-gradient(160deg, ${front}, ${automaticFrontTint})`;
+      const backGradientLayer = state.cardStyle.backGradient
+        ? createCardGradient(back, backGradientColor, gradientDirection)
+        : `linear-gradient(145deg, ${back}, ${automaticBackDark})`;
+
       root.style.setProperty('--custom-card-front', front);
+      root.style.setProperty('--custom-card-front-gradient', frontGradientLayer);
+      root.style.setProperty('--custom-card-back-gradient', backGradientLayer);
       root.style.setProperty('--custom-field', field);
       root.style.setProperty('--custom-field-ink', fieldInk);
       root.style.setProperty('--custom-field-glow', fieldGlow);
-      root.style.setProperty('--custom-card-front-tint', readability
-        ? (darkInterface ? mixColors(front, '#ffffff', .065) : mixColors(front, back, .055))
-        : front);
+      root.style.setProperty('--custom-card-front-tint', automaticFrontTint);
       root.style.setProperty('--custom-card-back', back);
-      root.style.setProperty('--custom-card-back-dark', readability
-        ? (darkInterface ? mixColors(back, '#000000', .18) : mixColors(back, '#6d5a73', .075))
-        : back);
-      root.style.setProperty('--custom-card-accent-raw', textRaw);
+      root.style.setProperty('--custom-card-back-dark', automaticBackDark);
+      root.style.setProperty('--custom-field-text', ink);
+      root.style.setProperty('--custom-card-accent-raw', cardTextPrimaryRaw);
       root.style.setProperty('--custom-card-decoration-raw', decorationRaw);
       root.style.setProperty('--custom-card-accent', cardText);
       root.style.setProperty('--custom-card-text', cardText);
+      root.style.setProperty('--custom-card-text-primary', cardText);
+      root.style.setProperty('--custom-card-text-secondary', cardTextSecondary);
       root.style.setProperty('--custom-card-decoration', frontDecoration);
       root.style.setProperty('--custom-card-back-ink', backDecoration);
       root.style.setProperty('--custom-card-border', cardBorder);
@@ -7450,6 +9677,13 @@
       root.style.setProperty('--theme-dark', action);
       root.style.setProperty('--theme-action-soft', actionSoft);
       root.style.setProperty('--theme-on-action', onAction);
+      root.style.setProperty('--theme-button-1', action);
+      root.style.setProperty('--theme-button-1-text', onAction);
+      root.style.setProperty('--theme-button-2', secondaryAction);
+      root.style.setProperty(
+        '--theme-button-2-text',
+        onSecondaryAction
+      );
       root.style.setProperty('--theme-shadow', rgbaFromHex(shadowHue, readability ? (darkInterface ? .25 : .095) : .12));
       root.style.setProperty('--theme-shadow-soft', rgbaFromHex(shadowHue, readability ? (darkInterface ? .14 : .055) : .07));
       root.style.setProperty('--theme-shadow-strong', rgbaFromHex(shadowHue, readability ? (darkInterface ? .32 : .14) : .18));
@@ -7479,6 +9713,36 @@
       const brandMark = document.querySelector('.brand-mark');
       if (brandMark) brandMark.textContent = motif || '✦';
       if (dom.stylePreviewMotif) dom.stylePreviewMotif.textContent = motif;
+      if (dom.motifSizeInput) dom.motifSizeInput.value = String(motifSize);
+      if (dom.motifSizeValue) dom.motifSizeValue.textContent = `${motifSize}%`;
+
+      if (dom.frontGradientToggle) {
+        dom.frontGradientToggle.checked = state.cardStyle.frontGradient;
+      }
+      if (dom.frontGradientColorInput) {
+        dom.frontGradientColorInput.value = frontGradientColor;
+        dom.frontGradientColorInput.disabled = !state.cardStyle.frontGradient;
+      }
+      dom.frontGradientRow?.classList.toggle(
+        "disabled",
+        !state.cardStyle.frontGradient
+      );
+
+      if (dom.backGradientToggle) {
+        dom.backGradientToggle.checked = state.cardStyle.backGradient;
+      }
+      if (dom.backGradientColorInput) {
+        dom.backGradientColorInput.value = backGradientColor;
+        dom.backGradientColorInput.disabled = !state.cardStyle.backGradient;
+      }
+      dom.backGradientRow?.classList.toggle(
+        "disabled",
+        !state.cardStyle.backGradient
+      );
+
+      if (dom.gradientDirectionSelect) {
+        dom.gradientDirectionSelect.value = gradientDirection;
+      }
       if (dom.readabilityToggle) dom.readabilityToggle.checked = readability;
       if (dom.contrastStatus) {
         dom.contrastStatus.dataset.mode = readability ? 'adjusted' : 'raw';
@@ -7487,14 +9751,16 @@
           dom.contrastStatus.textContent = '自動調整はオフです。文字が背景に溶け込む場合も、選択した色を優先して表示します。';
         } else {
           const corrected =
-            normalizeHex(cardText) !== textRaw ||
+            normalizeHex(ink) !== fieldTextRaw ||
+            normalizeHex(cardText) !== cardTextPrimaryRaw ||
+            normalizeHex(cardTextSecondary) !== cardTextSecondaryRaw ||
             normalizeHex(frontDecoration) !== decorationRaw ||
             normalizeHex(backDecoration) !== decorationRaw ||
             normalizeHex(action) !== normalizeHex(themeSeed);
           dom.contrastStatus.dataset.corrected = corrected ? 'true' : 'false';
           dom.contrastStatus.textContent = corrected
-            ? '淡い色は、文字と模様を別々に判定し、色味を残したまま読みやすい濃さへ調整しています。'
-            : '選んだ文字色と模様色を保ちながら、パステルUIに整えています。';
+            ? 'フィールド文字・カード文字1・カード文字2・モチーフを別々に判定し、用途を保ったまま読みやすい濃さへ調整しています。'
+            : '選んだ背景色と文字色を混ぜず、それぞれの用途のまま表示しています。';
         }
       }
       if (persist) saveCardStyle(state.cardStyle);
@@ -7502,17 +9768,76 @@
       updatePlacementMarkers();
     }
 
+
+    function setStyleSettingsTab(tabName) {
+      document
+        .querySelectorAll("#styleBackdrop [data-style-tab]")
+        .forEach(button => {
+          const active = button.dataset.styleTab === tabName;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+      document
+        .querySelectorAll("#styleBackdrop [data-style-panel]")
+        .forEach(panel => {
+          const active = panel.dataset.stylePanel === tabName;
+          panel.classList.toggle("active", active);
+          panel.hidden = !active;
+        });
+
+      const previewMode = tabName === "card" ? "card" : "field";
+      if (dom.stylePreviewPane) {
+        dom.stylePreviewPane.dataset.previewMode = previewMode;
+      }
+      if (dom.styleFieldPreview) {
+        dom.styleFieldPreview.hidden = previewMode !== "field";
+      }
+      if (dom.styleCardPreview) {
+        dom.styleCardPreview.hidden = previewMode !== "card";
+      }
+    }
+
     function openStyleSettings() {
       const style = state.cardStyle || loadCardStyle();
       dom.frontColorInput.value = style.front;
       dom.fieldColorInput.value = style.field;
       dom.backColorInput.value = style.back;
-      dom.accentColorInput.value = style.accent;
-      dom.decorationColorInput.value = style.decoration || style.accent;
+      dom.fieldTextColorInput.value =
+        style.fieldText || DEFAULT_CARD_STYLE.fieldText;
+      dom.fieldAccent1Input.value =
+        style.fieldAccent1 || DEFAULT_CARD_STYLE.fieldAccent1;
+      dom.fieldAccent2Input.value =
+        style.fieldAccent2 || DEFAULT_CARD_STYLE.fieldAccent2;
+      dom.button1SourceSelect.value =
+        style.button1Source || DEFAULT_CARD_STYLE.button1Source;
+      dom.button2SourceSelect.value =
+        style.button2Source || DEFAULT_CARD_STYLE.button2Source;
+      dom.cardTextPrimaryInput.value =
+        style.cardTextPrimary || style.accent || DEFAULT_CARD_STYLE.cardTextPrimary;
+      dom.cardTextSecondaryInput.value =
+        style.cardTextSecondary || DEFAULT_CARD_STYLE.cardTextSecondary;
+      dom.decorationColorInput.value =
+        style.decoration || DEFAULT_CARD_STYLE.decoration;
       dom.readabilityToggle.checked = style.readability !== false;
+      dom.uiScaleInput.value = String(style.uiScale || 100);
+      dom.uiScaleValue.textContent = `${style.uiScale || 100}%`;
+      dom.textScaleInput.value = String(style.textScale || 100);
+      dom.textScaleValue.textContent = `${style.textScale || 100}%`;
+      dom.motifSizeInput.value = String(style.motifSize || 100);
+      dom.motifSizeValue.textContent = `${style.motifSize || 100}%`;
+      dom.frontGradientToggle.checked = style.frontGradient === true;
+      dom.frontGradientColorInput.value =
+        style.frontGradientColor || DEFAULT_CARD_STYLE.frontGradientColor;
+      dom.backGradientToggle.checked = style.backGradient === true;
+      dom.backGradientColorInput.value =
+        style.backGradientColor || DEFAULT_CARD_STYLE.backGradientColor;
+      dom.gradientDirectionSelect.value =
+        style.gradientDirection || DEFAULT_CARD_STYLE.gradientDirection;
       dom.backMotifSelect.value = style.motif;
       dom.backPatternSelect.value = style.pattern;
       dom.styleBackdrop.classList.add("open");
+      setStyleSettingsTab("field");
       applyCardStyle(style);
     }
 
@@ -7525,11 +9850,26 @@
         front: dom.frontColorInput.value,
         field: dom.fieldColorInput.value,
         back: dom.backColorInput.value,
-        accent: dom.accentColorInput.value,
+        fieldText: dom.fieldTextColorInput.value,
+        fieldAccent1: dom.fieldAccent1Input.value,
+        fieldAccent2: dom.fieldAccent2Input.value,
+        button1Source: dom.button1SourceSelect.value,
+        button2Source: dom.button2SourceSelect.value,
+        cardTextPrimary: dom.cardTextPrimaryInput.value,
+        cardTextSecondary: dom.cardTextSecondaryInput.value,
+        accent: dom.cardTextPrimaryInput.value,
         decoration: dom.decorationColorInput.value,
         readability: dom.readabilityToggle.checked,
+        uiScale: Number(dom.uiScaleInput.value),
+        textScale: Number(dom.textScaleInput.value),
+        motifSize: Number(dom.motifSizeInput.value),
         motif: dom.backMotifSelect.value,
-        pattern: dom.backPatternSelect.value
+        pattern: dom.backPatternSelect.value,
+        frontGradient: dom.frontGradientToggle.checked,
+        frontGradientColor: dom.frontGradientColorInput.value,
+        backGradient: dom.backGradientToggle.checked,
+        backGradientColor: dom.backGradientColorInput.value,
+        gradientDirection: dom.gradientDirectionSelect.value
       }, true);
     }
 
@@ -7538,9 +9878,26 @@
       dom.frontColorInput.value = DEFAULT_CARD_STYLE.front;
       dom.fieldColorInput.value = DEFAULT_CARD_STYLE.field;
       dom.backColorInput.value = DEFAULT_CARD_STYLE.back;
-      dom.accentColorInput.value = DEFAULT_CARD_STYLE.accent;
+      dom.fieldTextColorInput.value = DEFAULT_CARD_STYLE.fieldText;
+      dom.fieldAccent1Input.value = DEFAULT_CARD_STYLE.fieldAccent1;
+      dom.fieldAccent2Input.value = DEFAULT_CARD_STYLE.fieldAccent2;
+      dom.button1SourceSelect.value = DEFAULT_CARD_STYLE.button1Source;
+      dom.button2SourceSelect.value = DEFAULT_CARD_STYLE.button2Source;
+      dom.cardTextPrimaryInput.value = DEFAULT_CARD_STYLE.cardTextPrimary;
+      dom.cardTextSecondaryInput.value = DEFAULT_CARD_STYLE.cardTextSecondary;
       dom.decorationColorInput.value = DEFAULT_CARD_STYLE.decoration;
       dom.readabilityToggle.checked = DEFAULT_CARD_STYLE.readability;
+      dom.uiScaleInput.value = String(DEFAULT_CARD_STYLE.uiScale);
+      dom.uiScaleValue.textContent = `${DEFAULT_CARD_STYLE.uiScale}%`;
+      dom.textScaleInput.value = String(DEFAULT_CARD_STYLE.textScale);
+      dom.textScaleValue.textContent = `${DEFAULT_CARD_STYLE.textScale}%`;
+      dom.motifSizeInput.value = String(DEFAULT_CARD_STYLE.motifSize);
+      dom.motifSizeValue.textContent = `${DEFAULT_CARD_STYLE.motifSize}%`;
+      dom.frontGradientToggle.checked = DEFAULT_CARD_STYLE.frontGradient;
+      dom.frontGradientColorInput.value = DEFAULT_CARD_STYLE.frontGradientColor;
+      dom.backGradientToggle.checked = DEFAULT_CARD_STYLE.backGradient;
+      dom.backGradientColorInput.value = DEFAULT_CARD_STYLE.backGradientColor;
+      dom.gradientDirectionSelect.value = DEFAULT_CARD_STYLE.gradientDirection;
       dom.backMotifSelect.value = DEFAULT_CARD_STYLE.motif;
       dom.backPatternSelect.value = DEFAULT_CARD_STYLE.pattern;
       showToast("カードデザインを初期状態に戻しました");
@@ -8005,12 +10362,33 @@
     dom.styleBackdrop.addEventListener("pointerdown", event => {
       if (event.target === dom.styleBackdrop) closeStyleSettings();
     });
+    document
+      .querySelectorAll("#styleBackdrop [data-style-tab]")
+      .forEach(button => {
+        button.addEventListener("click", () => {
+          setStyleSettingsTab(button.dataset.styleTab);
+        });
+      });
     [
       dom.frontColorInput,
       dom.fieldColorInput,
       dom.backColorInput,
-      dom.accentColorInput,
+      dom.fieldTextColorInput,
+      dom.fieldAccent1Input,
+      dom.fieldAccent2Input,
+      dom.button1SourceSelect,
+      dom.button2SourceSelect,
+      dom.cardTextPrimaryInput,
+      dom.cardTextSecondaryInput,
       dom.decorationColorInput,
+      dom.uiScaleInput,
+      dom.textScaleInput,
+      dom.motifSizeInput,
+      dom.frontGradientToggle,
+      dom.frontGradientColorInput,
+      dom.backGradientToggle,
+      dom.backGradientColorInput,
+      dom.gradientDirectionSelect,
       dom.backMotifSelect,
       dom.backPatternSelect
     ].forEach(control => control.addEventListener("input", updateCardStyleFromControls));
