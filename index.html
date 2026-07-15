@@ -4219,7 +4219,159 @@
       animation: none;
     }
 
+  
+
+    /* v24: secondary menu buttons share the Card Library visual style */
+    .home-menu-library,
+    .home-menu-style,
+    .home-menu-editor {
+      --home-card-fg: var(--custom-card-text);
+      --home-card-subtle:
+        color-mix(in srgb, var(--custom-card-text) 72%, transparent);
+      background:
+        radial-gradient(
+          circle at 16% 15%,
+          rgba(255,255,255,.42),
+          transparent 34%
+        ),
+        var(--custom-card-front);
+    }
+
+  
+
+    /* v25: editor delete actions follow the selected design palette */
+    .editor-modal #deleteSlotButton,
+    .editor-modal #deleteCurrentSpreadButton {
+      color: var(--theme-dark);
+    }
+
+    .editor-modal #deleteSlotButton .button-icon,
+    .editor-modal #deleteCurrentSpreadButton .button-icon {
+      color: inherit;
+    }
+
+    .editor-modal #deleteSlotButton:hover,
+    .editor-modal #deleteCurrentSpreadButton:hover {
+      color: var(--theme-dark);
+      border-color:
+        color-mix(in srgb, var(--theme-dark) 42%, var(--line-solid));
+      background:
+        color-mix(in srgb, var(--theme-action-soft) 72%, var(--theme-panel-strong));
+    }
+
+    /* v25: one-step navigation in the spread consultation */
+    .guide-progress {
+      grid-template-columns: auto auto minmax(0, 1fr);
+    }
+
+    .guide-back-button {
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 9px;
+      border: 1px solid var(--theme-line);
+      border-radius: 10px;
+      color: var(--theme-dark);
+      background: var(--theme-panel-strong);
+      box-shadow: 0 3px 10px var(--theme-shadow-soft);
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .guide-back-button[hidden] {
+      display: none;
+    }
+
+    .guide-back-button > span:first-child {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .guide-back-button:hover,
+    .guide-back-button:focus-visible {
+      outline: none;
+      border-color: var(--theme-dark);
+      background: var(--theme-action-soft);
+    }
+
+    @media (max-width: 520px) {
+      .guide-progress {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+
+      .guide-progress-line {
+        grid-column: 1 / -1;
+      }
+
+      .guide-back-button {
+        padding-inline: 8px;
+      }
+    }
+
   </style>
+<style data-ui-builder-baked="true">
+/* Layout Lab baked overrides. */
+/* UI Builder generated styles. Do not edit manually unless necessary. */
+
+/* Base / Desktop */
+#homeScreen > div > div:nth-of-type(1) > h2 {
+  display: none;
+}
+
+#homeScreen > div > div:nth-of-type(1) > p {
+  display: none;
+}
+
+.home-kicker {
+  display: none;
+}
+
+#closeGuideButton {
+  position: relative;
+  left: 386px;
+  top: -2px;
+}
+
+.home-note {
+  display: none;
+}
+
+#deleteSlotButton {
+  color: rgb(79,67,98);
+}
+
+#deleteCurrentSpreadButton > span:nth-of-type(2) {
+  color: rgb(79,67,98);
+}
+
+#deleteCurrentSpreadButton > span:nth-of-type(1) {
+  color: rgb(79,67,98);
+}
+
+#addSlotButton {
+  position: relative;
+  left: 41px;
+  top: 73px;
+}
+
+#newSpreadButton {
+  position: relative;
+  left: 110px;
+  top: 0px;
+  height: 34px;
+}
+
+#newSpreadButton > span:nth-of-type(2) {
+  display: none;
+}
+
+#newSpreadButton > span:nth-of-type(1) {
+  width: 171.67px;
+  font-size: 15px;
+}
+</style>
 </head>
 <body class="menu-first">
 
@@ -4466,6 +4618,10 @@
       <div class="guide-body">
         <div id="guideChooser">
           <div class="guide-progress">
+            <button id="guideBackButton" class="guide-back-button" type="button" hidden>
+              <span aria-hidden="true">‹</span>
+              <span>ひとつ前に戻る</span>
+            </button>
             <span id="guideStepText">STEP 1</span>
             <span class="guide-progress-line"><i id="guideProgressFill"></i></span>
           </div>
@@ -4487,7 +4643,7 @@
 
           <div class="guide-result-actions">
             <button id="guideRetryButton" class="soft-button" type="button">
-              <span class="button-icon">↺</span><span>選び直す</span>
+              <span class="button-icon">‹</span><span>ひとつ前に戻る</span>
             </button>
             <button id="guideApplyButton" class="primary" type="button">このスプレッドで始める</button>
           </div>
@@ -4885,6 +5041,7 @@
       guideBackdrop: document.getElementById("guideBackdrop"),
       closeGuideButton: document.getElementById("closeGuideButton"),
       guideChooser: document.getElementById("guideChooser"),
+      guideBackButton: document.getElementById("guideBackButton"),
       guideStepText: document.getElementById("guideStepText"),
       guideProgressFill: document.getElementById("guideProgressFill"),
       guideQuestion: document.getElementById("guideQuestion"),
@@ -5152,11 +5309,12 @@
       });
     }
 
-    function resetSpreadGuide() {
+    function showGuideCategoryStep() {
       state.guideRecommendation = null;
       state.guideCategory = null;
       dom.guideChooser.hidden = false;
       dom.guideResult.hidden = true;
+      dom.guideBackButton.hidden = true;
       dom.guideStepText.textContent = "カテゴリ";
       dom.guideProgressFill.style.width = "50%";
       dom.guideQuestion.textContent = "どのカテゴリの悩みですか？";
@@ -5164,14 +5322,44 @@
       renderGuideOptions(GUIDE_CATEGORY_OPTIONS);
     }
 
+    function showGuidePurposeStep() {
+      if (!state.guideCategory) {
+        showGuideCategoryStep();
+        return;
+      }
+
+      state.guideRecommendation = null;
+      dom.guideChooser.hidden = false;
+      dom.guideResult.hidden = true;
+      dom.guideBackButton.hidden = false;
+      dom.guideStepText.textContent = "知りたいこと";
+      dom.guideProgressFill.style.width = "100%";
+      dom.guideQuestion.textContent =
+        `${GUIDE_CATEGORY_LABELS[state.guideCategory]}について、何を知りたいですか？`;
+      dom.guideLead.textContent =
+        "答えの詳しさや、見たい方向に近いものを選んでください。";
+      renderGuideOptions(GUIDE_PURPOSE_OPTIONS);
+    }
+
+    function resetSpreadGuide() {
+      showGuideCategoryStep();
+    }
+
+    function goBackSpreadGuide() {
+      if (!dom.guideResult.hidden) {
+        showGuidePurposeStep();
+        return;
+      }
+
+      if (state.guideCategory) {
+        showGuideCategoryStep();
+      }
+    }
+
     function selectGuideOption(key) {
       if (GUIDE_CATEGORY_TARGETS[key]) {
         state.guideCategory = key;
-        dom.guideStepText.textContent = "知りたいこと";
-        dom.guideProgressFill.style.width = "100%";
-        dom.guideQuestion.textContent = `${GUIDE_CATEGORY_LABELS[key]}について、何を知りたいですか？`;
-        dom.guideLead.textContent = "答えの詳しさや、見たい方向に近いものを選んでください。";
-        renderGuideOptions(GUIDE_PURPOSE_OPTIONS);
+        showGuidePurposeStep();
         return;
       }
 
@@ -7574,7 +7762,8 @@
     dom.guideBackdrop.addEventListener("pointerdown", event => {
       if (event.target === dom.guideBackdrop) closeSpreadGuide();
     });
-    dom.guideRetryButton.addEventListener("click", resetSpreadGuide);
+    dom.guideBackButton.addEventListener("click", goBackSpreadGuide);
+    dom.guideRetryButton.addEventListener("click", goBackSpreadGuide);
     dom.guideApplyButton.addEventListener("click", applyGuideRecommendation);
     dom.scatterButton.addEventListener("click", scatterDeck);
     dom.washButton.addEventListener("click", toggleWashMode);
@@ -7662,5 +7851,30 @@
     setFieldScale(.8);
     applyCardStyle(loadCardStyle());
   </script>
+<script data-ui-builder-baked-script="true">
+/* UI Builder generated DOM overrides. Do not edit manually unless necessary. */
+(() => {
+  const edits = [{"selector":"#newSpreadButton","content":"\n            ＋テンプレートを新規作成\n          "},{"selector":"#newSpreadButton > span:nth-of-type(1)","content":"\n            ＋ テンプレートを新規作成\n          "}];
+  const setContent = (element, content) => {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode();
+    while (node && !node.nodeValue?.trim()) node = walker.nextNode();
+    if (node) node.nodeValue = content;
+    else element.appendChild(document.createTextNode(content));
+  };
+  const apply = () => {
+    for (const edit of edits) {
+      try {
+        const element = document.querySelector(edit.selector);
+        if (element) setContent(element, edit.content);
+      } catch (error) {
+        console.warn("Layout Lab: DOM override failed", edit.selector, error);
+      }
+    }
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply, { once: true });
+  else apply();
+})();
+</script>
 </body>
 </html>
